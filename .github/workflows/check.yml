@@ -3,7 +3,7 @@
 name: Check
 on:
   push:
-    branches: ['**', '!screens', '!phone']
+    branches: ['**', '!screens', '!phone*']
   workflow_dispatch:
 
 permissions:

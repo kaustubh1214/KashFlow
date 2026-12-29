@@ -1,5 +1,5 @@
 # Installs the real APK on an emulated phone and uses it, see phone/check.py.
-# Pictures are saved on the "phone" branch.
+# Pictures are saved on the branches "phone-vulkan" and "phone-opengl".
 name: Phone
 on:
   push:
@@ -13,6 +13,14 @@ jobs:
   use:
     runs-on: ubuntu-latest
     timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - graphics: vulkan
+            options: ""
+          - graphics: opengl
+            options: -feature -Vulkan
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-java@v6
@@ -36,13 +44,15 @@ jobs:
           target: google_apis
           arch: x86_64
           profile: pixel_6
+          cores: 4
+          ram-size: 4096M
           disable-animations: false
-          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none ${{ matrix.options }}
           script: bash tools/report.sh python3 phone/check.py build/app/outputs/flutter-apk/app-release.apk
       - if: always()
         run: |
           mkdir -p phone/out && cd phone/out
-          git init -q -b phone
+          git init -q -b phone-${{ matrix.graphics }}
           git add .
           git -c user.name=phone -c user.email=phone@users.noreply.github.com commit -q --allow-empty -m "Phone test of $GITHUB_SHA"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" phone
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" phone-${{ matrix.graphics }}

@@ -20,10 +20,36 @@ OUT.mkdir(exist_ok=True)
 pictures = 0
 
 
+def host(command):
+    return subprocess.run(
+        command, shell=True, capture_output=True, text=True, timeout=30
+    ).stdout.strip()
+
+
 def adb(*args, binary=False, check=True):
-    done = subprocess.run(["adb", *args], capture_output=True, timeout=60)
+    """Runs adb. A busy emulator can drop off for a moment, so it tries again."""
+    until = time.time() + 90
+    while True:
+        try:
+            done = subprocess.run(["adb", *args], capture_output=True, timeout=60)
+            error = done.stderr.decode(errors="replace")
+        except subprocess.TimeoutExpired:
+            done, error = None, "device offline: no answer in 60 seconds"
+        lost = any(w in error for w in ("offline", "not found", "no devices", "closed"))
+        if done and not lost:
+            break
+        if time.time() > until:
+            raise SystemExit(
+                f"Error: the emulator is gone at adb {args[:3]}: {error[:200]}\n"
+                f"Error: processes: {host('pgrep -a qemu | cut -c1-200')}\n"
+                f"Error: memory: {host('free -m | tail -2')}\n"
+                f"Error: kernel: {host('sudo dmesg | tail -4')}"
+            )
+        print("the emulator dropped off, trying again", flush=True)
+        host("adb reconnect offline")
+        time.sleep(3)
     if check and done.returncode:
-        raise SystemExit(f"Error: adb {args[:3]}: {done.stderr.decode()[:300]}")
+        raise SystemExit(f"Error: adb {args[:3]}: {error[:300]}")
     return done.stdout if binary else done.stdout.decode(errors="replace")
 
 
@@ -121,6 +147,8 @@ def step(text):
     print("ok:", text, flush=True)
 
 
+# A phone that has just started is still busy with its own things.
+time.sleep(40)
 shell("settings put secure show_ime_with_hard_keyboard 0")
 shell("settings put global heads_up_notifications_enabled 0")
 adb("install", "-r", sys.argv[1])
@@ -129,9 +157,9 @@ time.sleep(4)
 
 # The animated start.
 subprocess.Popen(["adb", "shell", f"am start -n {APP}/.MainActivity"])
-for _ in range(7):
+for _ in range(5):
     picture("start")
-    time.sleep(0.15)
+    time.sleep(0.3)
 
 find("Stop typing your expenses", seconds=60)
 picture("welcome")
