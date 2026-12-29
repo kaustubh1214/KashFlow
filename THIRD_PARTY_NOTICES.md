@@ -13,9 +13,9 @@ messages from these MIT-licensed projects:
 The app also contains these files, with their licences next to them in
 `assets/fonts/`:
 
-- Anek Latin, Copyright 2022 The Anek Project Authors, SIL Open Font License 1.1
+- Anek Latin, Copyright 2021 The Anek Project Authors, SIL Open Font License 1.1
   https://github.com/EkType/Anek
-- Phosphor Icons, Copyright (c) 2020 Phosphor Icons, MIT License
+- Phosphor Icons, Copyright (c) 2020-2021 Phosphor Icons, MIT License
   https://github.com/phosphor-icons/core
 
 ## MIT License
