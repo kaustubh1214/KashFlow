@@ -77,10 +77,13 @@ class Tx {
   bool get needsReview => reviewReason != null;
   bool get counts => !needsReview && !transfer;
 
-  /// "swiggy@ybl" reads better as "swiggy".
+  /// "swiggy@ybl" reads better as "Swiggy".
   String get title {
     final name = payee;
-    if (name != null) return name.contains('@') ? name.split('@').first : name;
+    if (name != null) {
+      final id = name.indexOf('@');
+      return id < 1 ? name : name[0].toUpperCase() + name.substring(1, id);
+    }
     if (channel == 'atm') return 'Cash withdrawal';
     if (channel == 'cash') return isDebit ? 'Cash payment' : 'Cash received';
     return isDebit ? 'Payment' : 'Money received';

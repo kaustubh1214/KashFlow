@@ -107,8 +107,20 @@ def tap(text, **options):
 
 
 def write(field, value):
-    tap(field)
-    shell(f"input text {value}")
+    """Types, then looks whether all of it arrived: a slow emulator loses keys."""
+    for _ in range(4):
+        tap(field)
+        time.sleep(1.5)
+        for i in range(0, len(value), 8):
+            shell(f"input text {value[i : i + 8]}")
+            time.sleep(0.3)
+        time.sleep(1)
+        shown = [label.strip() for label, _ in nodes()]
+        if value in shown or "•" * len(value) in shown:
+            return
+        print(f"typing in {field} went wrong, trying again", flush=True)
+        shell("input keyevent KEYCODE_MOVE_END " + "KEYCODE_DEL " * 60)
+    raise SystemExit(f"Error: could not type in {field}. On screen: {shown}")
 
 
 def packed(text):
@@ -144,7 +156,7 @@ def receive_sms(sender, text):
             f"{len(text):02X}{packed(text).hex()}"
         ).upper()
         print(f"sms {centre}:", adb("emu", "sms", "pdu", pdu).strip(), flush=True)
-        for _ in range(10):
+        for _ in range(25):
             time.sleep(1)
             if len(inbox()) > before:
                 centres[:] = [centre]
@@ -157,14 +169,21 @@ def add_old_sms(sender, text):
     adb("root")
     time.sleep(3)
     adb("wait-for-device")
-    at = int(time.time() * 1000)
-    print(
-        shell(
+    shell("appops set com.android.shell WRITE_SMS allow")
+    shell("appops set --uid 0 WRITE_SMS allow")
+    before = len(inbox())
+    for _ in range(4):
+        at = int(time.time() * 1000)
+        said = shell(
             f"content insert --uri content://sms/inbox --bind address:s:{sender} "
             f"--bind date:l:{at} --bind date_sent:l:{at} --bind read:i:1 "
-            f"--bind body:s:'{text}'"
-        ).strip()
-    )
+            f"--bind body:s:'{text}' 2>&1"
+        )
+        time.sleep(2)
+        if len(inbox()) > before:
+            return
+        print("the inbox refused an SMS:", said.strip()[:300], flush=True)
+    raise SystemExit("Error: could not put an older SMS on the phone")
 
 
 def bank_text(to, rupees, ref):
@@ -212,6 +231,7 @@ picture("welcome")
 tap("Set up tracking")
 tap("Allow bank SMS")
 time.sleep(2)
+find("SMS messages")
 picture("android-asks")
 tap("Allow")
 find("Connect your UPI apps")

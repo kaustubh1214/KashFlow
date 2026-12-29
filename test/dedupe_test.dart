@@ -49,6 +49,13 @@ void main() {
     expect(combine(app, sms).account, '1001');
   });
 
+  test('a UPI ID is shown as a name', () {
+    expect(_tx('a', payee: 'swiggy@ybl').title, 'Swiggy');
+    expect(_tx('a', payee: '9876543210@ybl').title, '9876543210');
+    expect(_tx('a', payee: 'IRCTC').title, 'IRCTC');
+    expect(_tx('a', payee: '@').title, '@');
+  });
+
   test('two equal payments stay two', () {
     expect(findDuplicate([_tx('a')], _tx('b', minute: 1)), isNull);
     expect(

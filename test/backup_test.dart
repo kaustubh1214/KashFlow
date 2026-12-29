@@ -380,7 +380,7 @@ void main() {
     final one = await phone();
     await one.receive(_sms(1, to: 'qwexports@ybl'));
     expect(one.app.all.single.category, 'Other');
-    await one.app.sortByName({'qwexports': 'Groceries'});
+    await one.app.sortByName({'Qwexports': 'Groceries'});
     await one.receive(_sms(2, to: 'qwexports@ybl', rupees: 75));
     expect(one.app.all, hasLength(2));
     expect(one.app.all.every((t) => t.category == 'Groceries'), isTrue);
@@ -393,12 +393,12 @@ void main() {
     await one.receive(_sms(3, to: 'rahulverma@okaxis', rupees: 40));
     await one.app.setBudget(3200000);
     final sent = jsonEncode(figures(one.app, DateTime.now()));
-    expect(sent, contains('swiggy'));
+    expect(sent, contains('Swiggy'));
     expect(sent, contains('"monthly_budget":32000.0'));
     for (final secret in [
-      '9876543210', '1001', 'HDFC', 'Ref', '63451', 'rahul', //
+      '9876543210', '1001', 'hdfc', 'ref', '63451', 'rahul', //
     ]) {
-      expect(sent, isNot(contains(secret)));
+      expect(sent.toLowerCase(), isNot(contains(secret)));
     }
     final month = (figures(one.app, _paid)['months']! as List).first as Map;
     expect(month['spent'], 340.0);

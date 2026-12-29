@@ -1,6 +1,6 @@
 #!/bin/bash
 # Starts an emulated phone and runs phone/check.py on it.
-# Usage: phone/run.sh <android version> <graphics> <apk>
+# Usage: phone/run.sh <android version> <graphics> <apk> [more emulator options]
 set -e
 export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
 # Both tools must look for the phone in the same place.
@@ -29,7 +29,7 @@ ulimit -c 0
 (
   code=0
   "${start[@]}" emulator @phone -no-window -gpu "$2" -cores 4 -memory 4096 -no-snapshot \
-    -noaudio -no-boot-anim -camera-back none -verbose || code=$?
+    -noaudio -no-boot-anim -camera-back none "${@:4}" -verbose || code=$?
   echo "the emulator ended with exit code $code"
 ) > "$out/emulator.txt" 2>&1 &
 phone=$!
