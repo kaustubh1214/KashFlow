@@ -40,7 +40,8 @@ class HomeScreen extends StatelessWidget {
         18 +
         text.scale(17) * 1.4 +
         text.scale(60) * 1.05 +
-        text.scale(16) * 1.5;
+        text.scale(16) * 1.5 +
+        20;
   }
 
   /// This month's spending so far, as the shape of the flow.

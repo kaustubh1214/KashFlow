@@ -142,7 +142,7 @@ class _FlowBackgroundState extends State<FlowBackground>
     with TickerProviderStateMixin {
   final _controller = FlowController();
 
-  /// The flow pours in from the left once, when the app opens.
+  /// The flow rises from the bottom once, when the app opens.
   late final _pour = AnimationController(
     vsync: this,
     duration: const Duration(milliseconds: 1500),
@@ -238,21 +238,27 @@ class _FlowPainter extends CustomPainter {
     final s = scene();
     if (s == null) return;
 
-    final poured = Curves.easeInOutCubic.transform(pour.value);
-    canvas
-      ..save()
-      ..clipRect(Rect.fromLTRB(0, 0, size.width * poured, size.height));
+    // How far a sheet still has to rise. The deeper ones arrive first.
+    double below(double from) =>
+        (size.height - s.top + 40) *
+        (1 -
+            Interval(
+              from,
+              from + 0.7,
+              curve: Curves.easeOutCubic,
+            ).transform(pour.value));
 
     // Three sheets of water, each a little deeper than the one above it.
     for (var sheet = 0; sheet < 3; sheet++) {
-      final edge = _edge(s, size.width, drop: sheet * s.height * 0.2);
+      final low = below(0.3 - sheet * 0.15);
+      final edge = _edge(s, size.width, drop: sheet * s.height * 0.2 + low);
       final area = Path.from(edge)
         ..lineTo(size.width, size.height)
         ..lineTo(0, size.height)
         ..close();
       final bounds = Rect.fromLTWH(
         0,
-        s.top + sheet * 20,
+        s.top + sheet * 20 + low,
         size.width,
         s.height + 330,
       );
@@ -273,7 +279,7 @@ class _FlowPainter extends CustomPainter {
     }
 
     // The surface: full colour up to today, faint after it.
-    final surface = _edge(s, size.width);
+    final surface = _edge(s, size.width, drop: below(0.3));
     final line = Paint()
       ..style = PaintingStyle.stroke
       ..strokeWidth = 3
@@ -310,7 +316,6 @@ class _FlowPainter extends CustomPainter {
           Paint()..color = KashColors.marigold,
         );
     }
-    canvas.restore();
   }
 
   static void _paintLimit(Canvas canvas, Size size, FlowScene s) {
@@ -322,6 +327,19 @@ class _FlowPainter extends CustomPainter {
     for (var x = 20.0; x < size.width - 24; x += 9) {
       canvas.drawLine(Offset(x, y), Offset(x + 3, y), dash);
     }
+    final label = TextPainter(
+      text: TextSpan(
+        text: 'Budget',
+        style: type(
+          14,
+          color: KashColors.slate.withValues(alpha: s.limitOpacity),
+        ),
+      ),
+      textDirection: TextDirection.ltr,
+    )..layout();
+    label
+      ..paint(canvas, Offset(20, y + 4))
+      ..dispose();
   }
 
   static double _heightAt(FlowScene s, double x) {

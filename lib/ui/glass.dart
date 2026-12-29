@@ -33,7 +33,7 @@ class Glass extends StatelessWidget {
     this.padding = const EdgeInsets.all(20),
     this.radius = 26,
     this.floating = false,
-    this.clear = 0.62,
+    this.clear = 0.44,
   });
 
   final Widget child;
@@ -53,7 +53,7 @@ class Glass extends StatelessWidget {
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
           colors: [
-            Colors.white.withValues(alpha: (clear + 0.14).clamp(0, 1)),
+            Colors.white.withValues(alpha: (clear + 0.2).clamp(0, 1)),
             Colors.white.withValues(alpha: clear),
           ],
         ),
@@ -151,6 +151,7 @@ class _PressableState extends State<Pressable> {
 
   @override
   Widget build(BuildContext context) => Semantics(
+    container: true,
     button: true,
     enabled: widget.onTap != null,
     label: widget.label,

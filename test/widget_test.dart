@@ -2,7 +2,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:kashflow/capture/capture_source.dart';
 import 'package:kashflow/cloud/backup.dart';
 import 'package:kashflow/data/tx.dart';
-import 'package:kashflow/data/tx_store.dart';
 import 'package:kashflow/main.dart';
 import 'package:material_ui/material_ui.dart';
 

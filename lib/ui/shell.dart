@@ -109,6 +109,9 @@ class _ShellState extends State<Shell> {
               ),
             ),
           ),
+          // Lists fade out under the status bar and under the dock.
+          _edge(top: true, height: MediaQuery.paddingOf(context).top + 14),
+          _edge(top: false, height: dockSpace(context) - 6),
           if (MediaQuery.viewInsetsOf(context).bottom == 0)
             Positioned(
               left: 16,
@@ -125,6 +128,30 @@ class _ShellState extends State<Shell> {
     ),
   );
 }
+
+Widget _edge({required bool top, required double height}) => Positioned(
+  left: 0,
+  right: 0,
+  top: top ? 0 : null,
+  bottom: top ? null : 0,
+  height: height,
+  child: IgnorePointer(
+    child: DecoratedBox(
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          begin: top ? Alignment.topCenter : Alignment.bottomCenter,
+          end: top ? Alignment.bottomCenter : Alignment.topCenter,
+          colors: [
+            KashColors.mist.withValues(alpha: 0.96),
+            KashColors.mist.withValues(alpha: top ? 0.8 : 0.7),
+            KashColors.mist.withValues(alpha: 0),
+          ],
+          stops: const [0, 0.5, 1],
+        ),
+      ),
+    ),
+  ),
+);
 
 /// Space a list needs at its end, so the dock never covers the last row.
 double dockSpace(BuildContext context) =>
