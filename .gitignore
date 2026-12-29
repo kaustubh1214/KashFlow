@@ -16,11 +16,11 @@
 *.keystore
 key.properties
 
-# Amplify
-node_modules/
-.amplify/
-amplify_outputs*
-amplifyconfiguration*
+# Backend
+__pycache__/
+.pytest_cache/
+.venv/
+.vercel/
 
 # Secrets
 .env

@@ -4,7 +4,7 @@ An Android expense tracker for India that fills itself in. When you pay by UPI, 
 
 **Rule for every choice: free and open source first.** Paid options are listed only where there is no free one.
 
-**Stack:** Flutter (app), AWS Amplify Gen 2 (login and backup), Codemagic and GitHub Actions (builds), OpenRouter free models (AI).
+**Stack:** Flutter (app), FastAPI on Vercel with a Neon Postgres database (login and backup), Codemagic and GitHub Actions (builds), OpenRouter free models (AI).
 
 **Status:** the code for Phases 0 and 1 is written. It passes its automated tests in the cloud. It has not been tried on a real phone yet.
 
@@ -150,10 +150,12 @@ Android phone (Flutter)
   Dart:   parser, duplicate check, categories
   Local database   <- the main copy, works offline
         | sync from Phase 4 (parsed payments only, never the SMS text)
-AWS Amplify Gen 2 (Mumbai region)
-  Cognito   login
-  AppSync + DynamoDB   backup
-  Lambda "ai-proxy"    holds the OpenRouter key, limits, cache
+FastAPI on Vercel (Singapore)      code in backend/
+  /auth      login, recovery code
+  /sync      backup and restore
+  /ai        Phase 5: holds the OpenRouter key, limits, cache
+        |
+Neon Postgres (Singapore)
         |
 OpenRouter free models
 ```
@@ -175,7 +177,7 @@ OpenRouter free models
 
 ## 7. AI with several free models
 
-**The key never goes inside the APK.** Anyone can unpack an APK and take it. The app calls our Lambda, and the Lambda calls OpenRouter.
+**The key never goes inside the APK.** Anyone can unpack an APK and take it. The app calls our backend, and the backend calls OpenRouter.
 
 **The real limit:** OpenRouter's free models allow 20 requests a minute and **50 a day for the whole account**, shared by all users. More keys or accounts don't raise it. After buying $10 of credit once, it becomes 1,000 a day. Several models help when one is down or busy, but they don't raise the daily limit.
 
@@ -205,19 +207,16 @@ This order is a starting point. We compare them on sample data in Phase 5 before
 
 | Service | Free allowance | Watch out for |
 |---|---|---|
-| AWS Free plan | $100 credit on a new account | **Ends 6 months after sign-up, or sooner if the credit runs out. The account then closes, and data is deleted 90 days later unless you upgrade** |
-| Cognito | 10,000 monthly users, no expiry | Direct or social login |
-| Lambda | 1 million requests a month | |
-| DynamoDB | 25 GB, 25 read/25 write units | Only in "provisioned" mode, so we must set that |
-| AppSync | 250,000 operations a month | Expires after 12 months, then $4 per million |
+| Vercel Hobby | 1 million requests, 4 hours of processor time and 100 GB a month | **Personal, non-commercial use only.** It pauses if a limit is passed, and doesn't charge |
+| Neon Free | 1 GB of Postgres, 100 compute hours and 5 GB of traffic a month | Sleeps after 5 idle minutes and wakes on the next request. Nearest region is Singapore |
 | Codemagic | 250 macOS minutes a month (its docs; its pricing page says 500) | Linux builds are not free. We build only when you ask or push a version tag |
 | GitHub Actions | Free for public repos; 2,000 Linux minutes a month for private ones | Runs the tests on every push. Can also build the APK if Codemagic runs out |
 | OpenRouter | 50 AI requests a day | 1,000 a day after a one-time $10 |
 | Google Play | None | One-time developer fee |
 
-**Don't press "Activate advanced features" in AWS Settings.** It needs the paid plan, removes spend limits and can't be undone. Amplify, Cognito, AppSync, DynamoDB and Lambda are all on the free list without it.
+**Why not AWS:** its free plan ends after 6 months, and it blocks every service until an Indian identity check passes. Vercel and Neon have no end date.
 
-**Before the free plan ends:** either upgrade AWS with a $1 budget alert, or move the backup elsewhere. Because the main copy is on the phone, users keep their data even if the cloud goes away.
+**If we outgrow this:** the backend is ordinary FastAPI and Postgres, so it can move to any host. Because the main copy is on the phone, users keep their data even if the cloud goes away.
 
 ---
 
@@ -243,7 +242,7 @@ Each phase ends with something you can use on your phone.
 | **1. Capture test** (code written) | SMS and UPI capture, parser, duplicate check, splash, onboarding, glass home screen | Your real payments appear by themselves after paying with the app closed |
 | **2. Core app** | Encryption, accounts, category rules, search, quick add, app lock | You can use it daily with no internet |
 | **3. Budgets** | Budgets, alerts, missing-payment check, battery-settings help | A new user is tracking within 2 minutes |
-| **4. Cloud** | Amplify login, sync, backup, delete | Data comes back on a second phone |
+| **4. Cloud** (backend written) | Login, sync, backup, delete | Data comes back on a second phone |
 | **5. AI** | ai-proxy, fallback models, categories, chat, reports | Works with one model down, and stays within the daily limit |
 | **6. Manager features** | Bills, goals, forecast, statement import, export | |
 | **7. Launch** | Privacy policy, Play forms, testers, `lite` version | Approved on Google Play |
@@ -263,8 +262,8 @@ Phase 1 comes early on purpose. Automatic capture is the heart of the app and th
 4. 10 to 20 transaction SMS, with names, account numbers, UPI IDs and reference numbers changed
 
 **Later**
-- Phase 4: connect the GitHub repo in the Amplify console. The backend files are ready in `amplify/`
-- Phase 5: an OpenRouter key. **Don't paste it in chat or in code.** You type it once into Amplify's secret store with a command I'll give you
+- Phase 4: a Vercel account linked to the GitHub repo, and a free Neon database added from Vercel's Storage tab. Steps are in `README.md`
+- Phase 5: an OpenRouter key. **Don't paste it in chat or in code.** You type it once into Vercel's environment variables
 - Phase 7: a Google Play developer account
 
 ---
@@ -275,13 +274,10 @@ Phase 1 comes early on purpose. Automatic capture is the heart of the app and th
 - Play SMS policy: https://support.google.com/googleplay/android-developer/answer/10208820 and https://support.google.com/googleplay/android-developer/answer/16909972
 - Android developer verification: https://developer.android.com/developer-verification/guides
 - Restricted settings: https://www.androidauthority.com/android-15-restricted-settings-sideloading-3481098
-- AWS Free plan: https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/free-tier-plans.html and https://aws.amazon.com/free/terms/
-- AWS pricing: https://aws.amazon.com/cognito/pricing/ , https://aws.amazon.com/appsync/pricing/ , https://aws.amazon.com/lambda/pricing/ , https://aws.amazon.com/dynamodb/pricing/provisioned/
-- Amplify offline support: https://github.com/aws-amplify/amplify-swift/issues/3764
+- Vercel: https://vercel.com/docs/plans/hobby and https://vercel.com/docs/frameworks/backend/fastapi
+- Neon: https://neon.com/docs/introduction/plans and https://neon.com/docs/introduction/regions
 - OpenRouter limits: https://openrouter.ai/docs/api/reference/limits
 - OpenRouter privacy: https://openrouter.ai/docs/guides/privacy/provider-logging
 - Codemagic pricing: https://docs.codemagic.io/billing/pricing/
 - GitHub Actions pricing: https://docs.github.com/en/billing/concepts/product-billing/github-actions
-- AWS services on the free list: https://docs.aws.amazon.com/accounts/latest/reference/supported-services-sign-up-new.html
-- AWS advanced features: https://docs.aws.amazon.com/accounts/latest/reference/activate-advanced-features.html
 - F-Droid listing of PennyWise: https://f-droid.org/packages/com.pennywiseai.tracker/
