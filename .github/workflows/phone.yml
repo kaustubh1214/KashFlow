@@ -24,11 +24,20 @@ jobs:
           flutter-version: 3.50.4
           cache: true
       - run: flutter create --platforms=android --org app --project-name kashflow .
-      - run: flutter build apk --release --target-platform android-x64
+      - run: |
+          mkdir apks
+          flutter build apk --release --target-platform android-x64
+          cp build/app/outputs/flutter-apk/app-release.apk apks/real.apk
+      # Flutter's newer drawing engine crashes the emulator's own graphics
+      # driver. The same app with Flutter's older engine doesn't.
+      - run: |
+          sed -i 's|</application>|<meta-data android:name="io.flutter.embedding.android.EnableImpeller" android:value="false" /></application>|' android/app/src/main/AndroidManifest.xml
+          flutter build apk --release --target-platform android-x64
+          cp build/app/outputs/flutter-apk/app-release.apk apks/older-engine.apk
       - uses: actions/upload-artifact@v7
         with:
           name: phone-apk
-          path: build/app/outputs/flutter-apk/app-release.apk
+          path: apks
           retention-days: 3
 
   use:
@@ -39,16 +48,16 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { name: android-36, android: 36, gpu: swiftshader }
-          - { name: android-36-lavapipe, android: 36, gpu: lavapipe }
-          - { name: android-35, android: 35, gpu: swiftshader }
-          - { name: android-34, android: 34, gpu: swiftshader }
+          - { name: android-36, android: 36, gpu: swiftshader, apk: older-engine }
+          - { name: android-34, android: 34, gpu: swiftshader, apk: older-engine }
+          - { name: android-28, android: 28, gpu: swiftshader, apk: real }
+          - { name: android-36-mesa, android: 36, gpu: host, apk: real }
     steps:
       - uses: actions/checkout@v7
       - uses: actions/download-artifact@v7
         with:
           name: phone-apk
-      - run: bash tools/report.sh bash phone/run.sh ${{ matrix.android }} ${{ matrix.gpu }} "$PWD/app-release.apk"
+      - run: bash tools/report.sh bash phone/run.sh ${{ matrix.android }} ${{ matrix.gpu }} "$PWD/${{ matrix.apk }}.apk"
       - if: always()
         run: |
           mkdir -p phone/out && cd phone/out

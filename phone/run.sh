@@ -17,10 +17,18 @@ sudo chmod 666 /dev/kvm
 echo no | avdmanager create avd -n phone -k "$image" -d pixel_6 --force >> "$out/install.txt" 2>&1
 emulator -version 2> /dev/null | head -1 || true
 
+start=()
+if [ "$2" = host ]; then
+  # Draws with Linux's own software graphics instead of the emulator's.
+  sudo apt-get update -qq > /dev/null
+  sudo apt-get install -yqq xvfb mesa-vulkan-drivers libgl1-mesa-dri libglx-mesa0 libegl1 libvulkan1 >> "$out/install.txt" 2>&1
+  start=(xvfb-run -a -s "-screen 0 1280x2600x24")
+fi
+
 ulimit -c 0
 (
   code=0
-  emulator @phone -no-window -gpu "$2" -cores 4 -memory 4096 -no-snapshot \
+  "${start[@]}" emulator @phone -no-window -gpu "$2" -cores 4 -memory 4096 -no-snapshot \
     -noaudio -no-boot-anim -camera-back none -verbose || code=$?
   echo "the emulator ended with exit code $code"
 ) > "$out/emulator.txt" 2>&1 &
@@ -33,9 +41,9 @@ for _ in $(seq 100); do
 done
 
 set +e
+adb logcat -v time '*:W' flutter:V Flutter:V > "$out/logcat.txt" 2>&1 &
 python3 -u "$(dirname "$0")/check.py" "$3" 2>&1 | tee "$out/result.txt"
 code=${PIPESTATUS[0]}
-timeout 20 adb logcat -d -t 1500 > "$out/logcat.txt" 2>&1 || true
 [ "$code" = 0 ] || grep -aiE "fatal|crash|signal|abort|segfault|terminat|exit code" "$out/emulator.txt" | tail -8 | sed 's/^/Error: emulator: /'
 adb emu kill > /dev/null 2>&1
 exit "$code"
