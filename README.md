@@ -1,7 +1,12 @@
 # KashFlow
 
 An Android expense tracker for India that fills itself in from bank SMS and UPI
-app notifications. The full plan is in [PLAN.md](PLAN.md).
+app notifications. It has budgets, search, insights, an optional backup, and
+answers about your spending from free AI models. The full plan is in
+[PLAN.md](PLAN.md).
+
+A push to the `redesign` branch also draws every screen with made-up payments
+and saves the pictures on the `screens` branch.
 
 ## Build the APK for free
 
@@ -14,12 +19,14 @@ app notifications. The full plan is in [PLAN.md](PLAN.md).
      **Actions > Check** and download `kashflow-apk`.
 
 Test builds are signed with a temporary key, so uninstall the old one before
-installing a new one. Payments can be imported again from your SMS.
+installing a new one. Create an account in the app first, and your payments come
+back when you log in again.
 
 ## Put the backend online for free
 
-The backend in `backend/` is FastAPI with Postgres. It handles login and an
-optional backup of payments. The text of your SMS is never sent to it.
+The backend in `backend/` is FastAPI with Postgres. It handles login, an
+optional backup of payments, and AI answers. The text of your SMS is never sent
+to it.
 
 1. In [Vercel](https://vercel.com/new), sign in with GitHub and import this
    repo. Set **Root Directory** to `backend`.
@@ -27,6 +34,10 @@ optional backup of payments. The text of your SMS is never sent to it.
    **Singapore**, and connect it to the project. This sets `DATABASE_URL`.
 3. Redeploy, then open `/health` on the new address. It should show
    `{"ok":true}`. The tables are created on the first request.
+4. For AI answers, create a key at [OpenRouter](https://openrouter.ai/keys), add
+   it under **Settings > Environment Variables** as `OPENROUTER_API_KEY`, for
+   Production only, and redeploy. Without it, everything else still works.
+5. Put your own address in `lib/cloud/api.dart`.
 
 Its tests need an empty Postgres, and run on every push:
 

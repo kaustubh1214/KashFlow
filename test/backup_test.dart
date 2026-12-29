@@ -386,19 +386,22 @@ void main() {
     expect(one.app.all.every((t) => t.category == 'Groceries'), isTrue);
   });
 
-  test('the AI gets totals, not messages, accounts or phone numbers', () async {
+  test('the AI gets totals and shops, not messages, accounts or people', () async {
     final one = await phone();
     await one.receive(_sms(1));
     await one.receive(_sms(2, to: '9876543210@ybl', rupees: 60));
+    await one.receive(_sms(3, to: 'rahulverma@okaxis', rupees: 40));
     await one.app.setBudget(3200000);
     final sent = jsonEncode(figures(one.app, DateTime.now()));
     expect(sent, contains('swiggy'));
     expect(sent, contains('"monthly_budget":32000.0'));
-    for (final secret in ['9876543210', '1001', 'HDFC', 'Ref', '63451']) {
+    for (final secret in [
+      '9876543210', '1001', 'HDFC', 'Ref', '63451', 'rahul', //
+    ]) {
       expect(sent, isNot(contains(secret)));
     }
     final month = (figures(one.app, _paid)['months']! as List).first as Map;
-    expect(month['spent'], 300.0);
-    expect(month['categories'], {'Food': 240.0, 'Other': 60.0});
+    expect(month['spent'], 340.0);
+    expect(month['categories'], {'Food': 240.0, 'Other': 100.0});
   });
 }

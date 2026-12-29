@@ -149,11 +149,12 @@ class _AskScreenState extends State<AskScreen> {
           point(
             KashIcons.cloud,
             'Sent when you ask: your question, monthly totals, your budget, '
-            'your largest payments and the names you paid.',
+            'your largest payments and the shops you paid.',
           ),
           point(
             KashIcons.never,
-            'Never sent: your SMS, your bank or account numbers, your email.',
+            'Never sent: your SMS, bank, account numbers or email. Names in '
+            'Rent and Other stay on this phone too, as they are often people.',
           ),
           point(
             KashIcons.eye,
@@ -226,12 +227,13 @@ class _AskScreenState extends State<AskScreen> {
           const SizedBox(height: 4),
           Text(
             'KashFlow could not place ${count == 1 ? 'one name' : '$count names'}'
-            ' you paid. AI can suggest a category for each, and you decide.',
+            ' you paid. AI can suggest a category for the shops.',
             style: type(15.5, color: KashColors.slate, height: 1.4),
           ),
           Align(
             alignment: Alignment.centerLeft,
             child: TextButton.icon(
+              style: TextButton.styleFrom(padding: EdgeInsets.zero),
               onPressed: () => showGlassSheet<void>(
                 context,
                 _SortSheet(assistant: _assistant),
@@ -430,7 +432,8 @@ class _StreamPainter extends CustomPainter {
   bool shouldRepaint(_StreamPainter old) => old.time != time;
 }
 
-/// Shows what the AI suggests. Nothing changes until the user saves.
+/// First the user picks which names may be sent, then which suggestions to
+/// keep. Nothing changes until they save.
 class _SortSheet extends StatefulWidget {
   const _SortSheet({required this.assistant});
 
@@ -441,27 +444,38 @@ class _SortSheet extends StatefulWidget {
 }
 
 class _SortSheetState extends State<_SortSheet> {
+  late final _names = widget.assistant.unsortedNames;
   Map<String, String>? _found;
+
+  /// Names left out of the step the user is at.
   final _left = <String>{};
+  bool _loading = false;
   String? _problem;
 
-  @override
-  void initState() {
-    super.initState();
-    _load();
-  }
-
   Future<void> _load() async {
-    setState(() => _problem = null);
+    setState(() {
+      _problem = null;
+      _loading = true;
+    });
     try {
-      final found = await widget.assistant.suggest(
-        widget.assistant.unsortedNames,
-      );
-      if (mounted) setState(() => _found = found);
+      final found = await widget.assistant.suggest([
+        for (final name in _names)
+          if (!_left.contains(name)) name,
+      ]);
+      if (!mounted) return;
+      setState(() {
+        _found = found;
+        _left.clear();
+      });
     } on ApiError catch (e) {
       if (mounted) setState(() => _problem = e.message);
     }
+    if (mounted) setState(() => _loading = false);
   }
+
+  void _toggle(String name) => setState(() {
+    if (!_left.remove(name)) _left.add(name);
+  });
 
   Future<void> _save() async {
     final messenger = ScaffoldMessenger.of(context);
@@ -483,23 +497,48 @@ class _SortSheetState extends State<_SortSheet> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text(
-          'Suggested categories',
+          found == null ? 'Which names may AI see?' : 'Suggested categories',
           style: type(24, weight: 600, width: 108),
         ),
         const SizedBox(height: 10),
-        if (_problem != null) ...[
-          Text(
-            _problem!,
-            style: type(16, color: KashColors.amber, height: 1.4),
-          ),
-          const SizedBox(height: 18),
-          FilledButton(onPressed: _load, child: const Text('Try again')),
-        ] else if (found == null)
+        if (_loading)
           const Padding(
             padding: EdgeInsets.symmetric(vertical: 24),
             child: _Thinking(label: 'Reading the names'),
           )
-        else if (found.isEmpty)
+        else if (found == null) ...[
+          Text(
+            'Only shops help. Tap the people you know, so their names stay on '
+            'this phone.',
+            style: type(16, color: KashColors.slate, height: 1.4),
+          ),
+          const SizedBox(height: 16),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              for (final name in _names)
+                KashChip(
+                  label: name,
+                  selected: !_left.contains(name),
+                  onTap: () => _toggle(name),
+                ),
+            ],
+          ),
+          if (_problem != null)
+            Padding(
+              padding: const EdgeInsets.only(top: 16),
+              child: Text(
+                _problem!,
+                style: type(16, color: KashColors.amber, height: 1.4),
+              ),
+            ),
+          const SizedBox(height: 22),
+          FilledButton(
+            onPressed: _left.length == _names.length ? null : _load,
+            child: const Text('Send and get suggestions'),
+          ),
+        ] else if (found.isEmpty)
           Text(
             'The AI does not know any of these names. Open a payment to choose '
             'its category yourself. The next one to the same name follows.',
@@ -526,15 +565,17 @@ class _SortSheetState extends State<_SortSheet> {
                   ),
                   const SizedBox(width: 10),
                   Flexible(
-                    child: KashChip(
-                      label: _left.contains(e.key) ? 'Other' : e.value,
-                      icon: KashIcons.category(
-                        _left.contains(e.key) ? 'Other' : e.value,
+                    child: Align(
+                      alignment: Alignment.centerRight,
+                      heightFactor: 1,
+                      child: KashChip(
+                        label: _left.contains(e.key) ? 'Other' : e.value,
+                        icon: KashIcons.category(
+                          _left.contains(e.key) ? 'Other' : e.value,
+                        ),
+                        selected: !_left.contains(e.key),
+                        onTap: () => _toggle(e.key),
                       ),
-                      selected: !_left.contains(e.key),
-                      onTap: () => setState(() {
-                        if (!_left.remove(e.key)) _left.add(e.key);
-                      }),
                     ),
                   ),
                 ],

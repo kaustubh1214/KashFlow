@@ -271,6 +271,8 @@ class _FlowSplit extends StatelessWidget {
                                 ),
                                 Text(
                                   _percent(amounts[i] / total),
+                                  maxLines: 1,
+                                  softWrap: false,
                                   style: type(
                                     14.5,
                                     weight: 450,

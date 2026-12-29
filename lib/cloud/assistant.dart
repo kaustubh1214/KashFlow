@@ -95,10 +95,14 @@ String _public(String name) {
   return clean.length > 60 ? clean.substring(0, 60) : clean;
 }
 
+/// Rent, and payments no rule knows, mostly go to people. Their names stay on
+/// the phone.
+bool _isPrivate(Tx t) => t.category == 'Other' || t.category == 'Rent';
+
 double _rupees(int paise) => paise / 100;
 
-/// Everything the AI gets to see: totals, and who was paid most. Never a
-/// message, an account or a bank.
+/// Everything the AI gets to see: totals, and the shops that were paid most.
+/// Never a message, an account, a bank or a person's name.
 Map<String, Object?> figures(AppState app, DateTime now) => {
   'today': '${now.day} ${monthName(now)} ${now.year}',
   if (app.budgetPaise case final budget?) 'monthly_budget': _rupees(budget),
@@ -114,15 +118,16 @@ Map<String, Object?>? _month(AppState app, DateTime month, DateTime now) {
   if (spent.isEmpty && received == 0) return null;
   final inProgress = month.year == now.year && month.month == now.month;
 
-  Map<String, List<Tx>> by(String Function(Tx) key) {
+  Map<String, List<Tx>> by(Iterable<Tx> items, String Function(Tx) key) {
     final groups = <String, List<Tx>>{};
-    for (final t in spent) {
+    for (final t in items) {
       groups.putIfAbsent(key(t), () => []).add(t);
     }
     return groups;
   }
 
-  final payees = by((t) => _public(t.title)).entries.toList()
+  final shops = spent.where((t) => !_isPrivate(t));
+  final payees = by(shops, (t) => _public(t.title)).entries.toList()
     ..sort(
       (a, b) => AppState.total(b.value).compareTo(AppState.total(a.value)),
     );
@@ -138,7 +143,7 @@ Map<String, Object?>? _month(AppState app, DateTime month, DateTime now) {
       ),
     'received': _rupees(received),
     'categories': {
-      for (final e in by((t) => t.category).entries.take(30))
+      for (final e in by(spent, (t) => t.category).entries.take(30))
         e.key: _rupees(AppState.total(e.value)),
     },
     'paid_most_to': [
@@ -152,7 +157,7 @@ Map<String, Object?>? _month(AppState app, DateTime month, DateTime now) {
     'largest_payments': [
       for (final t in largest.take(6))
         {
-          'name': _public(t.title),
+          'name': _isPrivate(t) ? 'Hidden name' : _public(t.title),
           'amount': _rupees(t.amountPaise),
           'day': t.at.day,
           'category': t.category,

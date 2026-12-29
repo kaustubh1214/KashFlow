@@ -209,12 +209,15 @@ void main() {
   testWidgets('AI suggestions change nothing until they are saved', (
     tester,
   ) async {
+    final server = FakeServer();
     final (store, _) = await _open(
       tester,
+      server: server,
       payments: [
         _tx('a', 'Ramesh Stores', 300, 'Other'),
         _tx('b', 'Ramesh Stores', 200, 'Other', days: 1),
         _tx('c', 'Asha', 100, 'Other', days: 2),
+        _tx('e', 'Sri Bhavan', 100, 'Other', days: 2),
         // Somebody's phone number is not sent.
         _tx('d', '9876543210@ybl', 50, 'Other', days: 3),
       ],
@@ -223,8 +226,11 @@ void main() {
     await _tap(tester, find.text('Ask about your spending'));
     await _tap(tester, find.text('Create account and turn on'));
     await _signUp(tester);
-    expect(find.textContaining('2 names'), findsOneWidget);
+    expect(find.textContaining('3 names'), findsOneWidget);
     await _tap(tester, find.text('Suggest categories'));
+    await _tap(tester, find.text('Asha'));
+    await _tap(tester, find.text('Send and get suggestions'));
+    expect(server.lastQuestion['names'], ['Ramesh Stores', 'Sri Bhavan']);
     expect(find.text('Groceries'), findsNWidgets(2));
     expect((await store.load()).every((t) => t.category == 'Other'), isTrue);
 
@@ -236,6 +242,7 @@ void main() {
       'b': 'Groceries',
       'c': 'Other',
       'd': 'Other',
+      'e': 'Other',
     });
     // Lets the note at the bottom and the next backup finish.
     await tester.pump(const Duration(seconds: 5));

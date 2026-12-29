@@ -158,7 +158,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
               text: 'Your messages are read on this phone, and their text never '
                   'leaves it. It is erased after 30 days. OTPs and personal '
                   'messages are not saved at all. AI answers get your totals '
-                  'and the names you paid, only while they are on. KashFlow '
+                  'and the shops you paid, only while they are on. KashFlow '
                   'can\'t move money, and never asks for a UPI PIN or bank '
                   'password.',
               children: [

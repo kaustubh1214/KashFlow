@@ -10,6 +10,14 @@ messages from these MIT-licensed projects:
 - Savvo, Copyright (c) 2026 oxvishall and Savvo contributors
   https://github.com/AfterhoursLabss/savvo.app
 
+The app also contains these files, with their licences next to them in
+`assets/fonts/`:
+
+- Anek Latin, Copyright 2022 The Anek Project Authors, SIL Open Font License 1.1
+  https://github.com/EkType/Anek
+- Phosphor Icons, Copyright (c) 2020 Phosphor Icons, MIT License
+  https://github.com/phosphor-icons/core
+
 ## MIT License
 
 Permission is hereby granted, free of charge, to any person obtaining a copy

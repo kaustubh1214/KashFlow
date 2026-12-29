@@ -6,7 +6,7 @@ An Android expense tracker for India that fills itself in. When you pay by UPI, 
 
 **Stack:** Flutter (app), FastAPI on Vercel with a Neon Postgres database (login and backup), Codemagic and GitHub Actions (builds), OpenRouter free models (AI).
 
-**Status:** the code for Phases 0 and 1 is written. It passes its automated tests in the cloud. It has not been tried on a real phone yet.
+**Status:** the app has automatic capture, budgets, search, insights, login, backup and AI answers. All of it passes automated tests in the cloud. It has not been tried on a real phone yet.
 
 Limits and policies below were checked on 29 December 2026. Items marked **[test]** are assumptions to prove on a real phone.
 
@@ -134,10 +134,11 @@ Google also plans to require verified developers for Android apps worldwide from
 
 ## 5. Design
 
-- **Bright, never black by default.** Soft blue, mint and peach behind the content. The app stays bright even when the phone is in dark mode. A dark version may come later as an optional setting.
-- **Apple-style glass.** Frosted white panels with real blur on the main cards. Long lists use the same look without live blur, so budget phones stay smooth.
-- **Animated splash:** a coin draws itself, a flow line runs through it, then the name appears, in 1.5 seconds.
-- **Smooth motion:** cards rise in once, the monthly total counts up, and screens cross-fade. All of it switches off when the phone is set to reduce animations.
+- **Bright, never black.** Peacock teal on a cool mist, with one marigold accent. The app stays bright even when the phone is in dark mode.
+- **The flow.** The shape behind the home screen is not decoration: it is this month's spending, day by day, with the budget as a dashed line. It rises on the splash screen and changes shape as you move between screens. Insights shows the month as a river that splits into one stream per category.
+- **Apple-style glass.** Frosted panels with real blur over the flow. The panels in a list share one blur, so budget phones stay smooth. **[test]**
+- **One typeface, one icon set.** Anek Latin, an open font from Mumbai with a proper ₹, and Phosphor line icons in a single colour. No emoji, no coloured icon tiles.
+- **Smooth motion:** the logo draws itself, the monthly total counts up, and pages slide while the flow moves under them. All of it switches off when the phone is set to reduce animations.
 
 ---
 
@@ -149,22 +150,22 @@ Android phone (Flutter)
           -> filter drops OTPs and personal messages -> private queue
   Dart:   parser, duplicate check, categories
   Local database   <- the main copy, works offline
-        | sync from Phase 4 (parsed payments only, never the SMS text)
+        | sync, only with an account (parsed payments, never the SMS text)
 FastAPI on Vercel (Singapore)      code in backend/
   /auth      login, recovery code
   /sync      backup and restore
-  /ai        Phase 5: holds the OpenRouter key, limits, cache
+  /ai        holds the OpenRouter key, daily limits
         |
 Neon Postgres (Singapore)
         |
 OpenRouter free models
 ```
 
-- **Phone first, cloud second.** Tracking works with no internet and no login. Today's build has no internet permission at all.
+- **Phone first, cloud second.** Tracking works with no internet and no login. The app only goes online for the account, the backup and AI answers.
 - **The SMS text never leaves the phone,** and is erased from the app after 30 days.
 - **Message rules are data, not code** (`assets/rules/rules.json`), so adding a bank is a small edit plus a sample message.
 - **Money is stored in paise as whole numbers** to avoid rounding errors.
-- **Few packages.** Only `sqflite` and Flutter's own `material_ui`, both open source. Phase 2 adds database encryption and fingerprint lock.
+- **Few packages.** Only `sqflite` and Flutter's own `material_ui`, both open source. Database encryption and fingerprint lock are still to come.
 
 ### Open-source projects we learned from
 
@@ -183,23 +184,22 @@ OpenRouter free models
 
 So AI is the last step, not the first:
 
-1. User rules and a built-in merchant list handle common payees with no AI.
-2. Unknown payees are sent in batches, up to about 30 per request.
-3. Each answer is cached, so a merchant is only looked up once.
-4. Totals are always calculated by the app. AI only explains them, so it can't invent numbers.
-5. Each user gets a daily AI limit. When it runs out, the app says so and everything else keeps working.
+1. Built-in rules handle common payees with no AI.
+2. A shop only has to be sorted once. The next payment to the same name goes to the same category.
+3. Unknown names are sent in one batch, up to 40 per request.
+4. Totals are always calculated by the app. AI only explains them.
+5. Each user gets 15 AI answers a day. When they run out, the app says so and everything else keeps working.
 
-**Models free today** (this list changes often, so it lives in server config, not in the app):
+**Models used** (in `backend/ai.py`, so they can change without a new APK):
 
-| Job | First choice | Fallbacks |
+| Round | Models | Rule |
 |---|---|---|
-| Categories (JSON) | `google/gemma-4-26b-a4b-it:free` | `z-ai/glm-5.3:free`, `openrouter/free` |
-| Chat and reports | `z-ai/glm-5.3:free` | `google/gemma-4-31b-it:free`, `openrouter/free` |
-| Receipt photos | `google/gemma-4-31b-it:free` | `nvidia/nemotron-3.5-super-vl:free`, `openrouter/free` |
+| First | GLM (latest free), Gemma 4 31B, Intellect 4 | Only companies that don't keep or train on what they receive |
+| Then | Gemma 4 26B, OpenRouter's own free pick | Any free model |
 
-This order is a starting point. We compare them on sample data in Phase 5 before fixing it.
+Only free models may be listed. A test checks it, because falling back to a paid model would cost money.
 
-**Privacy:** some free providers may store or train on prompts. We send only payee, amount, category and date, with no names, phone numbers, account numbers or UPI IDs. We also set OpenRouter's `data_collection: "deny"` and check which free models still work with it. **[test]** Person-to-person payments are not sent to AI.
+**Privacy:** AI is off until the user reads what is sent and turns it on. The app sends the question, monthly totals, the budget, the largest payments and the shops that were paid. It never sends SMS text, accounts, banks, phone numbers or the email. Names under Rent and Other stay on the phone, because they are often people. For category suggestions the user picks which names may be sent. The backend saves none of it.
 
 ---
 
@@ -240,10 +240,10 @@ Each phase ends with something you can use on your phone.
 |---|---|---|
 | **0. Setup** (code written) | Flutter project, tests, Codemagic and GitHub builds | An APK built in the cloud opens on your phone |
 | **1. Capture test** (code written) | SMS and UPI capture, parser, duplicate check, splash, onboarding, glass home screen | Your real payments appear by themselves after paying with the app closed |
-| **2. Core app** | Encryption, accounts, category rules, search, quick add, app lock | You can use it daily with no internet |
-| **3. Budgets** | Budgets, alerts, missing-payment check, battery-settings help | A new user is tracking within 2 minutes |
-| **4. Cloud** (backend written) | Login, sync, backup, delete | Data comes back on a second phone |
-| **5. AI** | ai-proxy, fallback models, categories, chat, reports | Works with one model down, and stays within the daily limit |
+| **2. Core app** (search, quick add, categories done) | Encryption, accounts, category rules, search, quick add, app lock | You can use it daily with no internet |
+| **3. Budgets** (monthly budget done) | Budgets, alerts, missing-payment check, battery-settings help | A new user is tracking within 2 minutes |
+| **4. Cloud** (done) | Login, sync, backup, delete | Data comes back on a second phone |
+| **5. AI** (answers and categories done) | Fallback models, categories, chat, reports | Works with one model down, and stays within the daily limit |
 | **6. Manager features** | Bills, goals, forecast, statement import, export | |
 | **7. Launch** | Privacy policy, Play forms, testers, `lite` version | Approved on Google Play |
 

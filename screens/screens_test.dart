@@ -191,7 +191,9 @@ void main() {
     await tap(tester, find.text('I saved it'));
     await shot(tester, '17-ask');
     await tap(tester, find.text('Suggest categories'));
-    await shot(tester, '18-sort');
+    await shot(tester, '18-sort-names');
+    await tap(tester, find.text('Send and get suggestions'));
+    await shot(tester, '18-sort-result');
     await tap(tester, find.text('Cancel'));
     server
       ..aiAnswer =
