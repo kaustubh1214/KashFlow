@@ -1,0 +1,2116 @@
+INFO         | Android emulator version 37.3.10.0 (build_id 16970787) (CL:N/A)
+INFO         | Graphics backend: gfxstream
+DEBUG   | Current emulator version 37.3.10 is the same as the required version 37.3.10.
+INFO         | Found AVD name 'phone'
+INFO         | Found AVD target architecture: x86_64
+INFO         | argv[0]: 'emulator'; program directory: '/usr/local/lib/android/sdk/emulator'
+INFO         | Found systemPath /usr/local/lib/android/sdk/system-images/android-28/google_apis/x86_64/
+DEBUG   | running in CI: true
+DEBUG   | autoconfig: -skin 1080x2400
+DEBUG   | autoconfig: -skindir (null)
+INFO         | Saving last run QEMU version for the AVD to 2
+DEBUG   | init, loading /usr/local/lib/android/sdk/emulator/lib/advancedFeatures.ini
+DEBUG   | FeatureControl::initHostFeatureAndParseDefault: GLPipeChecksum = on
+DEBUG   | FeatureControl::initHostFeatureAndParseDefault: ForceANGLE = off
+DEBUG   | FeatureControl::initHostFeatureAndParseDefault: ForceSwiftshader = off
+DEBUG   | FeatureControl::initHostFeatureAndParseDefault: HYPERV = off
+DEBUG   | FeatureControl::initHostFeatureAndParseDefault: HVF = on
+DEBUG   | FeatureControl::initHostFeatureAndParseDefault: KVM = off
+DEBUG   | FeatureControl::initHostFeatureAndParseDefault: FastSnapshotV1 = on
+DEBUG   | FeatureControl::initHostFeatureAndParseDefault: ScreenRecording = on
+DEBUG   | FeatureControl::initHostFeatureAndParseDefault: VirtualScene = on
+DEBUG   | FeatureControl::initHostFeatureAndParseDefault: VideoPlayback = off
+DEBUG   | FeatureControl::initHostFeatureAndParseDefault: GenericSnapshotsUI = on
+DEBUG   | FeatureControl::initHostFeatureAndParseDefault: WindowsOnDemandSnapshotLoad = on
+DEBUG   | FeatureControl::initHostFeatureAndParseDefault: WindowsHypervisorPlatform = on
+DEBUG   | FeatureControl::initHostFeatureAndParseDefault: LocationUiV2 = on
+DEBUG   | FeatureControl::initHostFeatureAndParseDefault: SnapshotAdb = off
+DEBUG   | FeatureControl::initHostFeatureAndParseDefault: QuickbootFileBacked = on
+DEBUG   | FeatureControl::initHostFeatureAndParseDefault: OnDemandSnapshotLoad = off
+DEBUG   | FeatureControl::initHostFeatureAndParseDefault: Vulkan = off
+DEBUG   | FeatureControl::initHostFeatureAndParseDefault: IpDisconnectOnLoad = off
+DEBUG   | FeatureControl::initHostFeatureAndParseDefault: HasSharedSlotsHostMemoryAllocator = on
+DEBUG   | FeatureControl::initHostFeatureAndParseDefault: CarVHalTable = on
+DEBUG   | FeatureControl::initHostFeatureAndParseDefault: VulkanSnapshots = off
+DEBUG   | FeatureControl::initHostFeatureAndParseDefault: DynamicMediaProfile = off
+DEBUG   | FeatureControl::initHostFeatureAndParseDefault: CarVhalReplay = on
+DEBUG   | FeatureControl::initHostFeatureAndParseDefault: NoDelayCloseColorBuffer = off
+DEBUG   | FeatureControl::initHostFeatureAndParseDefault: NoDeviceFrame = off
+DEBUG   | FeatureControl::initHostFeatureAndParseDefault: VirtioGpuNativeSync = off
+DEBUG   | FeatureControl::initHostFeatureAndParseDefault: VulkanShaderFloat16Int8 = on
+DEBUG   | FeatureControl::initHostFeatureAndParseDefault: CarRotary = on
+DEBUG   | FeatureControl::initHostFeatureAndParseDefault: TvRemote = on
+DEBUG   | FeatureControl::initHostFeatureAndParseDefault: GuestUsesAngle = off
+DEBUG   | FeatureControl::initHostFeatureAndParseDefault: VirtioGpuFenceContexts = off
+DEBUG   | FeatureControl::initHostFeatureAndParseDefault: AsyncComposeSupport = off
+DEBUG   | FeatureControl::initHostFeatureAndParseDefault: VulkanAstcLdrEmulation = on
+DEBUG   | FeatureControl::initHostFeatureAndParseDefault: VulkanYcbcrEmulation = off
+DEBUG   | FeatureControl::initHostFeatureAndParseDefault: NetsimWebUi = on
+DEBUG   | FeatureControl::initHostFeatureAndParseDefault: NetsimCliUi = on
+DEBUG   | FeatureControl::initHostFeatureAndParseDefault: WiFiPacketStream = on
+DEBUG   | FeatureControl::initHostFeatureAndParseDefault: VulkanAllocateDeviceMemoryOnly = off
+DEBUG   | FeatureControl::initHostFeatureAndParseDefault: VulkanAllocateHostMemory = off
+DEBUG   | FeatureControl::initHostFeatureAndParseDefault: QtRawKeyboardInput = off
+DEBUG   | FeatureControl::initHostFeatureAndParseDefault: BypassVulkanDeviceFeatureOverrides = off
+DEBUG   | FeatureControl::initHostFeatureAndParseDefault: VulkanDebugUtils = off
+DEBUG   | FeatureControl::initHostFeatureAndParseDefault: VulkanCommandBufferCheckpoints = off
+DEBUG   | FeatureControl::initHostFeatureAndParseDefault: VulkanVirtualQueue = on
+DEBUG   | FeatureControl::initHostFeatureAndParseDefault: VulkanRobustness = off
+DEBUG   | FeatureControl::initHostFeatureAndParseDefault: ForceLavapipe = off
+DEBUG   | FeatureControl::initHostFeatureAndParseDefault: ForceLavapipeForSoftwareRendering = off
+DEBUG   | FeatureControl::initHostFeatureAndParseDefault: ForceGpuHost = off
+DEBUG   | FeatureControl::initHostFeatureAndParseDefault: ForceGpuSoftware = off
+DEBUG   | FeatureControl::initHostFeatureAndParseDefault: NetsimX = off
+DEBUG   | FeatureControl::initHostFeatureAndParseDefault: VulkanProtectedMemoryEmulation = off
+DEBUG   | FeatureControl::initHostFeatureAndParseDefault: VulkanUseDedicatedAhbMemoryType = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: GrallocSync = off
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: GrallocSync (guest) = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: EncryptUserData = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: EncryptUserData (guest) = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: IntelPerformanceMonitoringUnit = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: IntelPerformanceMonitoringUnit (guest) = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: GLAsyncSwap = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: GLAsyncSwap (guest) = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: GLDMA = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: GLDMA (guest) = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: GLDMA2 = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: GLDirectMem = off
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: GLESDynamicVersion = off
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: GLESDynamicVersion (guest) = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: Wifi = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: Wifi (guest) = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: PlayStoreImage = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: LogcatPipe = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: LogcatPipe (guest) = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: SystemAsRoot = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: SystemAsRoot (guest) = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: KernelDeviceTreeBlobSupport = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: DynamicPartition = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: RefCountPipe = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: RefCountPipe (guest) = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: HostComposition = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: WifiConfigurable = off
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: VirtioInput = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: MultiDisplay = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: VulkanNullOptionalStrings = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: YUV420888toNV21 = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: YUV420888toNV21 (guest) = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: YUVCache = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: YUVCache (guest) = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: KeycodeForwarding = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: VulkanIgnoredHandles = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: VirtioGpuNext = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: Mac80211hwsimUserspaceManaged = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: HardwareDecoder = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: VirtioWifi = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: ModemSimulator = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: VirtioMouse = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: VirtconsoleLogcat = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: VirtioVsockPipe = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: VulkanQueueSubmitWithCommands = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: VulkanBatchedDescriptorSetUpdate = off
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: Minigbm = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: GnssGrpcV1 = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: AndroidbootProps = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: AndroidbootProps2 = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: DeviceSkinOverlay = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: DeviceStateOnBoot = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: HWCMultiConfigs = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: VirtioSndCard = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: VirtioTablet = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: VsockSnapshotLoadFixed_b231345789 = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: DownloadableSnapshot = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: SupportPixelFold = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: DeviceKeyboardHasAssistKey = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: Uwb = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: GuestAngle = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: AndroidVirtualizationFramework = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: XrModeUI = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: VirtioDualModeMouse = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: DualModeMouseDisplayHostCursor = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: AllAppsForHomeTray = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: MicrophoneToggleUI = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: QemuCameraSensorOrientation = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: XrDimming = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: XrHandAndEyePointers = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: Nfc = off
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: XrStatusLed = on
+DEBUG   | Could not read feature patterns file /home/runner/.android/emu-last-feature-flags.protobuf into string, failed.
+DEBUG   | Could not find downloaded feature flags, trying /usr/local/lib/android/sdk/emulator/lib/emu-original-feature-flags.protobuf
+DEBUG   | Failed to parse '/usr/local/lib/android/sdk/emulator/lib/emu-original-feature-flags.protobuf' file in binary mode, retrying in text mode
+DEBUG   | Downloading new feature patterns.
+DEBUG   | autoconfig: -kernel /usr/local/lib/android/sdk/system-images/android-28/google_apis/x86_64//kernel-ranchu
+DEBUG   | Target arch = 'x86_64'
+DEBUG   | Auto-detect: Kernel image requires new device naming scheme.
+DEBUG   | Auto-detect: Kernel does not support YAFFS2 partitions.
+DEBUG   | autoconfig: -ramdisk /usr/local/lib/android/sdk/system-images/android-28/google_apis/x86_64//ramdisk.img
+DEBUG   | Using initial system image: /usr/local/lib/android/sdk/system-images/android-28/google_apis/x86_64//system.img
+DEBUG   | Using initial vendor image: /usr/local/lib/android/sdk/system-images/android-28/google_apis/x86_64//vendor.img
+DEBUG   | autoconfig: -initdata /home/runner/.android/avd/phone.avd/userdata.img
+DEBUG   | autoconfig: -cache /home/runner/.android/avd/phone.avd/cache.img
+DEBUG   | Physical RAM size: 4096MB
+DEBUG   | VM heap size 228MB is below hardware specified minimum of 576MB,setting it to that value
+DEBUG   | System image is read only
+DEBUG   | Found 1 DNS servers:
+DEBUG   | 	127.0.0.53
+##############################################################################
+##                        WARNING - ACTION REQUIRED                         ##
+##  Consider using the '-metrics-collection' flag to help improve the       ##
+##  emulator by sending anonymized usage data. Or use the '-no-metrics'     ##
+##  flag to bypass this warning and turn off the metrics collection.        ##
+##  In a future release this warning will turn into a one-time blocking     ##
+##  prompt to ask for explicit user input regarding metrics collection.     ##
+##                                                                          ##
+##  Please see '-help-metrics-collection' for more details. You can use     ##
+##  '-metrics-to-file' or '-metrics-to-console' flags to see what type of   ##
+##  data is being collected by emulator as part of usage statistics.        ##
+##############################################################################
+INFO         | Guest GLES Driver: Auto (ext controls)
+DEBUG   | FeatureControl::setIfNotOverriden: ForceSwiftshader is changed to enabled
+DEBUG   | emuglConfig_init: gpu_mode_requested: swiftshader, no_window: 1
+
+DEBUG   | Crash dump message: 'emuglConfig_init: gpu_mode_requested: swiftshader, no_window: 1'
+INFO         | emuglConfig_init: vulkan_mode_selected:swiftshader gles_mode_selected:swiftshader
+DEBUG   | setCurrentRenderer: swiftshader swiftshader gles:Swiftshader Indirect vulkan:Swiftshader Indirect
+DEBUG   | emuglConfig_init: GPU emulation enabled using Vulkan:'swiftshader' GLES:'swiftshader' modes
+
+DEBUG   | Crash dump message: 'emuglConfig_init: GPU emulation enabled using Vulkan:'swiftshader' GLES:'swiftshader' modes'
+DEBUG   | Crash dump message: 'Deciding if GLDirectMem/Vulkan should be enabled. Selected GLES renderer: Swiftshader Indirect Selected Vulkan renderer: Swiftshader Indirect API level: 28 '
+DEBUG   | Crash dump message: 'Host GPU selected, not enabling Vulkan because API level is < 29.'
+DEBUG   | GPU emulation enabled using Vulkan:'swiftshader' GLES:'swiftshader' modes
+DEBUG   | Adding to the library search path: /usr/local/lib/android/sdk/emulator/lib64/gles_swiftshader
+
+INFO         | Checking system compatibility:
+INFO         |   Checking: hasSufficientDiskSpace
+INFO         |      Ok: Disk space requirements to run avd: `phone` are met
+INFO         |   Checking: hasSufficientHwGpu
+INFO         |      Ok: Hardware GPU compatibility checks are not required
+INFO         |   Checking: hasSufficientSystem
+INFO         |      Ok: System requirements to run avd: `phone` are met
+DEBUG   | found magic skin width=1080 height=2400 bpp=32
+
+DEBUG   | FeatureControl::setIfNotOverriden: QuickbootFileBacked is changed to disabled
+WARNING      | Feature QuickbootFileBacked is disabled due to stability issues, if you really want that, the environment variable ANDROID_EMU_FORCE_QUICKBOOT_FILE_BACKED need to set to 1
+DEBUG   | Creating ext4 userdata partition: /home/runner/.android/avd/phone.avd/data
+DEBUG   | path_copy_file: source file is un-readable: /home/runner/.android/adbkey.pub
+
+DEBUG   | path_copy_file: source file is un-readable: /home/runner/.android/adbkey
+
+DEBUG   | generate_key(/home/runner/.android/adbkey)...
+DEBUG   | Fall back to adbkey /home/runner/.android/adbkey successfully
+Creating filesystem with parameters:
+    Size: 6442450944
+    Block size: 4096
+    Blocks per group: 32768
+    Inodes per group: 8192
+    Inode size: 256
+    Journal blocks: 24576
+    Label: 
+    Blocks: 1572864
+    Block groups: 48
+    Reserved block group size: 383
+Created filesystem with 61/393216 inodes and 56522/1572864 blocks
+DEBUG   | Creating empty ext4 cache partition: /home/runner/.android/avd/phone.avd/cache.img
+Creating filesystem with parameters:
+    Size: 69206016
+    Block size: 4096
+    Blocks per group: 32768
+    Inodes per group: 4224
+    Inode size: 256
+    Journal blocks: 1024
+    Label: 
+    Blocks: 16896
+    Block groups: 1
+    Reserved block group size: 7
+Created filesystem with 11/4224 inodes and 1302/16896 blocks
+DEBUG   | CPU Acceleration: working
+DEBUG   | CPU Acceleration status: KVM (version 12) is installed and usable.
+DEBUG   | handleCpuAcceleration: feature check for hvf
+DEBUG   | FeatureControl::setIfNotOverriden: HasSharedSlotsHostMemoryAllocator is changed to disabled
+DEBUG   | registered 'boot-properties' qemud service
+DEBUG   | Adding boot property: 'qemu.cmdline' = 'androidboot.logcat=*:V androidboot.consolepipe=qemu_pipe,pipe:logcat'
+DEBUG   | Adding boot property: 'qemu.logcat' = 'start'
+WARNING      | FeatureControl is requesting a non existing feature.
+DEBUG   | Path:/usr/local/lib/android/sdk/platform-tools/adb protocol version: 41
+DEBUG   | Path:/usr/local/lib/android/sdk/platform-tools/adb protocol version: 41
+DEBUG   | Path:/usr/local/lib/android/sdk/platform-tools/adb protocol version: 41
+DEBUG   | Found: 3 adb executables
+DEBUG   | Adb: /usr/local/lib/android/sdk/platform-tools/adb
+DEBUG   | Adb: /usr/local/lib/android/sdk/platform-tools/adb
+DEBUG   | Adb: /usr/local/lib/android/sdk/platform-tools/adb
+DEBUG   | Path:/usr/local/lib/android/sdk/platform-tools/adb protocol version: 41
+DEBUG   | Path:/usr/local/lib/android/sdk/platform-tools/adb protocol version: 41
+DEBUG   | Path:/usr/local/lib/android/sdk/platform-tools/adb protocol version: 41
+DEBUG   | emulator_window_framebuffer_create: 1080x2400
+
+INFO         | Storing crashdata in: /tmp/android-runner/emu-crash-37.3.10.db, detection is enabled for process: 2573
+DEBUG   | FeatureControl::setIfNotOverridenOrGuestDisabled: GLESDynamicVersion is changed to enabled
+INFO         | Initializing gfxstream backend
+INFO         | startOpenglesRendererImpl: gpu info
+INFO         | 
+DEBUG   | gfxstreamFeature:GlPipeChecksum = 1
+DEBUG   | gfxstreamFeature:Vulkan = 0
+DEBUG   | gfxstreamFeature:HasSharedSlotsHostMemoryAllocator = 0
+DEBUG   | gfxstreamFeature:VulkanSnapshots = 0
+DEBUG   | gfxstreamFeature:NoDelayCloseColorBuffer = 0
+DEBUG   | gfxstreamFeature:VirtioGpuNativeSync = 0
+DEBUG   | gfxstreamFeature:VulkanShaderFloat16Int8 = 1
+DEBUG   | gfxstreamFeature:NativeTextureDecompression = 0
+DEBUG   | gfxstreamFeature:VulkanNativeSwapchain = 0
+DEBUG   | gfxstreamFeature:VirtioGpuFenceContexts = 0
+DEBUG   | gfxstreamFeature:AsyncComposeSupport = 0
+DEBUG   | gfxstreamFeature:ExternalBlob = 0
+DEBUG   | gfxstreamFeature:SystemBlob = 0
+DEBUG   | gfxstreamFeature:GrallocSync = 0
+DEBUG   | gfxstreamFeature:GlAsyncSwap = 1
+DEBUG   | gfxstreamFeature:GlDma = 1
+DEBUG   | gfxstreamFeature:GlDma2 = 0
+DEBUG   | gfxstreamFeature:GlDirectMem = 0
+DEBUG   | gfxstreamFeature:GlesDynamicVersion = 1
+DEBUG   | gfxstreamFeature:RefCountPipe = 1
+DEBUG   | gfxstreamFeature:HostComposition = 0
+DEBUG   | gfxstreamFeature:VulkanNullOptionalStrings = 0
+DEBUG   | gfxstreamFeature:Yuv420888ToNv21 = 1
+DEBUG   | gfxstreamFeature:YuvCache = 1
+DEBUG   | gfxstreamFeature:VulkanIgnoredHandles = 0
+DEBUG   | gfxstreamFeature:VirtioGpuNext = 0
+DEBUG   | gfxstreamFeature:VulkanQueueSubmitWithCommands = 0
+DEBUG   | gfxstreamFeature:VulkanBatchedDescriptorSetUpdate = 0
+DEBUG   | gfxstreamFeature:Minigbm = 0
+DEBUG   | gfxstreamFeature:HwcMultiConfigs = 0
+DEBUG   | gfxstreamFeature:VulkanAllocateDeviceMemoryOnly = 0
+DEBUG   | gfxstreamFeature:VulkanAllocateHostMemory = 0
+DEBUG   | gfxstreamFeature:GuestVulkanOnly = 0
+DEBUG   | gfxstreamFeature:BypassVulkanDeviceFeatureOverrides = 0
+DEBUG   | gfxstreamFeature:VulkanDebugUtils = 0
+DEBUG   | gfxstreamFeature:VulkanCommandBufferCheckpoints = 0
+DEBUG   | gfxstreamFeature:VulkanVirtualQueue = 1
+DEBUG   | gfxstreamFeature:VulkanRobustness = 0
+DEBUG   | gfxstreamFeature:VulkanProtectedMemoryEmulation = 0
+DEBUG   | gfxstreamFeature:VulkanUseDedicatedAhbMemoryType = 1
+DEBUG   | RenderWindow: CMD_INITIALIZE w=1080 h=2400
+DEBUG   | FrameBuffer::initialize()
+DEBUG   | Creating Framebuffer: 1080x2400, useSubWindow=1
+DEBUG   | create display 0
+DEBUG   | setDisplayPose 0 x 0 y 0 w 1080 h 2400 dpi 0
+VERBOSE | SharedLibrary::open for [libGLESv2.so]: not found in map, open for the first time
+VERBOSE | SharedLibrary::open for [libGLESv2.so] (posix): begin
+VERBOSE | Calling dlopen on /usr/local/lib/android/sdk/emulator/lib64/gles_swiftshader/libGLESv2.so.
+VERBOSE | SharedLibrary::open succeeded for [libGLESv2.so].
+VERBOSE | SharedLibrary::open for [libEGL.so]: not found in map, open for the first time
+VERBOSE | SharedLibrary::open for [libEGL.so] (posix): begin
+VERBOSE | Calling dlopen on /usr/local/lib/android/sdk/emulator/lib64/gles_swiftshader/libEGL.so.
+VERBOSE | SharedLibrary::open succeeded for [libEGL.so].
+VERBOSE | EglOsEglDisplay: client exts: [EGL_KHR_create_context EGL_KHR_get_all_proc_addresses EGL_KHR_gl_texture_2D_image EGL_KHR_gl_texture_cubemap_image EGL_KHR_gl_renderbuffer_image EGL_KHR_fence_sync EGL_KHR_image_base EGL_ANDROID_framebuffer_target EGL_ANDROID_recordable]
+INFO         | SharedLibrary::open for [libX11]
+VERBOSE | SharedLibrary::open for [libX11]: not found in map, open for the first time
+VERBOSE | SharedLibrary::open for [libX11] (posix): begin
+VERBOSE | Calling dlopen on /usr/local/lib/android/sdk/emulator/lib64/gles_swiftshader/libX11.so.
+VERBOSE | Calling dlopen on /usr/local/lib/android/sdk/emulator/lib64/vulkan/libX11.so.
+VERBOSE | Calling dlopen on /usr/local/lib/android/sdk/emulator/lib64/gles_swiftshader/libX11.so.
+VERBOSE | Calling dlopen on /usr/local/lib/android/sdk/emulator/lib64/libX11.so.
+VERBOSE | SharedLibrary::open for [libX11] (posix,linux): call dlopen on [libX11.so]
+VERBOSE | SharedLibrary::open for [libX11] failed (posix). dlerror: []
+WARNING      | Could not open libX11.so, try libX11.so.6
+INFO         | SharedLibrary::open for [libX11.so.6]
+VERBOSE | SharedLibrary::open for [libX11.so.6]: not found in map, open for the first time
+VERBOSE | SharedLibrary::open for [libX11.so.6] (posix): begin
+VERBOSE | Calling dlopen on /usr/local/lib/android/sdk/emulator/lib64/gles_swiftshader/libX11.so.6.
+VERBOSE | Calling dlopen on /usr/local/lib/android/sdk/emulator/lib64/vulkan/libX11.so.6.
+VERBOSE | Calling dlopen on /usr/local/lib/android/sdk/emulator/lib64/gles_swiftshader/libX11.so.6.
+VERBOSE | Calling dlopen on /usr/local/lib/android/sdk/emulator/lib64/libX11.so.6.
+VERBOSE | SharedLibrary::open for [libX11.so.6] (posix,linux): call dlopen on [libX11.so.6]
+VERBOSE | SharedLibrary::open succeeded for [libX11.so.6].
+INFO         | SharedLibrary::open for [libX11-xcb]
+VERBOSE | SharedLibrary::open for [libX11-xcb]: not found in map, open for the first time
+VERBOSE | SharedLibrary::open for [libX11-xcb] (posix): begin
+VERBOSE | Calling dlopen on /usr/local/lib/android/sdk/emulator/lib64/gles_swiftshader/libX11-xcb.so.
+VERBOSE | Calling dlopen on /usr/local/lib/android/sdk/emulator/lib64/vulkan/libX11-xcb.so.
+VERBOSE | Calling dlopen on /usr/local/lib/android/sdk/emulator/lib64/gles_swiftshader/libX11-xcb.so.
+VERBOSE | Calling dlopen on /usr/local/lib/android/sdk/emulator/lib64/libX11-xcb.so.
+VERBOSE | SharedLibrary::open for [libX11-xcb] (posix,linux): call dlopen on [libX11-xcb.so]
+VERBOSE | SharedLibrary::open for [libX11-xcb] failed (posix). dlerror: []
+WARNING      | Could not open libX11-xcb.so, try libX11-xcb.so.1
+INFO         | SharedLibrary::open for [libX11-xcb.so.1]
+VERBOSE | SharedLibrary::open for [libX11-xcb.so.1]: not found in map, open for the first time
+VERBOSE | SharedLibrary::open for [libX11-xcb.so.1] (posix): begin
+VERBOSE | Calling dlopen on /usr/local/lib/android/sdk/emulator/lib64/gles_swiftshader/libX11-xcb.so.1.
+VERBOSE | Calling dlopen on /usr/local/lib/android/sdk/emulator/lib64/vulkan/libX11-xcb.so.1.
+VERBOSE | Calling dlopen on /usr/local/lib/android/sdk/emulator/lib64/gles_swiftshader/libX11-xcb.so.1.
+VERBOSE | Calling dlopen on /usr/local/lib/android/sdk/emulator/lib64/libX11-xcb.so.1.
+VERBOSE | SharedLibrary::open for [libX11-xcb.so.1] (posix,linux): call dlopen on [libX11-xcb.so.1]
+VERBOSE | SharedLibrary::open succeeded for [libX11-xcb.so.1].
+DEBUG   | call eglInitialize
+VERBOSE | queryConfigs: num configs: 75
+INFO         | queryConfigs: Host EGL config 0x10 was not added
+INFO         | queryConfigs: Host EGL config 0x11 was not added
+INFO         | queryConfigs: Host EGL config 0x12 was not added
+INFO         | queryConfigs: Host EGL config 0x13 was not added
+INFO         | queryConfigs: Host EGL config 0x14 was not added
+INFO         | queryConfigs: Host EGL config 0x15 was not added
+INFO         | queryConfigs: Host EGL config 0x17 was not added
+INFO         | queryConfigs: Host EGL config 0x18 was not added
+INFO         | queryConfigs: Host EGL config 0x19 was not added
+INFO         | queryConfigs: Host EGL config 0x1a was not added
+INFO         | queryConfigs: Host EGL config 0x1b was not added
+INFO         | queryConfigs: Host EGL config 0x1c was not added
+INFO         | queryConfigs: Host EGL config 0x1d was not added
+INFO         | queryConfigs: Host EGL config 0x1e was not added
+INFO         | queryConfigs: Host EGL config 0x1f was not added
+INFO         | queryConfigs: Host EGL config 0x21 was not added
+INFO         | queryConfigs: Host EGL config 0x22 was not added
+INFO         | queryConfigs: Host EGL config 0x23 was not added
+INFO         | queryConfigs: Host EGL config 0x24 was not added
+INFO         | queryConfigs: Host EGL config 0x25 was not added
+INFO         | queryConfigs: Host EGL config 0x26 was not added
+INFO         | queryConfigs: Host EGL config 0x27 was not added
+INFO         | queryConfigs: Host EGL config 0x28 was not added
+INFO         | queryConfigs: Host EGL config 0x29 was not added
+INFO         | queryConfigs: Host EGL config 0x2a was not added
+INFO         | queryConfigs: Host EGL config 0x2b was not added
+INFO         | queryConfigs: Host EGL config 0x2c was not added
+INFO         | queryConfigs: Host EGL config 0x2d was not added
+INFO         | queryConfigs: Host EGL config 0x2e was not added
+INFO         | queryConfigs: Host EGL config 0x2f was not added
+INFO         | queryConfigs: Host EGL config 0x30 was not added
+INFO         | queryConfigs: Host EGL config 0x31 was not added
+INFO         | queryConfigs: Host EGL config 0x32 was not added
+INFO         | queryConfigs: Host EGL config 0x33 was not added
+INFO         | queryConfigs: Host EGL config 0x35 was not added
+INFO         | queryConfigs: Host EGL config 0x36 was not added
+INFO         | queryConfigs: Host EGL config 0x37 was not added
+INFO         | queryConfigs: Host EGL config 0x38 was not added
+INFO         | queryConfigs: Host EGL config 0x39 was not added
+INFO         | queryConfigs: Host EGL config 0x3a was not added
+INFO         | queryConfigs: Host EGL config 0x3b was not added
+INFO         | queryConfigs: Host EGL config 0x3c was not added
+INFO         | queryConfigs: Host EGL config 0x3d was not added
+INFO         | queryConfigs: Host EGL config 0x3f was not added
+INFO         | queryConfigs: Host EGL config 0x40 was not added
+INFO         | queryConfigs: Host EGL config 0x41 was not added
+INFO         | queryConfigs: Host EGL config 0x42 was not added
+INFO         | queryConfigs: Host EGL config 0x43 was not added
+INFO         | queryConfigs: Host EGL config 0x44 was not added
+INFO         | queryConfigs: Host EGL config 0x45 was not added
+INFO         | queryConfigs: Host EGL config 0x46 was not added
+INFO         | queryConfigs: Host EGL config 0x47 was not added
+INFO         | queryConfigs: Host EGL config 0x48 was not added
+INFO         | queryConfigs: Host EGL config 0x49 was not added
+INFO         | queryConfigs: Host EGL config 0x4a was not added
+INFO         | queryConfigs: Host EGL config 0x4b was not added
+INFO         | queryConfigs: Host EGL config 0x1 was not added
+INFO         | queryConfigs: Host EGL config 0x2 was not added
+INFO         | queryConfigs: Host EGL config 0x3 was not added
+INFO         | queryConfigs: Host EGL config 0x5 was not added
+INFO         | queryConfigs: Host EGL config 0x6 was not added
+INFO         | queryConfigs: Host EGL config 0x7 was not added
+INFO         | queryConfigs: Host EGL config 0x8 was not added
+INFO         | queryConfigs: Host EGL config 0xa was not added
+INFO         | queryConfigs: Host EGL config 0xb was not added
+INFO         | queryConfigs: Host EGL config 0xc was not added
+INFO         | queryConfigs: Host EGL config 0xd was not added
+INFO         | queryConfigs: Host EGL config 0xe was not added
+INFO         | queryConfigs: Host EGL config 0xf was not added
+VERBOSE | glGetTexLevelParameteriv not found
+VERBOSE | glGetTexLevelParameterfv not found
+VERBOSE | glPushAttrib not found
+VERBOSE | glPushClientAttrib not found
+VERBOSE | glPopAttrib not found
+VERBOSE | glPopClientAttrib not found
+VERBOSE | glAlphaFunc not found
+VERBOSE | glBegin not found
+VERBOSE | glClientActiveTexture not found
+VERBOSE | glClipPlane not found
+VERBOSE | glColor4d not found
+VERBOSE | glColor4f not found
+VERBOSE | glColor4fv not found
+VERBOSE | glColor4ub not found
+VERBOSE | glColor4ubv not found
+VERBOSE | glColorPointer not found
+VERBOSE | glDisableClientState not found
+VERBOSE | glEnableClientState not found
+VERBOSE | glEnd not found
+VERBOSE | glFogf not found
+VERBOSE | glFogfv not found
+VERBOSE | glGetClipPlane not found
+VERBOSE | glGetDoublev not found
+VERBOSE | glGetLightfv not found
+VERBOSE | glGetMaterialfv not found
+VERBOSE | glGetPointerv not found
+VERBOSE | glGetTexEnvfv not found
+VERBOSE | glGetTexEnviv not found
+VERBOSE | glLightf not found
+VERBOSE | glLightfv not found
+VERBOSE | glLightModelf not found
+VERBOSE | glLightModelfv not found
+VERBOSE | glLoadIdentity not found
+VERBOSE | glLoadMatrixf not found
+VERBOSE | glLogicOp not found
+VERBOSE | glMaterialf not found
+VERBOSE | glMaterialfv not found
+VERBOSE | glMultiTexCoord2fv not found
+VERBOSE | glMultiTexCoord2sv not found
+VERBOSE | glMultiTexCoord3fv not found
+VERBOSE | glMultiTexCoord3sv not found
+VERBOSE | glMultiTexCoord4f not found
+VERBOSE | glMultiTexCoord4fv not found
+VERBOSE | glMultiTexCoord4sv not found
+VERBOSE | glMultMatrixf not found
+VERBOSE | glNormal3f not found
+VERBOSE | glNormal3fv not found
+VERBOSE | glNormal3sv not found
+VERBOSE | glOrtho not found
+VERBOSE | glPointParameterf not found
+VERBOSE | glPointParameterfv not found
+VERBOSE | glPointSize not found
+VERBOSE | glRotatef not found
+VERBOSE | glScalef not found
+VERBOSE | glTexEnvf not found
+VERBOSE | glTexEnvfv not found
+VERBOSE | glMatrixMode not found
+VERBOSE | glNormalPointer not found
+VERBOSE | glPopMatrix not found
+VERBOSE | glPushMatrix not found
+VERBOSE | glShadeModel not found
+VERBOSE | glTexCoordPointer not found
+VERBOSE | glTexEnvi not found
+VERBOSE | glTexEnviv not found
+VERBOSE | glTranslatef not found
+VERBOSE | glVertexPointer not found
+VERBOSE | glClipPlanef not found
+VERBOSE | glFrustumf not found
+VERBOSE | glGetClipPlanef not found
+VERBOSE | glOrthof not found
+VERBOSE | glAlphaFuncx not found
+VERBOSE | glClearColorx not found
+VERBOSE | glClearDepthx not found
+VERBOSE | glColor4x not found
+VERBOSE | glDepthRangex not found
+VERBOSE | glFogx not found
+VERBOSE | glFogxv not found
+VERBOSE | glFrustumx not found
+VERBOSE | glClipPlanex not found
+VERBOSE | glGetFixedv not found
+VERBOSE | glGetLightxv not found
+VERBOSE | glGetMaterialxv not found
+VERBOSE | glGetTexEnvxv not found
+VERBOSE | glGetTexParameterxv not found
+VERBOSE | glLightModelx not found
+VERBOSE | glLightModelxv not found
+VERBOSE | glLightx not found
+VERBOSE | glLightxv not found
+VERBOSE | glLineWidthx not found
+VERBOSE | glLoadMatrixx not found
+VERBOSE | glMaterialx not found
+VERBOSE | glMaterialxv not found
+VERBOSE | glMultMatrixx not found
+VERBOSE | glMultiTexCoord4x not found
+VERBOSE | glNormal3x not found
+VERBOSE | glOrthox not found
+VERBOSE | glPointParameterx not found
+VERBOSE | glPointParameterxv not found
+VERBOSE | glPointSizex not found
+VERBOSE | glPolygonOffsetx not found
+VERBOSE | glRotatex not found
+VERBOSE | glSampleCoveragex not found
+VERBOSE | glScalex not found
+VERBOSE | glTexEnvx not found
+VERBOSE | glTexEnvxv not found
+VERBOSE | glTexParameterx not found
+VERBOSE | glTexParameterxv not found
+VERBOSE | glTranslatex not found
+VERBOSE | glGetClipPlanex not found
+DEBUG   | vk icd software rendering, disable interop
+DEBUG   | glvk interop final: 0
+DEBUG   | Performing composition using CompositorGl.
+INFO         | Graphics Adapter Vendor Google (Google Inc.)
+INFO         | Graphics Adapter Android Emulator OpenGL ES Translator (Google SwiftShader)
+INFO         | Graphics API Version OpenGL ES 3.0 (OpenGL ES 3.0 SwiftShader 4.0.0.1)
+INFO         | Graphics API Extensions GL_OES_EGL_sync GL_OES_EGL_image GL_OES_EGL_image_external GL_OES_depth24 GL_OES_depth32 GL_OES_element_index_uint GL_OES_texture_float GL_OES_texture_float_linear GL_OES_compressed_paletted_texture GL_OES_compressed_ETC1_RGB8_texture GL_OES_depth_texture GL_OES_texture_half_float GL_OES_texture_half_float_linear GL_OES_packed_depth_stencil GL_OES_vertex_half_float GL_OES_standard_derivatives GL_OES_texture_npot GL_OES_rgb8_rgba8 GL_EXT_color_buffer_float GL_EXT_color_buffer_half_float GL_EXT_texture_format_BGRA8888 GL_APPLE_texture_format_BGRA8888 
+INFO         | Graphics Device Extensions N/A
+DEBUG   | Renderer initialized successfully
+VERBOSE | Created RenderThread. Active RenderThreads: 1
+INFO         | Setting vsync to 60 hz
+DEBUG   | CMD_SET_VSYNC_HZ
+INFO         | Userspace boot properties:
+INFO         |   android.bootanim=0
+INFO         |   android.qemud=1
+INFO         |   androidboot.android_dt_dir=/sys/bus/platform/devices/ANDR0001:00/properties/android/
+INFO         |   androidboot.hardware=ranchu
+INFO         |   androidboot.serialno=EMULATOR37X3X10X0
+INFO         |   androidboot.verifiedbootstate=orange
+INFO         |   androidboot.veritymode=enforcing
+INFO         |   dm="1 vroot none ro 1,0 5159992 verity 1 PARTUUID=863F0C5C-FE9A-4699-A68F-8B2D279829A7 PARTUUID=863F0C5C-FE9A-4699-A68F-8B2D279829A7 4096 4096 644999 644999 sha1 fab5465729a8308a46ddc7f3935955b47e0d40de 0beb29fdc3eae6e8c2639b1f7452209a651f5003 1 ignore_zero_blocks"
+INFO         |   qemu=1
+INFO         |   qemu.avd_name=phone
+INFO         |   qemu.camera_hq_edge_processing=0
+INFO         |   qemu.dalvik.vm.heapsize=576m
+INFO         |   qemu.encrypt=1
+INFO         |   qemu.gles=1
+INFO         |   qemu.gltransport=pipe
+INFO         |   qemu.gltransport.drawFlushInterval=800
+INFO         |   qemu.opengles.version=196608
+INFO         |   qemu.settings.system.screen_off_timeout=2147483647
+INFO         |   qemu.skin=1080x2400
+INFO         |   qemu.uirenderer=skiagl
+INFO         |   qemu.vsync=60
+INFO         |   qemu.wifi=1
+INFO         |   root=/dev/dm-0
+DEBUG   | Found 1 DNS servers:
+DEBUG   | 	127.0.0.53
+INFO         | Content of hardware configuration file:
+INFO         | 	hw.cpu.arch = x86_64
+INFO         | 	hw.cpu.ncore = 4
+INFO         | 	hw.ramSize = 4096
+INFO         | 	hw.screen = multi-touch
+INFO         | 	hw.mainKeys = false
+INFO         | 	hw.touchpad0 = false
+INFO         | 	hw.touchpad0.width = 600
+INFO         | 	hw.touchpad0.height = 400
+INFO         | 	hw.trackBall = false
+INFO         | 	hw.keyboard = false
+INFO         | 	hw.keyboard.lid = true
+INFO         | 	hw.keyboard.charmap = qwerty2
+INFO         | 	hw.dPad = false
+INFO         | 	hw.rotaryInput = false
+INFO         | 	hw.gsmModem = true
+INFO         | 	hw.gps = true
+INFO         | 	hw.battery = true
+INFO         | 	hw.accelerometer = true
+INFO         | 	hw.accelerometer_uncalibrated = true
+INFO         | 	hw.gyroscope = true
+INFO         | 	hw.audioInput = true
+INFO         | 	hw.audioOutput = true
+INFO         | 	hw.sdCard = true
+INFO         | 	disk.cachePartition = true
+INFO         | 	disk.cachePartition.path = /home/runner/.android/avd/phone.avd/cache.img
+INFO         | 	disk.cachePartition.size = 66m
+INFO         | 	test.quitAfterBootTimeOut = -1
+INFO         | 	test.delayAdbTillBootComplete = 0
+INFO         | 	test.monitorAdb = 0
+INFO         | 	hw.displayless = false
+INFO         | 	hw.lcd.width = 1080
+INFO         | 	hw.lcd.height = 2400
+INFO         | 	hw.lcd.depth = 32
+INFO         | 	hw.lcd.circular = false
+INFO         | 	hw.lcd.density = 420
+INFO         | 	hw.lcd.transparent = false
+INFO         | 	hw.lcd.backlight = true
+INFO         | 	hw.lcd.vsync = 60
+INFO         | 	hw.gltransport = pipe
+INFO         | 	hw.gltransport.asg.writeBufferSize = 1048576
+INFO         | 	hw.gltransport.asg.writeStepSize = 4096
+INFO         | 	hw.gltransport.asg.dataRingSize = 32768
+INFO         | 	hw.gltransport.drawFlushInterval = 800
+INFO         | 	hw.displayRegion.0.1.xOffset = -1
+INFO         | 	hw.displayRegion.0.1.yOffset = -1
+INFO         | 	hw.displayRegion.0.1.width = 0
+INFO         | 	hw.displayRegion.0.1.height = 0
+INFO         | 	hw.displayRegion.0.2.xOffset = -1
+INFO         | 	hw.displayRegion.0.2.yOffset = -1
+INFO         | 	hw.displayRegion.0.2.width = 0
+INFO         | 	hw.displayRegion.0.2.height = 0
+INFO         | 	hw.displayRegion.0.3.xOffset = -1
+INFO         | 	hw.displayRegion.0.3.yOffset = -1
+INFO         | 	hw.displayRegion.0.3.width = 0
+INFO         | 	hw.displayRegion.0.3.height = 0
+INFO         | 	hw.display1.width = 0
+INFO         | 	hw.display1.height = 0
+INFO         | 	hw.display1.density = 0
+INFO         | 	hw.display1.xOffset = -1
+INFO         | 	hw.display1.yOffset = -1
+INFO         | 	hw.display1.flag = 0
+INFO         | 	hw.display2.width = 0
+INFO         | 	hw.display2.height = 0
+INFO         | 	hw.display2.density = 0
+INFO         | 	hw.display2.xOffset = -1
+INFO         | 	hw.display2.yOffset = -1
+INFO         | 	hw.display2.flag = 0
+INFO         | 	hw.display3.width = 0
+INFO         | 	hw.display3.height = 0
+INFO         | 	hw.display3.density = 0
+INFO         | 	hw.display3.xOffset = -1
+INFO         | 	hw.display3.yOffset = -1
+INFO         | 	hw.display3.flag = 0
+INFO         | 	hw.multi_display_window = false
+INFO         | 	hw.hotplug_multi_display = false
+INFO         | 	hw.gpu.enabled = true
+INFO         | 	hw.gpu.mode = swiftshader
+INFO         | 	hw.initialOrientation = portrait
+INFO         | 	hw.camera.back = none
+INFO         | 	hw.camera.back.orientation = 90
+INFO         | 	hw.camera.front = none
+INFO         | 	hw.camera.front.orientation = 90
+INFO         | 	vm.heapSize = 576
+INFO         | 	hw.sensors.light = true
+INFO         | 	hw.sensors.pressure = true
+INFO         | 	hw.sensors.humidity = true
+INFO         | 	hw.sensors.proximity = true
+INFO         | 	hw.sensors.magnetic_field = true
+INFO         | 	hw.sensors.magnetic_field_uncalibrated = true
+INFO         | 	hw.sensors.gyroscope_uncalibrated = true
+INFO         | 	hw.sensors.orientation = true
+INFO         | 	hw.sensors.temperature = true
+INFO         | 	hw.sensors.rgbclight = false
+INFO         | 	hw.sensor.hinge = false
+INFO         | 	hw.sensor.hinge.count = 0
+INFO         | 	hw.sensor.hinge.type = 0
+INFO         | 	hw.sensor.hinge.sub_type = 0
+INFO         | 	hw.sensor.hinge.resizable.config = 1
+INFO         | 	hw.sensor.hinge.fold_to_displayRegion.0.1_at_posture = 1
+INFO         | 	hw.sensor.roll = false
+INFO         | 	hw.sensor.roll.count = 0
+INFO         | 	hw.sensor.roll.resize_to_displayRegion.0.1_at_posture = 6
+INFO         | 	hw.sensor.roll.resize_to_displayRegion.0.2_at_posture = 6
+INFO         | 	hw.sensor.roll.resize_to_displayRegion.0.3_at_posture = 6
+INFO         | 	hw.sensors.heart_rate = false
+INFO         | 	hw.sensors.wrist_tilt = false
+INFO         | 	hw.sensors.heading = false
+INFO         | 	hw.useext4 = true
+INFO         | 	hw.device.name = pixel_6
+INFO         | 	kernel.path = /usr/local/lib/android/sdk/system-images/android-28/google_apis/x86_64//kernel-ranchu
+INFO         | 	kernel.newDeviceNaming = yes
+INFO         | 	kernel.supportsYaffs2 = no
+INFO         | 	disk.ramdisk.path = /usr/local/lib/android/sdk/system-images/android-28/google_apis/x86_64//ramdisk.img
+INFO         | 	disk.systemPartition.initPath = /usr/local/lib/android/sdk/system-images/android-28/google_apis/x86_64//system.img
+INFO         | 	disk.systemPartition.size = 2562m
+INFO         | 	disk.vendorPartition.initPath = /usr/local/lib/android/sdk/system-images/android-28/google_apis/x86_64//vendor.img
+INFO         | 	disk.vendorPartition.size = 800m
+INFO         | 	disk.dataPartition.path = /home/runner/.android/avd/phone.avd/userdata-qemu.img
+INFO         | 	disk.dataPartition.initPath = /home/runner/.android/avd/phone.avd/userdata.img
+INFO         | 	disk.dataPartition.size = 6g
+INFO         | 	disk.encryptionKeyPartition.path = /home/runner/.android/avd/phone.avd/encryptionkey.img
+INFO         | 	PlayStore.enabled = false
+INFO         | 	avd.name = phone
+INFO         | 	avd.id = phone
+INFO         | 	fastboot.forceColdBoot = false
+INFO         | 	userdata.useQcow2 = false
+INFO         | 	firstboot.bootFromDownloadableSnapshot = true
+INFO         | 	firstboot.bootFromLocalSnapshot = true
+INFO         | 	firstboot.saveToLocalSnapshot = true
+INFO         | 	android.sdk.root = /usr/local/lib/android/sdk
+INFO         | 	android.avd.home = /home/runner/.android/avd
+INFO         | 	environment.width = 0
+INFO         | 	environment.height = 0
+INFO         | .
+INFO         | QEMU options list:
+INFO         | 	 argv[00] = "/usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/qemu-system-x86_64-headless"
+INFO         | 	 argv[01] = "-dns-server"
+INFO         | 	 argv[02] = "127.0.0.53"
+INFO         | 	 argv[03] = "-no-audio"
+INFO         | 	 argv[04] = "-serial"
+INFO         | 	 argv[05] = "null"
+INFO         | 	 argv[06] = "-device"
+INFO         | 	 argv[07] = "goldfish_pstore,addr=0xff018000,size=0x10000,file=/home/runner/.android/avd/phone.avd/data/misc/pstore/pstore.bin"
+INFO         | 	 argv[08] = "-cpu"
+INFO         | 	 argv[09] = "android64"
+INFO         | 	 argv[10] = "-enable-kvm"
+INFO         | 	 argv[11] = "-smp"
+INFO         | 	 argv[12] = "cores=4"
+INFO         | 	 argv[13] = "-m"
+INFO         | 	 argv[14] = "4096"
+INFO         | 	 argv[15] = "-lcd-density"
+INFO         | 	 argv[16] = "420"
+INFO         | 	 argv[17] = "-object"
+INFO         | 	 argv[18] = "iothread,id=disk-iothread"
+INFO         | 	 argv[19] = "-nodefaults"
+INFO         | 	 argv[20] = "-kernel"
+INFO         | 	 argv[21] = "/usr/local/lib/android/sdk/system-images/android-28/google_apis/x86_64//kernel-ranchu"
+INFO         | 	 argv[22] = "-initrd"
+INFO         | 	 argv[23] = "/usr/local/lib/android/sdk/system-images/android-28/google_apis/x86_64//ramdisk.img"
+INFO         | 	 argv[24] = "-drive"
+INFO         | 	 argv[25] = "if=none,index=0,id=system,file=/usr/local/lib/android/sdk/system-images/android-28/google_apis/x86_64//system.img,read-only"
+INFO         | 	 argv[26] = "-device"
+INFO         | 	 argv[27] = "virtio-blk-pci,drive=system,iothread=disk-iothread,modern-pio-notify"
+INFO         | 	 argv[28] = "-drive"
+INFO         | 	 argv[29] = "if=none,index=1,id=cache,file=/home/runner/.android/avd/phone.avd/cache.img.qcow2,overlap-check=none,cache=unsafe,l2-cache-size=1048576"
+INFO         | 	 argv[30] = "-device"
+INFO         | 	 argv[31] = "virtio-blk-pci,drive=cache,iothread=disk-iothread,modern-pio-notify"
+INFO         | 	 argv[32] = "-drive"
+INFO         | 	 argv[33] = "if=none,index=2,id=userdata,file=/home/runner/.android/avd/phone.avd/userdata-qemu.img.qcow2,overlap-check=none,cache=unsafe,l2-cache-size=1048576"
+INFO         | 	 argv[34] = "-device"
+INFO         | 	 argv[35] = "virtio-blk-pci,drive=userdata,iothread=disk-iothread,modern-pio-notify"
+INFO         | 	 argv[36] = "-drive"
+INFO         | 	 argv[37] = "if=none,index=3,id=encrypt,file=/home/runner/.android/avd/phone.avd/encryptionkey.img.qcow2,overlap-check=none,cache=unsafe,l2-cache-size=1048576"
+INFO         | 	 argv[38] = "-device"
+INFO         | 	 argv[39] = "virtio-blk-pci,drive=encrypt,iothread=disk-iothread,modern-pio-notify"
+INFO         | 	 argv[40] = "-drive"
+INFO         | 	 argv[41] = "if=none,index=4,id=vendor,file=/usr/local/lib/android/sdk/system-images/android-28/google_apis/x86_64//vendor.img,read-only"
+INFO         | 	 argv[42] = "-device"
+INFO         | 	 argv[43] = "virtio-blk-pci,drive=vendor,iothread=disk-iothread,modern-pio-notify"
+INFO         | 	 argv[44] = "-netdev"
+INFO         | 	 argv[45] = "user,id=mynet"
+INFO         | 	 argv[46] = "-device"
+INFO         | 	 argv[47] = "virtio-net-pci,netdev=mynet"
+INFO         | 	 argv[48] = "-device"
+INFO         | 	 argv[49] = "virtio-rng-pci"
+INFO         | 	 argv[50] = "-show-cursor"
+INFO         | 	 argv[51] = "-L"
+INFO         | 	 argv[52] = "/usr/local/lib/android/sdk/emulator/lib/pc-bios"
+INFO         | 	 argv[53] = "-soundhw"
+INFO         | 	 argv[54] = "hda"
+INFO         | 	 argv[55] = "-vga"
+INFO         | 	 argv[56] = "none"
+INFO         | 	 argv[57] = "-append"
+INFO         | 	 argv[58] = "clocksource=pit no-kvmclock no_timer_check console=0 cma=296M@0-4G mac80211_hwsim.radios=2 mac80211_hwsim.channels=2 skip_initramfs rootwait ro init=/init loop.max_part=7 ramoops.mem_address=0xff018000 ramoops.mem_size=0x10000 memmap=0x10000$0xff018000 printk.devkmsg=on android.bootanim=0 android.qemud=1 androidboot.android_dt_dir=/sys/bus/platform/devices/ANDR0001:00/properties/android/ androidboot.hardware=ranchu androidboot.serialno=EMULATOR37X3X10X0 androidboot.verifiedbootstate=orange androidboot.veritymode=enforcing dm="1 vroot none ro 1,0 5159992 verity 1 PARTUUID=863F0C5C-FE9A-4699-A68F-8B2D279829A7 PARTUUID=863F0C5C-FE9A-4699-A68F-8B2D279829A7 4096 4096 644999 644999 sha1 fab5465729a8308a46ddc7f3935955b47e0d40de 0beb29fdc3eae6e8c2639b1f7452209a651f5003 1 ignore_zero_blocks" qemu=1 qemu.avd_name=phone qemu.camera_hq_edge_processing=0 qemu.dalvik.vm.heapsize=576m qemu.encrypt=1 qemu.gles=1 qemu.gltransport=pipe qemu.gltransport.drawFlushInterval=800 qemu.opengles.version=196608 qemu.settings.system.screen_off_timeout=2147483647 qemu.skin=1080x2400 qemu.uirenderer=skiagl qemu.vsync=60 qemu.wifi=1 root=/dev/dm-0"
+INFO         | 	 argv[59] = "-android-hw"
+INFO         | 	 argv[60] = "/home/runner/.android/avd/phone.avd/hardware-qemu.ini"
+INFO         | Concatenated QEMU options: /usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/qemu-system-x86_64-headless -dns-server 127.0.0.53 -no-audio -serial null -device goldfish_pstore,addr=0xff018000,size=0x10000,file=/home/runner/.android/avd/phone.avd/data/misc/pstore/pstore.bin -cpu android64 -enable-kvm -smp cores=4 -m 4096 -lcd-density 420 -object iothread,id=disk-iothread -nodefaults -kernel /usr/local/lib/android/sdk/system-images/android-28/google_apis/x86_64//kernel-ranchu -initrd /usr/local/lib/android/sdk/system-images/android-28/google_apis/x86_64//ramdisk.img -drive if=none,index=0,id=system,file=/usr/local/lib/android/sdk/system-images/android-28/google_apis/x86_64//system.img,read-only -device virtio-blk-pci,drive=system,iothread=disk-iothread,modern-pio-notify -drive if=none,index=1,id=cache,file=/home/runner/.android/avd/phone.avd/cache.img.qcow2,overlap-check=none,cache=unsafe,l2-cache-size=1048576 -device virtio-blk-pci,drive=cache,iothread=disk-iothread,modern-pio-notify -drive if=none,index=2,id=userdata,file=/home/runner/.android/avd/phone.avd/userdata-qemu.img.qcow2,overlap-check=none,cache=unsafe,l2-cache-size=1048576 -device virtio-blk-pci,drive=userdata,iothread=disk-iothread,modern-pio-notify -drive if=none,index=3,id=encrypt,file=/home/runner/.android/avd/phone.avd/encryptionkey.img.qcow2,overlap-check=none,cache=unsafe,l2-cache-size=1048576 -device virtio-blk-pci,drive=encrypt,iothread=disk-iothread,modern-pio-notify -drive if=none,index=4,id=vendor,file=/usr/local/lib/android/sdk/system-images/android-28/google_apis/x86_64//vendor.img,read-only -device virtio-blk-pci,drive=vendor,iothread=disk-iothread,modern-pio-notify -netdev user,id=mynet -device virtio-net-pci,netdev=mynet -device virtio-rng-pci -show-cursor -L /usr/local/lib/android/sdk/emulator/lib/pc-bios -soundhw hda -vga none -append 'clocksource=pit no-kvmclock no_timer_check console=0 cma=296M@0-4G mac80211_hwsim.radios=2 mac80211_hwsim.channels=2 skip_initramfs rootwait ro init=/init loop.max_part=7 ramoops.mem_address=0xff018000 ramoops.mem_size=0x10000 memmap=0x10000$0xff018000 printk.devkmsg=on android.bootanim=0 android.qemud=1 androidboot.android_dt_dir=/sys/bus/platform/devices/ANDR0001:00/properties/android/ androidboot.hardware=ranchu androidboot.serialno=EMULATOR37X3X10X0 androidboot.verifiedbootstate=orange androidboot.veritymode=enforcing dm="1 vroot none ro 1,0 5159992 verity 1 PARTUUID=863F0C5C-FE9A-4699-A68F-8B2D279829A7 PARTUUID=863F0C5C-FE9A-4699-A68F-8B2D279829A7 4096 4096 644999 644999 sha1 fab5465729a8308a46ddc7f3935955b47e0d40de 0beb29fdc3eae6e8c2639b1f7452209a651f5003 1 ignore_zero_blocks" qemu=1 qemu.avd_name=phone qemu.camera_hq_edge_processing=0 qemu.dalvik.vm.heapsize=576m qemu.encrypt=1 qemu.gles=1 qemu.gltransport=pipe qemu.gltransport.drawFlushInterval=800 qemu.opengles.version=196608 qemu.settings.system.screen_off_timeout=2147483647 qemu.skin=1080x2400 qemu.uirenderer=skiagl qemu.vsync=60 qemu.wifi=1 root=/dev/dm-0' -android-hw /home/runner/.android/avd/phone.avd/hardware-qemu.ini
+DEBUG   | Android qemu version 37.3.10.0 (build_id 16970787) (CL:N/A)
+DEBUG   | Starting QEMU main loop
+DEBUG   | Exited a loader RenderThread @0x5605e5eea1e0
+DEBUG   | Adding boot property: 'ro.opengles.version' = '196608'
+DEBUG   | Adding boot property: 'qemu.sf.fake_camera' = 'none'
+DEBUG   | Adding boot property: 'dalvik.vm.heapsize' = '576m'
+DEBUG   | Adding boot property: 'qemu.hw.mainkeys' = '0'
+DEBUG   | Adding boot property: 'qemu.sf.lcd_density' = '420'
+DEBUG   | control console listening on port 5554, ADB on port 5555
+DEBUG   | goldfish_events.have-dpad: false
+DEBUG   | goldfish_events.have-trackball: false
+DEBUG   | goldfish_events.have-camera: false
+DEBUG   | goldfish_events.have-keyboard: false
+DEBUG   | goldfish_events.have-lidswitch: true
+DEBUG   | goldfish_events.have-tabletmode: false
+DEBUG   | goldfish_events.have-touch: false
+DEBUG   | goldfish_events.have-multitouch: true
+WARNING: cannnot unmap ptr 0x7f0012201000 as it is in the protected range from 0x7eff12200000 to 0x7f0012400000
+pc_memory_init: above 4g size: 40000000
+INFO         | Monitoring duration of emulator setup.
+DEBUG   | Adding boot property: 'qemu.timezone' = 'Etc/UTC'
+DEBUG   | android_hw_fingerprint_init: fingerprint qemud listen service initialized
+WARNING      | The emulator now requires a signed jwt token for gRPC access! Use the -grpc flag if you really want an open unprotected grpc port
+DEBUG   | (input_volume_stats_reporter.cc:98): Will not log any `WebRTC.Audio.Apm.AppliedInputVolume.*` histogram stats.
+
+DEBUG   | (input_volume_stats_reporter.cc:98): Will not log any `WebRTC.Audio.Apm.RecommendedInputVolume.*` histogram stats.
+
+DEBUG   | (audio_processing_impl.cc:695): Injected APM submodules:
+Echo control factory: 0
+Echo detector: 0
+Capture analyzer: 0
+Capture post processor: 0
+Render pre processor: 0
+
+DEBUG   | (audio_processing_impl.cc:708): AudioProcessing: AudioProcessing::Config{ pipeline: { maximum_internal_processing_rate: 48000, multi_channel_render: 0, multi_channel_capture: 0 }, pre_amplifier: { enabled: 0, fixed_gain_factor: 1 },capture_level_adjustment: { enabled: 0, pre_gain_factor: 1, post_gain_factor: 1, analog_mic_gain_emulation: { enabled: 0, initial_level: 255 }}, high_pass_filter: { enabled: 0 }, echo_canceller: { enabled: 0, mobile_mode: 0, enforce_high_pass_filtering: 1 }, noise_suppression: { enabled: 0, level: Moderate }, transient_suppression: { enabled: 0 }, gain_controller1: { enabled: 0, mode: AdaptiveAnalog, target_level_dbfs: 3, compression_gain_db: 9, enable_limiter: 1, analog_gain_controller { enabled: 1, startup_min_volume: 0, clipped_level_min: 70, enable_digital_adaptive: 1, clipped_level_step: 15, clipped_ratio_threshold: 0.1, clipped_wait_frames: 300, clipping_predictor:  { enabled: 0, mode: 0, window_length: 5, reference_window_length: 5, reference_window_delay: 5, clipping_threshold: -1, crest_factor_margin: 3, use_predicted_step: 1 }}}, gain_controller2: { enabled: 0, fixed_digital: { gain_db: 0 }, adaptive_digital: { enabled: 0, headroom_db: 6, max_gain_db: 30, initial_gain_db: 8, max_gain_change_db_per_second: 3, max_output_noise_level_dbfs: -50 }, input_volume_control : { enabled 0}}
+
+DEBUG   | (webrtc_voice_engine.cc:354): WebRtcVoiceEngine::WebRtcVoiceEngine
+
+DEBUG   | (webrtc_voice_engine.cc:376): WebRtcVoiceEngine::Init
+
+DEBUG   | (webrtc_voice_engine.cc:479): WebRtcVoiceEngine::ApplyOptions: AudioOptions {aec: 1, agc: 1, ns: 1, hf: 1, swap: 0, audio_jitter_buffer_max_packets: 200, audio_jitter_buffer_fast_accelerate: 0, audio_jitter_buffer_min_delay_ms: 0, }
+
+DEBUG   | (audio_processing_impl.cc:911): AudioProcessing::ApplyConfig: AudioProcessing::Config{ pipeline: { maximum_internal_processing_rate: 48000, multi_channel_render: 0, multi_channel_capture: 0 }, pre_amplifier: { enabled: 0, fixed_gain_factor: 1 },capture_level_adjustment: { enabled: 0, pre_gain_factor: 1, post_gain_factor: 1, analog_mic_gain_emulation: { enabled: 0, initial_level: 255 }}, high_pass_filter: { enabled: 1 }, echo_canceller: { enabled: 1, mobile_mode: 0, enforce_high_pass_filtering: 1 }, noise_suppression: { enabled: 1, level: High }, transient_suppression: { enabled: 0 }, gain_controller1: { enabled: 1, mode: AdaptiveAnalog, target_level_dbfs: 3, compression_gain_db: 9, enable_limiter: 1, analog_gain_controller { enabled: 1, startup_min_volume: 0, clipped_level_min: 70, enable_digital_adaptive: 1, clipped_level_step: 15, clipped_ratio_threshold: 0.1, clipped_wait_frames: 300, clipping_predictor:  { enabled: 0, mode: 0, window_length: 5, reference_window_length: 5, reference_window_delay: 5, clipping_threshold: -1, crest_factor_margin: 3, use_predicted_step: 1 }}}, gain_controller2: { enabled: 0, fixed_digital: { gain_db: 0 }, adaptive_digital: { enabled: 0, headroom_db: 6, max_gain_db: 30, initial_gain_db: 8, max_gain_change_db_per_second: 3, max_output_noise_level_dbfs: -50 }, input_volume_control : { enabled 0}}
+
+DEBUG   | (matched_filter.cc:141): AEC3: Pre echo configuration:  threshold = 0.5, mode =  3.
+
+DEBUG   | (transparent_mode.cc:239): AEC3 Transparent Mode: Legacy
+
+DEBUG   | (echo_canceller3.cc:793): AEC3 created with sample rate: 16000 Hz, num render channels: 1, num capture channels: 1
+
+DEBUG   | (clipping_predictor.cc:358): [AGC2] Clipping prediction disabled.
+
+DEBUG   | (agc_manager_direct.cc:481): [agc] analog controller enabled: yes
+
+DEBUG   | (agc_manager_direct.cc:484): [agc] Min mic level: 12 (overridden: no)
+
+DEBUG   | (input_volume_stats_reporter.cc:98): Will not log any `WebRTC.Audio.Apm.AppliedInputVolume.*` histogram stats.
+
+DEBUG   | (input_volume_stats_reporter.cc:98): Will not log any `WebRTC.Audio.Apm.RecommendedInputVolume.*` histogram stats.
+
+DEBUG   | (audio_processing_impl.cc:695): Injected APM submodules:
+Echo control factory: 0
+Echo detector: 0
+Capture analyzer: 0
+Capture post processor: 0
+Render pre processor: 0
+
+DEBUG   | (audio_processing_impl.cc:708): AudioProcessing: AudioProcessing::Config{ pipeline: { maximum_internal_processing_rate: 48000, multi_channel_render: 0, multi_channel_capture: 0 }, pre_amplifier: { enabled: 0, fixed_gain_factor: 1 },capture_level_adjustment: { enabled: 0, pre_gain_factor: 1, post_gain_factor: 1, analog_mic_gain_emulation: { enabled: 0, initial_level: 255 }}, high_pass_filter: { enabled: 0 }, echo_canceller: { enabled: 0, mobile_mode: 0, enforce_high_pass_filtering: 1 }, noise_suppression: { enabled: 0, level: Moderate }, transient_suppression: { enabled: 0 }, gain_controller1: { enabled: 0, mode: AdaptiveAnalog, target_level_dbfs: 3, compression_gain_db: 9, enable_limiter: 1, analog_gain_controller { enabled: 1, startup_min_volume: 0, clipped_level_min: 70, enable_digital_adaptive: 1, clipped_level_step: 15, clipped_ratio_threshold: 0.1, clipped_wait_frames: 300, clipping_predictor:  { enabled: 0, mode: 0, window_length: 5, reference_window_length: 5, reference_window_delay: 5, clipping_threshold: -1, crest_factor_margin: 3, use_predicted_step: 1 }}}, gain_controller2: { enabled: 0, fixed_digital: { gain_db: 0 }, adaptive_digital: { enabled: 0, headroom_db: 6, max_gain_db: 30, initial_gain_db: 8, max_gain_change_db_per_second: 3, max_output_noise_level_dbfs: -50 }, input_volume_control : { enabled 0}}
+
+DEBUG   | (webrtc_voice_engine.cc:354): WebRtcVoiceEngine::WebRtcVoiceEngine
+
+DEBUG   | (webrtc_voice_engine.cc:376): WebRtcVoiceEngine::Init
+
+DEBUG   | (webrtc_voice_engine.cc:479): WebRtcVoiceEngine::ApplyOptions: AudioOptions {aec: 1, agc: 1, ns: 1, hf: 1, swap: 0, audio_jitter_buffer_max_packets: 200, audio_jitter_buffer_fast_accelerate: 0, audio_jitter_buffer_min_delay_ms: 0, }
+
+DEBUG   | (audio_processing_impl.cc:911): AudioProcessing::ApplyConfig: AudioProcessing::Config{ pipeline: { maximum_internal_processing_rate: 48000, multi_channel_render: 0, multi_channel_capture: 0 }, pre_amplifier: { enabled: 0, fixed_gain_factor: 1 },capture_level_adjustment: { enabled: 0, pre_gain_factor: 1, post_gain_factor: 1, analog_mic_gain_emulation: { enabled: 0, initial_level: 255 }}, high_pass_filter: { enabled: 1 }, echo_canceller: { enabled: 1, mobile_mode: 0, enforce_high_pass_filtering: 1 }, noise_suppression: { enabled: 1, level: High }, transient_suppression: { enabled: 0 }, gain_controller1: { enabled: 1, mode: AdaptiveAnalog, target_level_dbfs: 3, compression_gain_db: 9, enable_limiter: 1, analog_gain_controller { enabled: 1, startup_min_volume: 0, clipped_level_min: 70, enable_digital_adaptive: 1, clipped_level_step: 15, clipped_ratio_threshold: 0.1, clipped_wait_frames: 300, clipping_predictor:  { enabled: 0, mode: 0, window_length: 5, reference_window_length: 5, reference_window_delay: 5, clipping_threshold: -1, crest_factor_margin: 3, use_predicted_step: 1 }}}, gain_controller2: { enabled: 0, fixed_digital: { gain_db: 0 }, adaptive_digital: { enabled: 0, headroom_db: 6, max_gain_db: 30, initial_gain_db: 8, max_gain_change_db_per_second: 3, max_output_noise_level_dbfs: -50 }, input_volume_control : { enabled 0}}
+
+DEBUG   | (matched_filter.cc:141): AEC3: Pre echo configuration:  threshold = 0.5, mode =  3.
+
+DEBUG   | (transparent_mode.cc:239): AEC3 Transparent Mode: Legacy
+
+DEBUG   | (echo_canceller3.cc:793): AEC3 created with sample rate: 16000 Hz, num render channels: 1, num capture channels: 1
+
+DEBUG   | (clipping_predictor.cc:358): [AGC2] Clipping prediction disabled.
+
+DEBUG   | (agc_manager_direct.cc:481): [agc] analog controller enabled: yes
+
+DEBUG   | (agc_manager_direct.cc:484): [agc] Min mic level: 12 (overridden: no)
+
+INFO         | Using security allow list from: /usr/local/lib/android/sdk/emulator/lib/emulator_access.json
+INFO         | The active JSON Web Key Sets can be found here: /run/user/1001/avd/running/2573/jwks/c4d4a446-2c66-429b-9fc7-6a977ee0f37f/active.jwk
+INFO         | Scanning /run/user/1001/avd/running/2573/jwks/c4d4a446-2c66-429b-9fc7-6a977ee0f37f for jwk keys.
+INFO         | Started GRPC server at 127.0.0.1:8554, security: Local, auth: +token
+INFO         | Advertising in: /run/user/1001/avd/running/pid_2573.ini
+DEBUG   | emulator_window_fb_rotate
+DEBUG   | CMD_SET_DISPLAY_CONFIGS
+INFO         | Setting display: 0 configuration to: 1080x2400, dpi: 420x420 
+DEBUG   | CMD_SET_DISPLAY_ACTIVE_CONFIG
+DEBUG   | setDisplayPose 0 x 0 y 0 w 1080 h 2400 dpi 0
+INFO         | setDisplayActiveConfig: id:0, 1080x2400
+DEBUG   | Adjusting window size by 0.38x for hw_lcd_density
+DEBUG   | adisplay_init: Creating skin display surface 1080x2400
+DEBUG   | Sending CMD_REPAINT to reposting thread
+DEBUG   | Reposting thread dequeueing a CMD_REPAINT
+DEBUG   | Reposting framebuffer.
+DEBUG   | No repost: no last posted color buffer
+DEBUG   | Sending CMD_REPAINT to reposting thread
+DEBUG   | Reposting thread dequeueing a CMD_REPAINT
+DEBUG   | Reposting framebuffer.
+DEBUG   | No repost: no last posted color buffer
+DEBUG   | Sending CMD_REPAINT to reposting thread
+DEBUG   | Reposting thread dequeueing a CMD_REPAINT
+DEBUG   | Reposting framebuffer.
+DEBUG   | No repost: no last posted color buffer
+DEBUG   | ver_initialize: Setting search paths with 2 entries
+INFO         | emulatorSetupEnvironment: Environment scene is not required
+DEBUG   | No acpi ini file provided, using default
+DEBUG   | Crash info: sessionId=
+DEBUG   | Crash info: ro.build.fingerprint=google/sdk_gphone_x86_64/generic_x86_64:9/PSR1.180720.122/6736742:userdebug/dev-keys
+DEBUG   | Crash info: avd_space=88331767808
+DEBUG   | Crash info: free_ram=14158
+DEBUG   | Crash info: hw.gpu.enabled=no
+DEBUG   | Crash info: cpu_cores=4
+DEBUG   | Crash info: PlayStore.enabled=no
+DEBUG   | Crash info: hw.ramSize=2G
+DEBUG   | Crash info: hw.lcd.width=1080
+DEBUG   | Crash info: hw.sensor.hinge=no
+DEBUG   | Crash info: hw.cpu.ncore=2
+DEBUG   | Crash info: hw.gpu.mode=auto
+DEBUG   | Crash info: hw.lcd.height=2400
+DEBUG   | Crash info: disk.dataPartition.size=6G
+USER_INFO    | Emulator is performing a full startup. This may take upto two minutes, or more.
+WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
+DEBUG   | Failed to extract userId from Android Studio. Using emulator generated id=786cf6cb-9dc5-4bc0-97d0-41bc1c91df9b
+DEBUG   | No acpi ini file provided, using default
+WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
+VERBOSE | Created RenderThread. Active RenderThreads: 2
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 1
+DEBUG   | Started new RenderThread (total 1) @0x5605eb2132c0
+VERBOSE | Created RenderThread. Active RenderThreads: 2
+DEBUG   | Started new RenderThread (total 2) @0x5605eb213860
+DEBUG   | onGuestSendCommand: [0x5605eb525ba0] Adb connected, start proxing data
+VERBOSE | Created RenderThread. Active RenderThreads: 3
+DEBUG   | Started new RenderThread (total 3) @0x5605e5eea1e0
+VERBOSE | Created RenderThread. Active RenderThreads: 4
+DEBUG   | Started new RenderThread (total 4) @0x5605e85c6000
+DEBUG   | Waiting for exit signal RenderThread @0x5605e85c6000
+VERBOSE | Created RenderThread. Active RenderThreads: 5
+DEBUG   | Exited a RenderThread @0x5605e85c6000 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 4
+DEBUG   | Started new RenderThread (total 4) @0x5605e85c63c0
+VERBOSE | Created RenderThread. Active RenderThreads: 5
+DEBUG   | Started new RenderThread (total 5) @0x5605e85c6d20
+VERBOSE | Created RenderThread. Active RenderThreads: 6
+DEBUG   | Started new RenderThread (total 6) @0x5605e85c6f00
+DEBUG   | Waiting for exit signal RenderThread @0x5605e85c63c0
+VERBOSE | Created RenderThread. Active RenderThreads: 7
+DEBUG   | Exited a RenderThread @0x5605e85c63c0 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 6
+DEBUG   | Started new RenderThread (total 6) @0x5605e85c72c0
+VERBOSE | Created RenderThread. Active RenderThreads: 7
+DEBUG   | Started new RenderThread (total 7) @0x5605e85c6000
+DEBUG   | Waiting for exit signal RenderThread @0x5605e85c72c0
+DEBUG   | Waiting for exit signal RenderThread @0x5605e85c6f00
+DEBUG   | Waiting for exit signal RenderThread @0x5605e85c6d20
+DEBUG   | Waiting for exit signal RenderThread @0x5605e5eea1e0
+VERBOSE | Created RenderThread. Active RenderThreads: 8
+DEBUG   | Exited a RenderThread @0x5605e5eea1e0
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 7
+DEBUG   | Exited a RenderThread @0x5605e85c72c0 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 6
+DEBUG   | Exited a RenderThread @0x5605e85c6f00 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 5
+DEBUG   | Exited a RenderThread @0x5605e85c6d20
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 4
+DEBUG   | Started new RenderThread (total 4) @0x5605ebbe4000
+DEBUG   | _hwFingerprint_connect: connect finger print listen is called
+DEBUG   | got message from guest system fingerprint HAL
+DEBUG   | Waiting for exit signal RenderThread @0x5605eb213860
+VERBOSE | Created RenderThread. Active RenderThreads: 5
+DEBUG   | Exited a RenderThread @0x5605eb213860
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 4
+DEBUG   | Started new RenderThread (total 4) @0x5605e85c72c0
+DEBUG   | Waiting for exit signal RenderThread @0x5605e85c6000
+VERBOSE | Created RenderThread. Active RenderThreads: 5
+DEBUG   | Exited a RenderThread @0x5605e85c6000 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 4
+DEBUG   | Started new RenderThread (total 4) @0x5605eb213860
+VERBOSE | Created RenderThread. Active RenderThreads: 5
+DEBUG   | Started new RenderThread (total 5) @0x5605e85c6000
+VERBOSE | Created RenderThread. Active RenderThreads: 6
+DEBUG   | Started new RenderThread (total 6) @0x5605e85c6f00
+DEBUG   | Waiting for exit signal RenderThread @0x5605eb213860
+VERBOSE | Created RenderThread. Active RenderThreads: 7
+DEBUG   | Exited a RenderThread @0x5605eb213860 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 6
+DEBUG   | Started new RenderThread (total 6) @0x5605e85c6d20
+DEBUG   | Waiting for exit signal RenderThread @0x5605e85c6d20
+VERBOSE | Created RenderThread. Active RenderThreads: 7
+DEBUG   | Exited a RenderThread @0x5605e85c6d20 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 6
+DEBUG   | Started new RenderThread (total 6) @0x5605eb213860
+VERBOSE | Created RenderThread. Active RenderThreads: 7
+DEBUG   | Started new RenderThread (total 7) @0x5605e85c6780
+VERBOSE | Created RenderThread. Active RenderThreads: 8
+DEBUG   | Waiting for exit signal RenderThread @0x5605eb213860
+DEBUG   | Exited a RenderThread @0x5605eb213860 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 7
+DEBUG   | Started new RenderThread (total 7) @0x5605e85c6d20
+DEBUG   | Waiting for exit signal RenderThread @0x5605e85c6d20
+VERBOSE | Created RenderThread. Active RenderThreads: 8
+DEBUG   | Exited a RenderThread @0x5605e85c6d20 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 7
+DEBUG   | Started new RenderThread (total 7) @0x5605e85c6960
+DEBUG   | Waiting for exit signal RenderThread @0x5605e85c6960
+VERBOSE | Created RenderThread. Active RenderThreads: 8
+DEBUG   | Exited a RenderThread @0x5605e85c6960 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 7
+DEBUG   | Started new RenderThread (total 7) @0x5605eb213860
+VERBOSE | Created RenderThread. Active RenderThreads: 8
+DEBUG   | Started new RenderThread (total 8) @0x5605e85c6d20
+VERBOSE | Created RenderThread. Active RenderThreads: 9
+DEBUG   | Started new RenderThread (total 9) @0x5605e85c6b40
+VERBOSE | Created RenderThread. Active RenderThreads: 10
+DEBUG   | Started new RenderThread (total 10) @0x5605ebbe45a0
+VERBOSE | Created RenderThread. Active RenderThreads: 11
+DEBUG   | Started new RenderThread (total 11) @0x5605e85c6960
+VERBOSE | Created RenderThread. Active RenderThreads: 12
+DEBUG   | Started new RenderThread (total 12) @0x5605eaf35c20
+DEBUG   | Waiting for exit signal RenderThread @0x5605eb213860
+DEBUG   | Waiting for exit signal RenderThread @0x5605eaf35c20
+VERBOSE | Created RenderThread. Active RenderThreads: 13
+DEBUG   | Exited a RenderThread @0x5605eb213860 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 12
+DEBUG   | Exited a RenderThread @0x5605eaf35c20 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 11
+DEBUG   | Started new RenderThread (total 11) @0x5605eaf354a0
+DEBUG   | Waiting for exit signal RenderThread @0x5605eaf354a0
+VERBOSE | Created RenderThread. Active RenderThreads: 12
+DEBUG   | Exited a RenderThread @0x5605eaf354a0 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 11
+DEBUG   | Started new RenderThread (total 11) @0x5605eaf35c20
+VERBOSE | Created RenderThread. Active RenderThreads: 12
+DEBUG   | Started new RenderThread (total 12) @0x5605eaf352c0
+VERBOSE | Created RenderThread. Active RenderThreads: 13
+DEBUG   | Started new RenderThread (total 13) @0x5605eaf341e0
+DEBUG   | Waiting for exit signal RenderThread @0x5605eaf35c20
+VERBOSE | Created RenderThread. Active RenderThreads: 14
+DEBUG   | Exited a RenderThread @0x5605eaf35c20 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 13
+DEBUG   | Started new RenderThread (total 13) @0x5605eaf354a0
+VERBOSE | Created RenderThread. Active RenderThreads: 14
+DEBUG   | Started new RenderThread (total 14) @0x5605eaf35c20
+DEBUG   | Waiting for exit signal RenderThread @0x5605eaf35c20
+VERBOSE | Created RenderThread. Active RenderThreads: 15
+DEBUG   | Waiting for exit signal RenderThread @0x5605eaf354a0
+DEBUG   | Exited a RenderThread @0x5605eaf35c20 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 14
+DEBUG   | Exited a RenderThread @0x5605eaf354a0 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 13
+DEBUG   | Started new RenderThread (total 13) @0x5605eaf35a40
+VERBOSE | Created RenderThread. Active RenderThreads: 14
+DEBUG   | Waiting for exit signal RenderThread @0x5605eaf35a40
+DEBUG   | Exited a RenderThread @0x5605eaf35a40 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 13
+DEBUG   | Started new RenderThread (total 13) @0x5605e85c63c0
+VERBOSE | Created RenderThread. Active RenderThreads: 14
+DEBUG   | Started new RenderThread (total 14) @0x5605ebbe4960
+DEBUG   | Waiting for exit signal RenderThread @0x5605e85c63c0
+VERBOSE | Created RenderThread. Active RenderThreads: 15
+DEBUG   | Exited a RenderThread @0x5605e85c63c0 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 14
+DEBUG   | Started new RenderThread (total 14) @0x5605eaf35a40
+DEBUG   | Waiting for exit signal RenderThread @0x5605ebbe4960
+DEBUG   | Waiting for exit signal RenderThread @0x5605eaf35a40
+VERBOSE | Created RenderThread. Active RenderThreads: 15
+DEBUG   | Exited a RenderThread @0x5605eaf35a40 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 14
+DEBUG   | Exited a RenderThread @0x5605ebbe4960 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 13
+DEBUG   | Started new RenderThread (total 13) @0x5605eb213e00
+VERBOSE | Created RenderThread. Active RenderThreads: 14
+DEBUG   | Started new RenderThread (total 14) @0x5605ebbe4960
+DEBUG   | Waiting for exit signal RenderThread @0x5605eb213e00
+VERBOSE | Created RenderThread. Active RenderThreads: 15
+DEBUG   | Exited a RenderThread @0x5605eb213e00 early
+DEBUG   | Waiting for exit signal RenderThread @0x5605ebbe4960
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 14
+DEBUG   | Started new RenderThread (total 14) @0x5605eaf35a40
+VERBOSE | Created RenderThread. Active RenderThreads: 15
+DEBUG   | Waiting for exit signal RenderThread @0x5605eaf35a40
+DEBUG   | Exited a RenderThread @0x5605ebbe4960 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 14
+DEBUG   | Started new RenderThread (total 14) @0x5605ebbe5c20
+DEBUG   | Waiting for exit signal RenderThread @0x5605ebbe5c20
+VERBOSE | Created RenderThread. Active RenderThreads: 15
+DEBUG   | Exited a RenderThread @0x5605ebbe5c20 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 14
+DEBUG   | Exited a RenderThread @0x5605eaf35a40 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 13
+DEBUG   | Started new RenderThread (total 13) @0x5605ebbe4960
+VERBOSE | Created RenderThread. Active RenderThreads: 14
+DEBUG   | Started new RenderThread (total 14) @0x5605e85c63c0
+DEBUG   | Waiting for exit signal RenderThread @0x5605ebbe4960
+VERBOSE | Created RenderThread. Active RenderThreads: 15
+DEBUG   | Exited a RenderThread @0x5605ebbe4960 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 14
+DEBUG   | Started new RenderThread (total 14) @0x5605eaf35a40
+DEBUG   | Waiting for exit signal RenderThread @0x5605e85c63c0
+VERBOSE | Created RenderThread. Active RenderThreads: 15
+DEBUG   | Exited a RenderThread @0x5605e85c63c0 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 14
+DEBUG   | Started new RenderThread (total 14) @0x5605eaf35c20
+VERBOSE | Created RenderThread. Active RenderThreads: 15
+DEBUG   | Started new RenderThread (total 15) @0x5605e85c63c0
+VERBOSE | Created RenderThread. Active RenderThreads: 16
+DEBUG   | Started new RenderThread (total 16) @0x5605eaf35860
+DEBUG   | Waiting for exit signal RenderThread @0x5605e85c63c0
+VERBOSE | Created RenderThread. Active RenderThreads: 17
+DEBUG   | Waiting for exit signal RenderThread @0x5605e85c6b40
+DEBUG   | Exited a RenderThread @0x5605e85c63c0 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 16
+DEBUG   | Started new RenderThread (total 16) @0x5605eaabe000
+VERBOSE | Created RenderThread. Active RenderThreads: 17
+DEBUG   | Waiting for exit signal RenderThread @0x5605eaf35a40
+DEBUG   | Exited a RenderThread @0x5605e85c6b40 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 16
+DEBUG   | Exited a RenderThread @0x5605eaf35a40 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 15
+DEBUG   | Started new RenderThread (total 15) @0x5605ebbe4960
+VERBOSE | Created RenderThread. Active RenderThreads: 16
+DEBUG   | Started new RenderThread (total 16) @0x5605eb2130e0
+DEBUG   | Waiting for exit signal RenderThread @0x5605ebbe4960
+DEBUG   | Waiting for exit signal RenderThread @0x5605eb2130e0
+VERBOSE | Created RenderThread. Active RenderThreads: 17
+DEBUG   | Exited a RenderThread @0x5605eb2130e0 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 16
+DEBUG   | Exited a RenderThread @0x5605ebbe4960 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 15
+DEBUG   | Started new RenderThread (total 15) @0x5605eaf35a40
+DEBUG   | Waiting for exit signal RenderThread @0x5605eaf35a40
+VERBOSE | Created RenderThread. Active RenderThreads: 16
+DEBUG   | Exited a RenderThread @0x5605eaf35a40 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 15
+DEBUG   | Started new RenderThread (total 15) @0x5605ebbe4960
+INFO         | Boot completed in 59293 ms
+INFO         | Increasing screen off timeout, logcat buffer size to 2M.
+VERBOSE | Created RenderThread. Active RenderThreads: 16
+DEBUG   | Started new RenderThread (total 16) @0x5605eaf35a40
+DEBUG   | Waiting for exit signal RenderThread @0x5605ebbe4960
+VERBOSE | glReadPixels seems OK for tex(internal:0x8058 fmt:0x1908 type:0x1401) read(fmt:0x1908 type:0x1401).
+DEBUG   | Waiting for exit signal RenderThread @0x5605eaf35860
+VERBOSE | Created RenderThread. Active RenderThreads: 17
+DEBUG   | Exited a RenderThread @0x5605eaf35860 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 16
+DEBUG   | Exited a RenderThread @0x5605ebbe4960 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 15
+DEBUG   | Started new RenderThread (total 15) @0x5605e85c63c0
+DEBUG   | Waiting for exit signal RenderThread @0x5605e85c6780
+VERBOSE | Created RenderThread. Active RenderThreads: 16
+DEBUG   | Waiting for exit signal RenderThread @0x5605eaf35a40
+DEBUG   | Exited a RenderThread @0x5605e85c6780
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 15
+DEBUG   | Exited a RenderThread @0x5605eaf35a40 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 14
+DEBUG   | Started new RenderThread (total 14) @0x5605eb2130e0
+VERBOSE | Created RenderThread. Active RenderThreads: 15
+DEBUG   | Started new RenderThread (total 15) @0x5605e85c6780
+DEBUG   | Waiting for exit signal RenderThread @0x5605eb2130e0
+DEBUG   | Waiting for exit signal RenderThread @0x5605e85c6780
+VERBOSE | Created RenderThread. Active RenderThreads: 16
+DEBUG   | Exited a RenderThread @0x5605e85c6780 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 15
+DEBUG   | Exited a RenderThread @0x5605eb2130e0 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 14
+DEBUG   | Started new RenderThread (total 14) @0x5605ebbe5c20
+VERBOSE | Created RenderThread. Active RenderThreads: 15
+DEBUG   | Started new RenderThread (total 15) @0x5605eb2130e0
+DEBUG   | Waiting for exit signal RenderThread @0x5605ebbe5c20
+VERBOSE | Created RenderThread. Active RenderThreads: 16
+DEBUG   | Waiting for exit signal RenderThread @0x5605eb2130e0
+DEBUG   | Exited a RenderThread @0x5605ebbe5c20 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 15
+DEBUG   | Started new RenderThread (total 15) @0x5605e85c6780
+VERBOSE | Created RenderThread. Active RenderThreads: 16
+DEBUG   | Exited a RenderThread @0x5605eb2130e0 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 15
+DEBUG   | Started new RenderThread (total 15) @0x5605ebbe5c20
+DEBUG   | Waiting for exit signal RenderThread @0x5605e85c6780
+DEBUG   | Waiting for exit signal RenderThread @0x5605ebbe5c20
+VERBOSE | Created RenderThread. Active RenderThreads: 16
+DEBUG   | Exited a RenderThread @0x5605ebbe5c20 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 15
+DEBUG   | Exited a RenderThread @0x5605e85c6780 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 14
+DEBUG   | Started new RenderThread (total 14) @0x5605eb2130e0
+VERBOSE | Created RenderThread. Active RenderThreads: 15
+DEBUG   | Started new RenderThread (total 15) @0x5605e85c7680
+DEBUG   | Waiting for exit signal RenderThread @0x5605eb2130e0
+DEBUG   | Waiting for exit signal RenderThread @0x5605e85c7680
+VERBOSE | Created RenderThread. Active RenderThreads: 16
+DEBUG   | Exited a RenderThread @0x5605e85c7680 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 15
+DEBUG   | Exited a RenderThread @0x5605eb2130e0 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 14
+DEBUG   | Started new RenderThread (total 14) @0x5605ebbe4b40
+VERBOSE | Created RenderThread. Active RenderThreads: 15
+DEBUG   | Started new RenderThread (total 15) @0x5605e85c6780
+DEBUG   | Waiting for exit signal RenderThread @0x5605ebbe4b40
+VERBOSE | Created RenderThread. Active RenderThreads: 16
+DEBUG   | Exited a RenderThread @0x5605ebbe4b40 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 15
+DEBUG   | Started new RenderThread (total 15) @0x5605eb2130e0
+VERBOSE | Created RenderThread. Active RenderThreads: 16
+DEBUG   | Waiting for exit signal RenderThread @0x5605e85c6780
+DEBUG   | Exited a RenderThread @0x5605e85c6780 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 15
+DEBUG   | Started new RenderThread (total 15) @0x5605ebbe5c20
+VERBOSE | Created RenderThread. Active RenderThreads: 16
+DEBUG   | Started new RenderThread (total 16) @0x5605ebbe4b40
+DEBUG   | Waiting for exit signal RenderThread @0x5605ebbe5c20
+DEBUG   | Waiting for exit signal RenderThread @0x5605ebbe4b40
+VERBOSE | Created RenderThread. Active RenderThreads: 17
+DEBUG   | Exited a RenderThread @0x5605ebbe4b40 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 16
+DEBUG   | Exited a RenderThread @0x5605ebbe5c20 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 15
+DEBUG   | Started new RenderThread (total 15) @0x5605e85c6780
+DEBUG   | Waiting for exit signal RenderThread @0x5605e85c6780
+VERBOSE | Created RenderThread. Active RenderThreads: 16
+DEBUG   | Exited a RenderThread @0x5605e85c6780 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 15
+DEBUG   | Started new RenderThread (total 15) @0x5605ebbe5c20
+DEBUG   | Waiting for exit signal RenderThread @0x5605ebbe5c20
+VERBOSE | Created RenderThread. Active RenderThreads: 16
+DEBUG   | Exited a RenderThread @0x5605ebbe5c20 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 15
+DEBUG   | Started new RenderThread (total 15) @0x5605e85c6780
+VERBOSE | Created RenderThread. Active RenderThreads: 16
+DEBUG   | Started new RenderThread (total 16) @0x5605e85c7680
+VERBOSE | Created RenderThread. Active RenderThreads: 17
+DEBUG   | Started new RenderThread (total 17) @0x5605ebbe52c0
+DEBUG   | Waiting for exit signal RenderThread @0x5605e85c6780
+VERBOSE | Created RenderThread. Active RenderThreads: 18
+DEBUG   | Exited a RenderThread @0x5605e85c6780 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 17
+DEBUG   | Started new RenderThread (total 17) @0x5605ebbe4960
+DEBUG   | Waiting for exit signal RenderThread @0x5605e85c63c0
+VERBOSE | Created RenderThread. Active RenderThreads: 18
+DEBUG   | Exited a RenderThread @0x5605e85c63c0 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 17
+DEBUG   | Started new RenderThread (total 17) @0x5605ebbe5c20
+VERBOSE | Created RenderThread. Active RenderThreads: 18
+DEBUG   | Started new RenderThread (total 18) @0x5605ebbe5a40
+DEBUG   | Waiting for exit signal RenderThread @0x5605ebbe4960
+DEBUG   | Waiting for exit signal RenderThread @0x5605ebbe5a40
+VERBOSE | Created RenderThread. Active RenderThreads: 19
+DEBUG   | Exited a RenderThread @0x5605ebbe4960 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 18
+DEBUG   | Exited a RenderThread @0x5605ebbe5a40 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 17
+DEBUG   | Started new RenderThread (total 17) @0x5605eaf35a40
+DEBUG   | Waiting for exit signal RenderThread @0x5605eaf35a40
+VERBOSE | Created RenderThread. Active RenderThreads: 18
+DEBUG   | Exited a RenderThread @0x5605eaf35a40 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 17
+DEBUG   | Started new RenderThread (total 17) @0x5605e85c63c0
+VERBOSE | Created RenderThread. Active RenderThreads: 18
+DEBUG   | Started new RenderThread (total 18) @0x5605eaf36960
+DEBUG   | Waiting for exit signal RenderThread @0x5605eaf36960
+VERBOSE | Created RenderThread. Active RenderThreads: 19
+DEBUG   | Exited a RenderThread @0x5605eaf36960 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 18
+DEBUG   | Started new RenderThread (total 18) @0x5605ebbe5a40
+VERBOSE | Created RenderThread. Active RenderThreads: 19
+DEBUG   | Started new RenderThread (total 19) @0x5605eaf35a40
+DEBUG   | Waiting for exit signal RenderThread @0x5605ebbe5a40
+VERBOSE | Created RenderThread. Active RenderThreads: 20
+DEBUG   | Waiting for exit signal RenderThread @0x5605eaf35a40
+DEBUG   | Exited a RenderThread @0x5605eaf35a40 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 19
+DEBUG   | Exited a RenderThread @0x5605ebbe5a40 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 18
+DEBUG   | Started new RenderThread (total 18) @0x5605eaf36960
+VERBOSE | Created RenderThread. Active RenderThreads: 19
+DEBUG   | Started new RenderThread (total 19) @0x5605ebbe5a40
+DEBUG   | Waiting for exit signal RenderThread @0x5605eaf36960
+DEBUG   | Waiting for exit signal RenderThread @0x5605ebbe5a40
+VERBOSE | Created RenderThread. Active RenderThreads: 20
+DEBUG   | Exited a RenderThread @0x5605ebbe5a40 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 19
+DEBUG   | Exited a RenderThread @0x5605eaf36960 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 18
+DEBUG   | Started new RenderThread (total 18) @0x5605eaf35a40
+DEBUG   | Waiting for exit signal RenderThread @0x5605eaf35a40
+VERBOSE | Created RenderThread. Active RenderThreads: 19
+DEBUG   | Exited a RenderThread @0x5605eaf35a40 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 18
+DEBUG   | Started new RenderThread (total 18) @0x5605ebbe4b40
+VERBOSE | Created RenderThread. Active RenderThreads: 19
+DEBUG   | Started new RenderThread (total 19) @0x5605eaf35a40
+VERBOSE | Created RenderThread. Active RenderThreads: 20
+DEBUG   | Started new RenderThread (total 20) @0x5605fb6ebc20
+VERBOSE | Created RenderThread. Active RenderThreads: 21
+DEBUG   | Started new RenderThread (total 21) @0x5605fb6eba40
+DEBUG   | Waiting for exit signal RenderThread @0x5605ebbe4b40
+DEBUG   | Waiting for exit signal RenderThread @0x5605fb6eba40
+VERBOSE | Created RenderThread. Active RenderThreads: 22
+DEBUG   | Exited a RenderThread @0x5605ebbe4b40 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 21
+DEBUG   | Exited a RenderThread @0x5605fb6eba40 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 20
+DEBUG   | Started new RenderThread (total 20) @0x5605fb6ea000
+VERBOSE | Created RenderThread. Active RenderThreads: 21
+DEBUG   | Started new RenderThread (total 21) @0x5605fb6eba40
+DEBUG   | Waiting for exit signal RenderThread @0x5605fb6ea000
+DEBUG   | Waiting for exit signal RenderThread @0x5605fb6eba40
+VERBOSE | Created RenderThread. Active RenderThreads: 22
+DEBUG   | Exited a RenderThread @0x5605fb6eba40 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 21
+DEBUG   | Exited a RenderThread @0x5605fb6ea000 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 20
+DEBUG   | Started new RenderThread (total 20) @0x5605ebbe4b40
+VERBOSE | Created RenderThread. Active RenderThreads: 21
+DEBUG   | Started new RenderThread (total 21) @0x5605fb6ea000
+DEBUG   | Waiting for exit signal RenderThread @0x5605ebbe4b40
+DEBUG   | Waiting for exit signal RenderThread @0x5605fb6ea000
+VERBOSE | Created RenderThread. Active RenderThreads: 22
+DEBUG   | Exited a RenderThread @0x5605fb6ea000 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 21
+DEBUG   | Exited a RenderThread @0x5605ebbe4b40 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 20
+DEBUG   | Started new RenderThread (total 20) @0x5605fb6eba40
+VERBOSE | Created RenderThread. Active RenderThreads: 21
+DEBUG   | Started new RenderThread (total 21) @0x5605ebbe4b40
+VERBOSE | Created RenderThread. Active RenderThreads: 22
+DEBUG   | Started new RenderThread (total 22) @0x5605eaf36780
+VERBOSE | Created RenderThread. Active RenderThreads: 23
+DEBUG   | Started new RenderThread (total 23) @0x5605eaf36960
+VERBOSE | Created RenderThread. Active RenderThreads: 24
+DEBUG   | Started new RenderThread (total 24) @0x5605fb6ea000
+VERBOSE | Created RenderThread. Active RenderThreads: 25
+DEBUG   | Started new RenderThread (total 25) @0x5605eaf37680
+VERBOSE | Created RenderThread. Active RenderThreads: 26
+DEBUG   | Started new RenderThread (total 26) @0x5605eaabe3c0
+VERBOSE | Created RenderThread. Active RenderThreads: 27
+DEBUG   | Started new RenderThread (total 27) @0x5605fb6eaf00
+DEBUG   | Waiting for exit signal RenderThread @0x5605fb6eaf00
+DEBUG   | Waiting for exit signal RenderThread @0x5605eaabe000
+DEBUG   | Waiting for exit signal RenderThread @0x5605e85c6d20
+DEBUG   | onGuestClose: [0x5605eb5ea1a0] Adb closed by guest
+DEBUG   | onGuestClose: [0x5605eb525ba0] Adb closed by guest
+DEBUG   | onGuestSendCommand: [0x5605eaeeaea0] Adb connected, start proxing data
+DEBUG   | Waiting for exit signal RenderThread @0x5605fb6eba40
+VERBOSE | Created RenderThread. Active RenderThreads: 28
+DEBUG   | Exited a RenderThread @0x5605e85c6d20
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 27
+DEBUG   | Exited a RenderThread @0x5605eaabe000 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 26
+DEBUG   | Exited a RenderThread @0x5605fb6eba40 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 25
+DEBUG   | Exited a RenderThread @0x5605fb6eaf00
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 24
+DEBUG   | Started new RenderThread (total 24) @0x5605fb6d2960
+VERBOSE | Created RenderThread. Active RenderThreads: 25
+DEBUG   | Started new RenderThread (total 25) @0x5605eaf34d20
+VERBOSE | Created RenderThread. Active RenderThreads: 26
+DEBUG   | Started new RenderThread (total 26) @0x5605eaf34000
+DEBUG   | Waiting for exit signal RenderThread @0x5605fb6d2960
+VERBOSE | Created RenderThread. Active RenderThreads: 27
+DEBUG   | Exited a RenderThread @0x5605fb6d2960 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 26
+DEBUG   | Started new RenderThread (total 26) @0x56060ad3c5a0
+VERBOSE | Created RenderThread. Active RenderThreads: 27
+DEBUG   | Started new RenderThread (total 27) @0x5605fb6d2960
+DEBUG   | Waiting for exit signal RenderThread @0x5605eaf34000
+VERBOSE | Created RenderThread. Active RenderThreads: 28
+DEBUG   | Exited a RenderThread @0x5605eaf34000 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 27
+DEBUG   | Started new RenderThread (total 27) @0x5605fb6e52c0
+DEBUG   | Waiting for exit signal RenderThread @0x5605ebbe5c20
+VERBOSE | Created RenderThread. Active RenderThreads: 28
+DEBUG   | Waiting for exit signal RenderThread @0x56060ad3c5a0
+DEBUG   | Exited a RenderThread @0x5605ebbe5c20 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 27
+DEBUG   | Exited a RenderThread @0x56060ad3c5a0 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 26
+DEBUG   | Started new RenderThread (total 26) @0x5605fb6eaf00
+VERBOSE | Created RenderThread. Active RenderThreads: 27
+DEBUG   | Started new RenderThread (total 27) @0x5605e5eeb0e0
+VERBOSE | Created RenderThread. Active RenderThreads: 28
+DEBUG   | Started new RenderThread (total 28) @0x5605eaf34960
+VERBOSE | Created RenderThread. Active RenderThreads: 29
+DEBUG   | Started new RenderThread (total 29) @0x5605eaf34b40
+DEBUG   | Waiting for exit signal RenderThread @0x5605fb6ebc20
+VERBOSE | Created RenderThread. Active RenderThreads: 30
+DEBUG   | Exited a RenderThread @0x5605fb6ebc20 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 29
+DEBUG   | Started new RenderThread (total 29) @0x5605eaf34000
+VERBOSE | Created RenderThread. Active RenderThreads: 30
+DEBUG   | Started new RenderThread (total 30) @0x5605fb6ebc20
+DEBUG   | Waiting for exit signal RenderThread @0x5605fb6eaf00
+DEBUG   | Waiting for exit signal RenderThread @0x5605eaf34d20
+DEBUG   | Waiting for exit signal RenderThread @0x5605fb6ebc20
+VERBOSE | Created RenderThread. Active RenderThreads: 31
+DEBUG   | Exited a RenderThread @0x5605eaf34d20
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 30
+DEBUG   | Exited a RenderThread @0x5605fb6eaf00 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 29
+DEBUG   | Exited a RenderThread @0x5605fb6ebc20 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 28
+DEBUG   | Started new RenderThread (total 28) @0x5605fb6e4780
+VERBOSE | Created RenderThread. Active RenderThreads: 29
+DEBUG   | Started new RenderThread (total 29) @0x56060ad3da40
+DEBUG   | Waiting for exit signal RenderThread @0x5605fb6d2960
+VERBOSE | Created RenderThread. Active RenderThreads: 30
+DEBUG   | Exited a RenderThread @0x5605fb6d2960 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 29
+DEBUG   | Started new RenderThread (total 29) @0x5605eaabf860
+VERBOSE | Created RenderThread. Active RenderThreads: 30
+DEBUG   | Started new RenderThread (total 30) @0x56060ad3d2c0
+VERBOSE | Created RenderThread. Active RenderThreads: 31
+DEBUG   | Started new RenderThread (total 31) @0x5605eaf37860
+VERBOSE | Created RenderThread. Active RenderThreads: 32
+DEBUG   | Started new RenderThread (total 32) @0x5605fb6ebc20
+DEBUG   | Waiting for exit signal RenderThread @0x5605fb6e4780
+VERBOSE | Created RenderThread. Active RenderThreads: 33
+DEBUG   | Exited a RenderThread @0x5605fb6e4780 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 32
+DEBUG   | Waiting for exit signal RenderThread @0x5605fb6ebc20
+DEBUG   | Exited a RenderThread @0x5605fb6ebc20 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 31
+DEBUG   | Started new RenderThread (total 31) @0x5605eaf34d20
+VERBOSE | Created RenderThread. Active RenderThreads: 32
+DEBUG   | Started new RenderThread (total 32) @0x5605fb6d2960
+VERBOSE | Created RenderThread. Active RenderThreads: 33
+DEBUG   | Started new RenderThread (total 33) @0x5605fb6ebc20
+DEBUG   | Waiting for exit signal RenderThread @0x5605eaf34d20
+VERBOSE | Created RenderThread. Active RenderThreads: 34
+DEBUG   | Exited a RenderThread @0x5605eaf34d20 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 33
+DEBUG   | Started new RenderThread (total 33) @0x5605fb6ea780
+VERBOSE | Created RenderThread. Active RenderThreads: 34
+DEBUG   | Started new RenderThread (total 34) @0x5605eaf34d20
+DEBUG   | Waiting for exit signal RenderThread @0x5605fb6ea780
+VERBOSE | Created RenderThread. Active RenderThreads: 35
+DEBUG   | Waiting for exit signal RenderThread @0x5605fb6ebc20
+DEBUG   | Exited a RenderThread @0x5605fb6ea780 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 34
+DEBUG   | Started new RenderThread (total 34) @0x5605f93dcb40
+DEBUG   | Waiting for exit signal RenderThread @0x5605eaf34d20
+DEBUG   | Waiting for exit signal RenderThread @0x5605fb6d2960
+VERBOSE | Created RenderThread. Active RenderThreads: 35
+DEBUG   | Exited a RenderThread @0x5605fb6d2960
+DEBUG   | Waiting for exit signal RenderThread @0x5605fb6e52c0
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 34
+DEBUG   | Exited a RenderThread @0x5605eaf34d20 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 33
+DEBUG   | Exited a RenderThread @0x5605fb6ebc20 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 32
+DEBUG   | Started new RenderThread (total 32) @0x5605fb6ea1e0
+VERBOSE | Created RenderThread. Active RenderThreads: 33
+DEBUG   | Exited a RenderThread @0x5605fb6e52c0 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 32
+DEBUG   | Started new RenderThread (total 32) @0x5605fb6ea780
+DEBUG   | Waiting for exit signal RenderThread @0x5605f93dcb40
+VERBOSE | Created RenderThread. Active RenderThreads: 33
+DEBUG   | Exited a RenderThread @0x5605f93dcb40 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 32
+DEBUG   | Started new RenderThread (total 32) @0x5605fb6e9a40
+VERBOSE | Created RenderThread. Active RenderThreads: 33
+DEBUG   | Started new RenderThread (total 33) @0x5605f93dcb40
+VERBOSE | Created RenderThread. Active RenderThreads: 34
+DEBUG   | Started new RenderThread (total 34) @0x5605fb6e8960
+DEBUG   | Waiting for exit signal RenderThread @0x5605f93dcb40
+DEBUG   | Waiting for exit signal RenderThread @0x5605fb6e8960
+DEBUG   | Waiting for exit signal RenderThread @0x5605fb6e9a40
+DEBUG   | Waiting for exit signal RenderThread @0x5605fb6ea780
+VERBOSE | Created RenderThread. Active RenderThreads: 35
+DEBUG   | Exited a RenderThread @0x5605fb6e8960 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 34
+DEBUG   | Exited a RenderThread @0x5605f93dcb40 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 33
+DEBUG   | Exited a RenderThread @0x5605fb6e9a40
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 32
+DEBUG   | Exited a RenderThread @0x5605fb6ea780 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 31
+DEBUG   | Started new RenderThread (total 31) @0x56060d6034a0
+VERBOSE | Created RenderThread. Active RenderThreads: 32
+DEBUG   | Started new RenderThread (total 32) @0x5605fb6e8b40
+VERBOSE | Created RenderThread. Active RenderThreads: 33
+DEBUG   | Started new RenderThread (total 33) @0x5606000afc20
+DEBUG   | Waiting for exit signal RenderThread @0x5606000afc20
+VERBOSE | Created RenderThread. Active RenderThreads: 34
+DEBUG   | Exited a RenderThread @0x5606000afc20 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 33
+DEBUG   | Started new RenderThread (total 33) @0x5606000afa40
+DEBUG   | Waiting for exit signal RenderThread @0x5606000afa40
+DEBUG   | Waiting for exit signal RenderThread @0x5605fb6e8b40
+DEBUG   | Waiting for exit signal RenderThread @0x56060d6034a0
+VERBOSE | Created RenderThread. Active RenderThreads: 34
+DEBUG   | Exited a RenderThread @0x5606000afa40 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 33
+DEBUG   | Exited a RenderThread @0x5605fb6e8b40
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 32
+DEBUG   | Exited a RenderThread @0x56060d6034a0 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 31
+DEBUG   | Started new RenderThread (total 31) @0x5606000afc20
+VERBOSE | Created RenderThread. Active RenderThreads: 32
+DEBUG   | Started new RenderThread (total 32) @0x56060d6034a0
+VERBOSE | Created RenderThread. Active RenderThreads: 33
+DEBUG   | Started new RenderThread (total 33) @0x5605fb6e8b40
+DEBUG   | Waiting for exit signal RenderThread @0x5605fb6e8b40
+VERBOSE | Created RenderThread. Active RenderThreads: 34
+DEBUG   | Exited a RenderThread @0x5605fb6e8b40 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 33
+DEBUG   | Started new RenderThread (total 33) @0x5606000afa40
+DEBUG   | Waiting for exit signal RenderThread @0x5606000afa40
+DEBUG   | Waiting for exit signal RenderThread @0x56060d6034a0
+DEBUG   | Waiting for exit signal RenderThread @0x5606000afc20
+VERBOSE | Created RenderThread. Active RenderThreads: 34
+DEBUG   | Exited a RenderThread @0x5606000afa40 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 33
+DEBUG   | Exited a RenderThread @0x56060d6034a0
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 32
+DEBUG   | Exited a RenderThread @0x5606000afc20 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 31
+DEBUG   | Started new RenderThread (total 31) @0x5605fb6e8b40
+VERBOSE | Created RenderThread. Active RenderThreads: 32
+DEBUG   | Started new RenderThread (total 32) @0x5605fb6e52c0
+DEBUG   | Waiting for exit signal RenderThread @0x5605fb6e8b40
+VERBOSE | Created RenderThread. Active RenderThreads: 33
+DEBUG   | Exited a RenderThread @0x5605fb6e8b40 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 32
+DEBUG   | Started new RenderThread (total 32) @0x5606000afc20
+VERBOSE | Created RenderThread. Active RenderThreads: 33
+DEBUG   | Started new RenderThread (total 33) @0x5605fb6ea780
+DEBUG   | Waiting for exit signal RenderThread @0x5605fb6ea780
+VERBOSE | Created RenderThread. Active RenderThreads: 34
+DEBUG   | Exited a RenderThread @0x5605fb6ea780 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 33
+DEBUG   | Started new RenderThread (total 33) @0x5605fb6e9a40
+DEBUG   | Waiting for exit signal RenderThread @0x5606000afc20
+DEBUG   | Waiting for exit signal RenderThread @0x5605fb6e9a40
+VERBOSE | Created RenderThread. Active RenderThreads: 34
+DEBUG   | Exited a RenderThread @0x5605fb6e9a40 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 33
+DEBUG   | Exited a RenderThread @0x5606000afc20
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 32
+DEBUG   | Started new RenderThread (total 32) @0x5605f93dd860
+VERBOSE | Created RenderThread. Active RenderThreads: 33
+DEBUG   | Started new RenderThread (total 33) @0x5606000afc20
+DEBUG   | Waiting for exit signal RenderThread @0x5605fb6e52c0
+DEBUG   | Waiting for exit signal RenderThread @0x5606000afc20
+VERBOSE | Created RenderThread. Active RenderThreads: 34
+DEBUG   | Exited a RenderThread @0x5605fb6e52c0 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 33
+DEBUG   | Exited a RenderThread @0x5606000afc20 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 32
+DEBUG   | Started new RenderThread (total 32) @0x5605fb6e4780
+VERBOSE | Created RenderThread. Active RenderThreads: 33
+DEBUG   | Started new RenderThread (total 33) @0x5605fb6e8b40
+DEBUG   | Waiting for exit signal RenderThread @0x5605fb6e4780
+VERBOSE | Created RenderThread. Active RenderThreads: 34
+DEBUG   | Exited a RenderThread @0x5605fb6e4780 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 33
+DEBUG   | Started new RenderThread (total 33) @0x56060d603860
+VERBOSE | Created RenderThread. Active RenderThreads: 34
+DEBUG   | Started new RenderThread (total 34) @0x5605fb6e4780
+VERBOSE | Created RenderThread. Active RenderThreads: 35
+DEBUG   | Started new RenderThread (total 35) @0x5605fb6e9a40
+DEBUG   | Waiting for exit signal RenderThread @0x5605fb6e4780
+DEBUG   | Waiting for exit signal RenderThread @0x5605fb6e8b40
+VERBOSE | Created RenderThread. Active RenderThreads: 36
+DEBUG   | Exited a RenderThread @0x5605fb6e8b40 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 35
+DEBUG   | Exited a RenderThread @0x5605fb6e4780 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 34
+DEBUG   | Started new RenderThread (total 34) @0x56060d6034a0
+DEBUG   | Waiting for exit signal RenderThread @0x56060d6034a0
+VERBOSE | Created RenderThread. Active RenderThreads: 35
+DEBUG   | Exited a RenderThread @0x56060d6034a0 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 34
+DEBUG   | Started new RenderThread (total 34) @0x56060d49fe00
+VERBOSE | Created RenderThread. Active RenderThreads: 35
+DEBUG   | Started new RenderThread (total 35) @0x56060d6034a0
+DEBUG   | Waiting for exit signal RenderThread @0x56060d49fe00
+VERBOSE | Created RenderThread. Active RenderThreads: 36
+DEBUG   | Exited a RenderThread @0x56060d49fe00 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 35
+DEBUG   | Started new RenderThread (total 35) @0x56060d49e000
+DEBUG   | Waiting for exit signal RenderThread @0x56060d6034a0
+VERBOSE | Created RenderThread. Active RenderThreads: 36
+DEBUG   | Exited a RenderThread @0x56060d6034a0 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 35
+DEBUG   | Started new RenderThread (total 35) @0x5606000afc20
+VERBOSE | Created RenderThread. Active RenderThreads: 36
+DEBUG   | Started new RenderThread (total 36) @0x56060d6034a0
+DEBUG   | Waiting for exit signal RenderThread @0x56060d6034a0
+VERBOSE | Created RenderThread. Active RenderThreads: 37
+DEBUG   | Exited a RenderThread @0x56060d6034a0 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 36
+DEBUG   | Started new RenderThread (total 36) @0x5605fb6e52c0
+DEBUG   | Waiting for exit signal RenderThread @0x5606000afc20
+DEBUG   | Waiting for exit signal RenderThread @0x5605fb6e52c0
+VERBOSE | Created RenderThread. Active RenderThreads: 37
+DEBUG   | Waiting for exit signal RenderThread @0x5605fb6e9a40
+DEBUG   | Exited a RenderThread @0x5605fb6e52c0 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 36
+DEBUG   | Exited a RenderThread @0x5606000afc20
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 35
+DEBUG   | Started new RenderThread (total 35) @0x5605fb6e4780
+VERBOSE | Created RenderThread. Active RenderThreads: 36
+DEBUG   | Waiting for exit signal RenderThread @0x56060d49e000
+DEBUG   | Exited a RenderThread @0x5605fb6e9a40 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 35
+DEBUG   | Started new RenderThread (total 35) @0x5606000afc20
+VERBOSE | Created RenderThread. Active RenderThreads: 36
+DEBUG   | Exited a RenderThread @0x56060d49e000 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 35
+DEBUG   | Started new RenderThread (total 35) @0x56060d49fe00
+VERBOSE | Created RenderThread. Active RenderThreads: 36
+DEBUG   | Started new RenderThread (total 36) @0x56060d49e000
+DEBUG   | Waiting for exit signal RenderThread @0x56060d49e000
+VERBOSE | Created RenderThread. Active RenderThreads: 37
+DEBUG   | Exited a RenderThread @0x56060d49e000 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 36
+DEBUG   | Started new RenderThread (total 36) @0x56060d49fc20
+DEBUG   | Waiting for exit signal RenderThread @0x56060d49fe00
+DEBUG   | Waiting for exit signal RenderThread @0x56060d49fc20
+DEBUG   | Waiting for exit signal RenderThread @0x5606000afc20
+VERBOSE | Created RenderThread. Active RenderThreads: 37
+DEBUG   | Exited a RenderThread @0x56060d49fc20 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 36
+DEBUG   | Exited a RenderThread @0x56060d49fe00
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 35
+DEBUG   | Exited a RenderThread @0x5606000afc20 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 34
+DEBUG   | Started new RenderThread (total 34) @0x5605fb76f2c0
+VERBOSE | Created RenderThread. Active RenderThreads: 35
+DEBUG   | Started new RenderThread (total 35) @0x5606000afc20
+DEBUG   | Waiting for exit signal RenderThread @0x5605fb6ea1e0
+VERBOSE | Created RenderThread. Active RenderThreads: 36
+DEBUG   | Exited a RenderThread @0x5605fb6ea1e0 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 35
+DEBUG   | Started new RenderThread (total 35) @0x56060d49fe00
+VERBOSE | Created RenderThread. Active RenderThreads: 36
+DEBUG   | Started new RenderThread (total 36) @0x5605fb6e9a40
+DEBUG   | Waiting for exit signal RenderThread @0x5605fb76f2c0
+VERBOSE | Created RenderThread. Active RenderThreads: 37
+DEBUG   | Exited a RenderThread @0x5605fb76f2c0 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 36
+DEBUG   | Waiting for exit signal RenderThread @0x5605fb6e9a40
+DEBUG   | Exited a RenderThread @0x5605fb6e9a40 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 35
+DEBUG   | Started new RenderThread (total 35) @0x56060d49e000
+VERBOSE | Created RenderThread. Active RenderThreads: 36
+DEBUG   | Waiting for exit signal RenderThread @0x56060d49e000
+DEBUG   | Exited a RenderThread @0x56060d49e000 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 35
+DEBUG   | Started new RenderThread (total 35) @0x5605fb6e52c0
+DEBUG   | Waiting for exit signal RenderThread @0x56060ad3d2c0
+VERBOSE | Created RenderThread. Active RenderThreads: 36
+DEBUG   | Exited a RenderThread @0x56060ad3d2c0 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 35
+DEBUG   | Started new RenderThread (total 35) @0x5605fb6ea1e0
+VERBOSE | Created RenderThread. Active RenderThreads: 36
+DEBUG   | Started new RenderThread (total 36) @0x56060d6034a0
+VERBOSE | Created RenderThread. Active RenderThreads: 37
+DEBUG   | Started new RenderThread (total 37) @0x56060da16780
+VERBOSE | Created RenderThread. Active RenderThreads: 38
+DEBUG   | Started new RenderThread (total 38) @0x56060d49fc20
+DEBUG   | Waiting for exit signal RenderThread @0x5606000afc20
+DEBUG   | Waiting for exit signal RenderThread @0x5605fb6e52c0
+VERBOSE | Created RenderThread. Active RenderThreads: 39
+DEBUG   | Exited a RenderThread @0x5606000afc20 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 38
+DEBUG   | Exited a RenderThread @0x5605fb6e52c0 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 37
+DEBUG   | Started new RenderThread (total 37) @0x56060d49e000
+VERBOSE | Created RenderThread. Active RenderThreads: 38
+DEBUG   | Started new RenderThread (total 38) @0x5605fb6e9a40
+VERBOSE | Created RenderThread. Active RenderThreads: 39
+DEBUG   | Started new RenderThread (total 39) @0x5605fb76f2c0
+DEBUG   | Waiting for exit signal RenderThread @0x5605fb76f2c0
+VERBOSE | Created RenderThread. Active RenderThreads: 40
+DEBUG   | Exited a RenderThread @0x5605fb76f2c0 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 39
+DEBUG   | Started new RenderThread (total 39) @0x56060d49f680
+DEBUG   | Waiting for exit signal RenderThread @0x5605fb6e9a40
+DEBUG   | Waiting for exit signal RenderThread @0x56060d49f680
+VERBOSE | Created RenderThread. Active RenderThreads: 40
+DEBUG   | Exited a RenderThread @0x56060d49f680 early
+DEBUG   | Waiting for exit signal RenderThread @0x56060d49e000
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 39
+DEBUG   | Exited a RenderThread @0x5605fb6e9a40
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 38
+DEBUG   | Started new RenderThread (total 38) @0x5605fb6e52c0
+VERBOSE | Created RenderThread. Active RenderThreads: 39
+DEBUG   | Exited a RenderThread @0x56060d49e000 early
+DEBUG   | Waiting for exit signal RenderThread @0x5605fb6e52c0
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 38
+DEBUG   | Started new RenderThread (total 38) @0x56060ad3c5a0
+VERBOSE | Created RenderThread. Active RenderThreads: 39
+DEBUG   | Exited a RenderThread @0x5605fb6e52c0 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 38
+DEBUG   | Started new RenderThread (total 38) @0x56060d49e000
+DEBUG   | Waiting for exit signal RenderThread @0x56060ad3c5a0
+DEBUG   | Waiting for exit signal RenderThread @0x56060d49e000
+VERBOSE | Created RenderThread. Active RenderThreads: 39
+DEBUG   | Exited a RenderThread @0x56060d49e000 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 38
+DEBUG   | Exited a RenderThread @0x56060ad3c5a0 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 37
+DEBUG   | Started new RenderThread (total 37) @0x56060d49fa40
+VERBOSE | Created RenderThread. Active RenderThreads: 38
+DEBUG   | Started new RenderThread (total 38) @0x56060ad3c5a0
+VERBOSE | Created RenderThread. Active RenderThreads: 39
+DEBUG   | Started new RenderThread (total 39) @0x56060d49e000
+DEBUG   | Waiting for exit signal RenderThread @0x56060ad3c5a0
+DEBUG   | Waiting for exit signal RenderThread @0x56060d49fa40
+DEBUG   | Waiting for exit signal RenderThread @0x56060da16780
+VERBOSE | Created RenderThread. Active RenderThreads: 40
+DEBUG   | Exited a RenderThread @0x56060da16780 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 39
+DEBUG   | Exited a RenderThread @0x56060ad3c5a0 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 38
+DEBUG   | Exited a RenderThread @0x56060d49fa40 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 37
+DEBUG   | Started new RenderThread (total 37) @0x5605fb6e52c0
+VERBOSE | Created RenderThread. Active RenderThreads: 38
+DEBUG   | Started new RenderThread (total 38) @0x5605fb76f2c0
+DEBUG   | Waiting for exit signal RenderThread @0x56060d49e000
+VERBOSE | Created RenderThread. Active RenderThreads: 39
+DEBUG   | Exited a RenderThread @0x56060d49e000 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 38
+DEBUG   | Started new RenderThread (total 38) @0x5605e85c7c20
+VERBOSE | Created RenderThread. Active RenderThreads: 39
+DEBUG   | Started new RenderThread (total 39) @0x56060d49e000
+DEBUG   | Waiting for exit signal RenderThread @0x56060d49e000
+VERBOSE | Created RenderThread. Active RenderThreads: 40
+DEBUG   | Exited a RenderThread @0x56060d49e000 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 39
+DEBUG   | Started new RenderThread (total 39) @0x5605e85c6d20
+DEBUG   | Waiting for exit signal RenderThread @0x5605e85c7c20
+DEBUG   | Waiting for exit signal RenderThread @0x5605e85c6d20
+DEBUG   | Waiting for exit signal RenderThread @0x5605fb76f2c0
+VERBOSE | Created RenderThread. Active RenderThreads: 40
+DEBUG   | Exited a RenderThread @0x5605e85c6d20 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 39
+DEBUG   | Exited a RenderThread @0x5605e85c7c20
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 38
+DEBUG   | Exited a RenderThread @0x5605fb76f2c0 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 37
+DEBUG   | Started new RenderThread (total 37) @0x56060d49f860
+VERBOSE | Created RenderThread. Active RenderThreads: 38
+DEBUG   | Started new RenderThread (total 38) @0x5605fb76f2c0
+VERBOSE | Created RenderThread. Active RenderThreads: 39
+DEBUG   | Started new RenderThread (total 39) @0x56060d49e000
+DEBUG   | Waiting for exit signal RenderThread @0x56060d49e000
+VERBOSE | Created RenderThread. Active RenderThreads: 40
+DEBUG   | Exited a RenderThread @0x56060d49e000 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 39
+DEBUG   | Started new RenderThread (total 39) @0x5605f93dcb40
+DEBUG   | Waiting for exit signal RenderThread @0x5605fb76f2c0
+DEBUG   | Waiting for exit signal RenderThread @0x5605f93dcb40
+VERBOSE | Created RenderThread. Active RenderThreads: 40
+DEBUG   | Waiting for exit signal RenderThread @0x56060d49f860
+DEBUG   | Exited a RenderThread @0x5605f93dcb40 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 39
+DEBUG   | Exited a RenderThread @0x5605fb76f2c0
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 38
+DEBUG   | Exited a RenderThread @0x56060d49f860 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 37
+DEBUG   | Started new RenderThread (total 37) @0x5605e85c7c20
+VERBOSE | Created RenderThread. Active RenderThreads: 38
+DEBUG   | Waiting for exit signal RenderThread @0x5605e85c7c20
+DEBUG   | Exited a RenderThread @0x5605e85c7c20 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 37
+DEBUG   | Started new RenderThread (total 37) @0x5605fb6e9a40
+DEBUG   | Waiting for exit signal RenderThread @0x5605fb6e9a40
+VERBOSE | Created RenderThread. Active RenderThreads: 38
+DEBUG   | Exited a RenderThread @0x5605fb6e9a40 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 37
+DEBUG   | Started new RenderThread (total 37) @0x56060d49e000
+VERBOSE | Created RenderThread. Active RenderThreads: 38
+DEBUG   | Started new RenderThread (total 38) @0x56060d49f860
+DEBUG   | Waiting for exit signal RenderThread @0x56060d49e000
+VERBOSE | Created RenderThread. Active RenderThreads: 39
+DEBUG   | Exited a RenderThread @0x56060d49e000 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 38
+DEBUG   | Started new RenderThread (total 38) @0x5605fb76f2c0
+DEBUG   | Waiting for exit signal RenderThread @0x56060d49f860
+DEBUG   | Waiting for exit signal RenderThread @0x5605fb76f2c0
+VERBOSE | Created RenderThread. Active RenderThreads: 39
+DEBUG   | Exited a RenderThread @0x5605fb76f2c0 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 38
+DEBUG   | Exited a RenderThread @0x56060d49f860 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 37
+DEBUG   | Started new RenderThread (total 37) @0x5605fb6e9a40
+VERBOSE | Created RenderThread. Active RenderThreads: 38
+DEBUG   | Started new RenderThread (total 38) @0x56060d49e000
+DEBUG   | Waiting for exit signal RenderThread @0x5605fb6ea1e0
+DEBUG   | Waiting for exit signal RenderThread @0x5605fb6e9a40
+VERBOSE | Created RenderThread. Active RenderThreads: 39
+DEBUG   | Exited a RenderThread @0x5605fb6ea1e0 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 38
+DEBUG   | Exited a RenderThread @0x5605fb6e9a40 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 37
+DEBUG   | Started new RenderThread (total 37) @0x56060d49f860
+VERBOSE | Created RenderThread. Active RenderThreads: 38
+DEBUG   | Started new RenderThread (total 38) @0x5605f93dcb40
+DEBUG   | Waiting for exit signal RenderThread @0x56060d49e000
+DEBUG   | Waiting for exit signal RenderThread @0x5605eaabf860
+DEBUG   | Waiting for exit signal RenderThread @0x5605eaf34000
+DEBUG   | Waiting for exit signal RenderThread @0x5605eaf37860
+DEBUG   | Waiting for exit signal RenderThread @0x56060ad3da40
+DEBUG   | Waiting for exit signal RenderThread @0x5605eaf34960
+DEBUG   | Waiting for exit signal RenderThread @0x5605e5eeb0e0
+VERBOSE | Created RenderThread. Active RenderThreads: 39
+DEBUG   | Waiting for exit signal RenderThread @0x56060d49f860
+DEBUG   | Exited a RenderThread @0x5605e5eeb0e0
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 38
+DEBUG   | Exited a RenderThread @0x5605eaf34960
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 37
+DEBUG   | Exited a RenderThread @0x5605eaf34000
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 36
+DEBUG   | Exited a RenderThread @0x56060ad3da40
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 35
+DEBUG   | Exited a RenderThread @0x5605eaabf860
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 34
+DEBUG   | Exited a RenderThread @0x5605eaf37860
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 33
+DEBUG   | Exited a RenderThread @0x56060d49f860 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 32
+DEBUG   | Exited a RenderThread @0x56060d49e000 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 31
+DEBUG   | Started new RenderThread (total 31) @0x56060d49fa40
+DEBUG   | Waiting for exit signal RenderThread @0x56060d49fc20
+VERBOSE | Created RenderThread. Active RenderThreads: 32
+DEBUG   | Exited a RenderThread @0x56060d49fc20 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 31
+DEBUG   | Started new RenderThread (total 31) @0x56060d49e000
+VERBOSE | Created RenderThread. Active RenderThreads: 32
+DEBUG   | Started new RenderThread (total 32) @0x56060d49fc20
+DEBUG   | Waiting for exit signal RenderThread @0x56060d49fa40
+VERBOSE | Created RenderThread. Active RenderThreads: 33
+DEBUG   | Exited a RenderThread @0x56060d49fa40 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 32
+DEBUG   | Started new RenderThread (total 32) @0x5605fb6e9a40
+VERBOSE | Created RenderThread. Active RenderThreads: 33
+DEBUG   | Started new RenderThread (total 33) @0x5605e85c6d20
+DEBUG   | Waiting for exit signal RenderThread @0x5605eaf34b40
+VERBOSE | Created RenderThread. Active RenderThreads: 34
+DEBUG   | Exited a RenderThread @0x5605eaf34b40 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 33
+DEBUG   | Started new RenderThread (total 33) @0x56060d49f860
+VERBOSE | Created RenderThread. Active RenderThreads: 34
+DEBUG   | Started new RenderThread (total 34) @0x56060d49fa40
+DEBUG   | Waiting for exit signal RenderThread @0x56060d49fc20
+VERBOSE | Created RenderThread. Active RenderThreads: 35
+DEBUG   | Exited a RenderThread @0x56060d49fc20 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 34
+DEBUG   | Started new RenderThread (total 34) @0x5605eaf34b40
+VERBOSE | Created RenderThread. Active RenderThreads: 35
+DEBUG   | Started new RenderThread (total 35) @0x56060d49fc20
+VERBOSE | Created RenderThread. Active RenderThreads: 36
+DEBUG   | Started new RenderThread (total 36) @0x5605eaf37860
+VERBOSE | Created RenderThread. Active RenderThreads: 37
+DEBUG   | Started new RenderThread (total 37) @0x5605fb6ea1e0
+DEBUG   | Waiting for exit signal RenderThread @0x5605eaf34b40
+VERBOSE | Created RenderThread. Active RenderThreads: 38
+DEBUG   | Exited a RenderThread @0x5605eaf34b40 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 37
+DEBUG   | Started new RenderThread (total 37) @0x5605eaabf860
+VERBOSE | Created RenderThread. Active RenderThreads: 38
+DEBUG   | Started new RenderThread (total 38) @0x5605eaf34b40
+DEBUG   | Waiting for exit signal RenderThread @0x5605eaabf860
+VERBOSE | Created RenderThread. Active RenderThreads: 39
+DEBUG   | Exited a RenderThread @0x5605eaabf860 early
+DEBUG   | Waiting for exit signal RenderThread @0x5605eaf34b40
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 38
+DEBUG   | Started new RenderThread (total 38) @0x56060ad3da40
+DEBUG   | Waiting for exit signal RenderThread @0x5605f93dcb40
+VERBOSE | Created RenderThread. Active RenderThreads: 39
+DEBUG   | Exited a RenderThread @0x5605f93dcb40
+DEBUG   | Waiting for exit signal RenderThread @0x56060ad3da40
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 38
+DEBUG   | Exited a RenderThread @0x56060ad3da40 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 37
+DEBUG   | Exited a RenderThread @0x5605eaf34b40 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 36
+DEBUG   | Started new RenderThread (total 36) @0x5605eaabf860
+VERBOSE | Created RenderThread. Active RenderThreads: 37
+DEBUG   | Started new RenderThread (total 37) @0x5605fb76f2c0
+DEBUG   | Waiting for exit signal RenderThread @0x5605eaabf860
+VERBOSE | Created RenderThread. Active RenderThreads: 38
+DEBUG   | Exited a RenderThread @0x5605eaabf860 early
+DEBUG   | Waiting for exit signal RenderThread @0x5605fb76f2c0
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 37
+DEBUG   | Started new RenderThread (total 37) @0x5605f93dc000
+VERBOSE | Created RenderThread. Active RenderThreads: 38
+DEBUG   | Exited a RenderThread @0x5605fb76f2c0 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 37
+DEBUG   | Started new RenderThread (total 37) @0x5605eaabf860
+VERBOSE | Created RenderThread. Active RenderThreads: 38
+DEBUG   | Started new RenderThread (total 38) @0x5605fb76f2c0
+VERBOSE | Created RenderThread. Active RenderThreads: 39
+DEBUG   | Started new RenderThread (total 39) @0x5605ebbe5c20
+DEBUG   | Waiting for exit signal RenderThread @0x5605fb76f2c0
+DEBUG   | Waiting for exit signal RenderThread @0x5605eaabf860
+DEBUG   | Waiting for exit signal RenderThread @0x5605ebbe5c20
+VERBOSE | Created RenderThread. Active RenderThreads: 40
+DEBUG   | Waiting for exit signal RenderThread @0x56060d49e000
+DEBUG   | Exited a RenderThread @0x5605ebbe5c20 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 39
+DEBUG   | Exited a RenderThread @0x5605fb76f2c0 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 38
+DEBUG   | Exited a RenderThread @0x5605eaabf860
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 37
+DEBUG   | Started new RenderThread (total 37) @0x5605e85c7c20
+VERBOSE | Created RenderThread. Active RenderThreads: 38
+DEBUG   | Exited a RenderThread @0x56060d49e000 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 37
+DEBUG   | Started new RenderThread (total 37) @0x56060ad3d2c0
+VERBOSE | Created RenderThread. Active RenderThreads: 38
+DEBUG   | Started new RenderThread (total 38) @0x5605eaabf860
+DEBUG   | Waiting for exit signal RenderThread @0x5605f93dc000
+DEBUG   | Waiting for exit signal RenderThread @0x5605eaabf860
+VERBOSE | Created RenderThread. Active RenderThreads: 39
+DEBUG   | Exited a RenderThread @0x5605f93dc000 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 38
+DEBUG   | Exited a RenderThread @0x5605eaabf860 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 37
+DEBUG   | Started new RenderThread (total 37) @0x5605fb76f2c0
+VERBOSE | Created RenderThread. Active RenderThreads: 38
+DEBUG   | Started new RenderThread (total 38) @0x56060d49e000
+VERBOSE | Created RenderThread. Active RenderThreads: 39
+DEBUG   | Started new RenderThread (total 39) @0x560624a4d860
+DEBUG   | Waiting for exit signal RenderThread @0x560624a4d860
+VERBOSE | Created RenderThread. Active RenderThreads: 40
+DEBUG   | Exited a RenderThread @0x560624a4d860 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 39
+DEBUG   | Started new RenderThread (total 39) @0x560624a4cf00
+DEBUG   | Waiting for exit signal RenderThread @0x56060d49e000
+DEBUG   | Waiting for exit signal RenderThread @0x560624a4cf00
+VERBOSE | Created RenderThread. Active RenderThreads: 40
+DEBUG   | Waiting for exit signal RenderThread @0x5605fb76f2c0
+DEBUG   | Exited a RenderThread @0x560624a4cf00 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 39
+DEBUG   | Exited a RenderThread @0x56060d49e000
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 38
+DEBUG   | Started new RenderThread (total 38) @0x560624a4d860
+DEBUG   | Waiting for exit signal RenderThread @0x560624a4d860
+VERBOSE | Created RenderThread. Active RenderThreads: 39
+DEBUG   | Exited a RenderThread @0x560624a4d860 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 38
+DEBUG   | Exited a RenderThread @0x5605fb76f2c0 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 37
+DEBUG   | Started new RenderThread (total 37) @0x56060d49e000
+DEBUG   | Waiting for exit signal RenderThread @0x56060d49e000
+VERBOSE | Created RenderThread. Active RenderThreads: 38
+DEBUG   | Exited a RenderThread @0x56060d49e000 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 37
+DEBUG   | Started new RenderThread (total 37) @0x5605eaabf860
+DEBUG   | Waiting for exit signal RenderThread @0x5605eaabf860
+VERBOSE | Created RenderThread. Active RenderThreads: 38
+DEBUG   | Exited a RenderThread @0x5605eaabf860 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 37
+DEBUG   | Started new RenderThread (total 37) @0x5605fb76f860
+DEBUG   | Waiting for exit signal RenderThread @0x5605fb76f860
+VERBOSE | Created RenderThread. Active RenderThreads: 38
+DEBUG   | Exited a RenderThread @0x5605fb76f860 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 37
+DEBUG   | Started new RenderThread (total 37) @0x5605fb76f2c0
+VERBOSE | Created RenderThread. Active RenderThreads: 38
+DEBUG   | Started new RenderThread (total 38) @0x5605fb76f860
+VERBOSE | Created RenderThread. Active RenderThreads: 39
+DEBUG   | Started new RenderThread (total 39) @0x5606000af0e0
+VERBOSE | Created RenderThread. Active RenderThreads: 40
+DEBUG   | Started new RenderThread (total 40) @0x5605eaf34960
+VERBOSE | Created RenderThread. Active RenderThreads: 41
+DEBUG   | Started new RenderThread (total 41) @0x5605fb6d23c0
+DEBUG   | Waiting for exit signal RenderThread @0x5605fb76f2c0
+VERBOSE | Created RenderThread. Active RenderThreads: 42
+DEBUG   | Exited a RenderThread @0x5605fb76f2c0 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 41
+DEBUG   | Started new RenderThread (total 41) @0x5606000af4a0
+VERBOSE | Created RenderThread. Active RenderThreads: 42
+DEBUG   | Started new RenderThread (total 42) @0x5605fb76f2c0
+VERBOSE | Created RenderThread. Active RenderThreads: 43
+DEBUG   | Started new RenderThread (total 43) @0x5606000ae960
+DEBUG   | Waiting for exit signal RenderThread @0x5605fb76f2c0
+DEBUG   | Waiting for exit signal RenderThread @0x5606000af4a0
+DEBUG   | Waiting for exit signal RenderThread @0x5606000ae960
+DEBUG   | Waiting for exit signal RenderThread @0x5605fb6d23c0
+VERBOSE | Created RenderThread. Active RenderThreads: 44
+DEBUG   | Exited a RenderThread @0x5606000ae960 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 43
+DEBUG   | Exited a RenderThread @0x5605fb76f2c0 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 42
+DEBUG   | Exited a RenderThread @0x5606000af4a0
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 41
+DEBUG   | Exited a RenderThread @0x5605fb6d23c0 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 40
+DEBUG   | Started new RenderThread (total 40) @0x5606175e3a40
+VERBOSE | Created RenderThread. Active RenderThreads: 41
+DEBUG   | Waiting for exit signal RenderThread @0x5606175e3a40
+DEBUG   | Exited a RenderThread @0x5606175e3a40 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 40
+DEBUG   | Started new RenderThread (total 40) @0x56060da17c20
+DEBUG   | Waiting for exit signal RenderThread @0x5605eaf34960
+VERBOSE | Created RenderThread. Active RenderThreads: 41
+DEBUG   | Exited a RenderThread @0x5605eaf34960 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 40
+DEBUG   | Started new RenderThread (total 40) @0x5606175e3a40
+VERBOSE | Created RenderThread. Active RenderThreads: 41
+DEBUG   | Started new RenderThread (total 41) @0x5605eaf34960
+DEBUG   | Waiting for exit signal RenderThread @0x56060da17c20
+VERBOSE | Created RenderThread. Active RenderThreads: 42
+DEBUG   | Exited a RenderThread @0x56060da17c20 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 41
+DEBUG   | Started new RenderThread (total 41) @0x5605fb6ec780
+VERBOSE | Created RenderThread. Active RenderThreads: 42
+DEBUG   | Started new RenderThread (total 42) @0x5605fb6d23c0
+DEBUG   | Waiting for exit signal RenderThread @0x5605fb6d23c0
+VERBOSE | Created RenderThread. Active RenderThreads: 43
+DEBUG   | Exited a RenderThread @0x5605fb6d23c0 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 42
+DEBUG   | Started new RenderThread (total 42) @0x5606000af4a0
+DEBUG   | Waiting for exit signal RenderThread @0x5605fb6ec780
+DEBUG   | Waiting for exit signal RenderThread @0x5606000af4a0
+VERBOSE | Created RenderThread. Active RenderThreads: 43
+DEBUG   | Exited a RenderThread @0x5606000af4a0 early
+DEBUG   | Waiting for exit signal RenderThread @0x5605eaf34960
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 42
+DEBUG   | Exited a RenderThread @0x5605fb6ec780
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 41
+DEBUG   | Started new RenderThread (total 41) @0x5606000ae5a0
+VERBOSE | Created RenderThread. Active RenderThreads: 42
+DEBUG   | Exited a RenderThread @0x5605eaf34960 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 41
+DEBUG   | Started new RenderThread (total 41) @0x5605fb6ec780
+VERBOSE | Created RenderThread. Active RenderThreads: 42
+DEBUG   | Started new RenderThread (total 42) @0x5605fb6d23c0
+DEBUG   | Waiting for exit signal RenderThread @0x5605fb6d23c0
+VERBOSE | Created RenderThread. Active RenderThreads: 43
+DEBUG   | Exited a RenderThread @0x5605fb6d23c0 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 42
+DEBUG   | Started new RenderThread (total 42) @0x5605fb76f2c0
+DEBUG   | Waiting for exit signal RenderThread @0x5605fb6ec780
+DEBUG   | Waiting for exit signal RenderThread @0x5605fb76f2c0
+DEBUG   | Waiting for exit signal RenderThread @0x5606000ae5a0
+VERBOSE | Created RenderThread. Active RenderThreads: 43
+DEBUG   | Exited a RenderThread @0x5605fb76f2c0 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 42
+DEBUG   | Exited a RenderThread @0x5605fb6ec780
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 41
+DEBUG   | Exited a RenderThread @0x5606000ae5a0 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 40
+DEBUG   | Started new RenderThread (total 40) @0x5606000af4a0
+VERBOSE | Created RenderThread. Active RenderThreads: 41
+DEBUG   | Started new RenderThread (total 41) @0x56060da16b40
+VERBOSE | Created RenderThread. Active RenderThreads: 42
+DEBUG   | Started new RenderThread (total 42) @0x56060da172c0
+VERBOSE | Created RenderThread. Active RenderThreads: 43
+DEBUG   | Started new RenderThread (total 43) @0x5605eaabf860
+DEBUG   | Waiting for exit signal RenderThread @0x56060da172c0
+DEBUG   | Waiting for exit signal RenderThread @0x56060da16b40
+DEBUG   | Waiting for exit signal RenderThread @0x5605eaabf860
+VERBOSE | Created RenderThread. Active RenderThreads: 44
+DEBUG   | Exited a RenderThread @0x5605eaabf860 early
+DEBUG   | Waiting for exit signal RenderThread @0x5605e85c7c20
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 43
+DEBUG   | Exited a RenderThread @0x56060da172c0 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 42
+DEBUG   | Exited a RenderThread @0x56060da16b40
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 41
+DEBUG   | Started new RenderThread (total 41) @0x5605e85c7a40
+VERBOSE | Created RenderThread. Active RenderThreads: 42
+DEBUG   | Exited a RenderThread @0x5605e85c7c20 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 41
+DEBUG   | Started new RenderThread (total 41) @0x5606000ae5a0
+DEBUG   | Waiting for exit signal RenderThread @0x5606000af4a0
+VERBOSE | Created RenderThread. Active RenderThreads: 42
+DEBUG   | Exited a RenderThread @0x5606000af4a0 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 41
+DEBUG   | Started new RenderThread (total 41) @0x5606000ae960
+VERBOSE | Created RenderThread. Active RenderThreads: 42
+DEBUG   | Started new RenderThread (total 42) @0x5606000af4a0
+DEBUG   | Waiting for exit signal RenderThread @0x5606000af4a0
+VERBOSE | Created RenderThread. Active RenderThreads: 43
+DEBUG   | Exited a RenderThread @0x5606000af4a0 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 42
+DEBUG   | Started new RenderThread (total 42) @0x56060d603e00
+DEBUG   | Waiting for exit signal RenderThread @0x5606000ae960
+DEBUG   | Waiting for exit signal RenderThread @0x56060d603e00
+VERBOSE | Created RenderThread. Active RenderThreads: 43
+DEBUG   | Waiting for exit signal RenderThread @0x5606000ae5a0
+DEBUG   | Exited a RenderThread @0x56060d603e00 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 42
+DEBUG   | Exited a RenderThread @0x5606000ae960
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 41
+DEBUG   | Started new RenderThread (total 41) @0x5605fb6ea5a0
+VERBOSE | Created RenderThread. Active RenderThreads: 42
+DEBUG   | Exited a RenderThread @0x5606000ae5a0 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 41
+DEBUG   | Started new RenderThread (total 41) @0x5606000ae960
+DEBUG   | Waiting for exit signal RenderThread @0x5605fb6ea5a0
+DEBUG   | Waiting for exit signal RenderThread @0x5606000ae960
+VERBOSE | Created RenderThread. Active RenderThreads: 42
+DEBUG   | Exited a RenderThread @0x5606000ae960 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 41
+DEBUG   | Exited a RenderThread @0x5605fb6ea5a0 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 40
+DEBUG   | Started new RenderThread (total 40) @0x5606000ae5a0
+DEBUG   | Waiting for exit signal RenderThread @0x5606000ae5a0
+VERBOSE | Created RenderThread. Active RenderThreads: 41
+DEBUG   | Exited a RenderThread @0x5606000ae5a0 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 40
+DEBUG   | Started new RenderThread (total 40) @0x56060da0f2c0
+VERBOSE | Created RenderThread. Active RenderThreads: 41
+DEBUG   | Started new RenderThread (total 41) @0x5606000ae5a0
+DEBUG   | Waiting for exit signal RenderThread @0x56060da0f2c0
+VERBOSE | Created RenderThread. Active RenderThreads: 42
+DEBUG   | Waiting for exit signal RenderThread @0x5606175e3a40
+DEBUG   | Exited a RenderThread @0x5606175e3a40 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 41
+DEBUG   | Exited a RenderThread @0x56060da0f2c0 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 40
+DEBUG   | Started new RenderThread (total 40) @0x5605fb6ea5a0
+DEBUG   | Waiting for exit signal RenderThread @0x5606000ae5a0
+VERBOSE | Created RenderThread. Active RenderThreads: 41
+DEBUG   | Exited a RenderThread @0x5606000ae5a0 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 40
+DEBUG   | Started new RenderThread (total 40) @0x56060dc56780
+DEBUG   | Waiting for exit signal RenderThread @0x56060dc56780
+VERBOSE | Created RenderThread. Active RenderThreads: 41
+DEBUG   | Exited a RenderThread @0x56060dc56780 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 40
+DEBUG   | Started new RenderThread (total 40) @0x5606000ae5a0
+VERBOSE | Created RenderThread. Active RenderThreads: 41
+DEBUG   | Started new RenderThread (total 41) @0x56060dc570e0
+VERBOSE | Created RenderThread. Active RenderThreads: 42
+DEBUG   | Started new RenderThread (total 42) @0x56060da0f680
+DEBUG   | Waiting for exit signal RenderThread @0x56060da0f680
+VERBOSE | Created RenderThread. Active RenderThreads: 43
+DEBUG   | Exited a RenderThread @0x56060da0f680 early
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 42
+DEBUG   | Started new RenderThread (total 42) @0x56060da172c0
+DEBUG   | Waiting for exit signal RenderThread @0x56060dc570e0
+DEBUG   | Waiting for exit signal RenderThread @0x56060da172c0
+DEBUG   | Emulator killed by console kill command.
+
+INFO         | Wait for emulator (pid 2573) 20 seconds to shutdown gracefully before kill;you can set environment variable ANDROID_EMULATOR_WAIT_TIME_BEFORE_KILL(in seconds) to change the default value (20 seconds)
+
+USER_INFO    | Snapshots have been disabled by the user, save request is ignored.
+INFO         | Saving snapshot 'default_boot' took 0 ms
