@@ -1,0 +1,12 @@
+sms 00: OK
+sms 07911326040000F0: OK
+a plain SMS arrives: []
+inbox: ['0 address=VM-HDFCBK-S, body=Sent Rs.945.00\nFrom HDFC Bank A/C *1001\nTo irctc@ybl\nOn 30/12/26\nRef 634512345003\n', '1 address=VM-HDFCBK-S, body=Sent Rs.240.00\nFrom HDFC Bank A/C *1001\nTo swiggy@ybl\nOn 30/12/26\nRef 634512345001\n']
+Starting: Intent { cmp=app.kashflow/.MainActivity }
+ok: the SMS from before the app was installed is imported
+ok: notification access is noticed when coming back
+ok: account and backup work with the live server
+ok: the AI answers from the phone's own figures
+ok: the account is deleted, and the payments stay
+ok: no crash and no error in the log
+Error: SMS arriving while in use were not tested
