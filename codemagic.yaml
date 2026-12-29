@@ -1,0 +1,28 @@
+# Builds the APK on Codemagic's free macOS M2 minutes.
+# Runs when you press "Start new build", or when you push a tag such as v0.1.0,
+# so ordinary pushes don't use up free minutes.
+workflows:
+  android-apk:
+    name: KashFlow APK
+    instance_type: mac_mini_m2
+    max_build_duration: 30
+    environment:
+      flutter: 3.50.4
+    triggering:
+      events:
+        - tag
+      tag_patterns:
+        - pattern: 'v*'
+          include: true
+    scripts:
+      - name: Add the standard Android project files
+        # Creates only what is missing. Files already in the repo are kept.
+        script: flutter create --platforms=android --org app --project-name kashflow .
+      - name: Get packages
+        script: flutter pub get
+      - name: Run tests
+        script: flutter test
+      - name: Build APK
+        script: flutter build apk --release --target-platform android-arm,android-arm64
+    artifacts:
+      - build/app/outputs/flutter-apk/app-release.apk

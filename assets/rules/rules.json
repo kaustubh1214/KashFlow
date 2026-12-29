@@ -1,0 +1,193 @@
+{
+  "version": 1,
+  "reviewAbovePaise": 50000000,
+  "bankSenders": {
+    "HDFC": "HDFC Bank",
+    "SBI": "SBI",
+    "ICICI": "ICICI Bank",
+    "AXIS": "Axis Bank",
+    "KOTAK": "Kotak Bank",
+    "PNB": "PNB",
+    "BOB": "Bank of Baroda",
+    "BARODA": "Bank of Baroda",
+    "CANBNK": "Canara Bank",
+    "CANARA": "Canara Bank",
+    "UNION": "Union Bank",
+    "IDFC": "IDFC FIRST Bank",
+    "INDUS": "IndusInd Bank",
+    "YESB": "Yes Bank",
+    "FEDBNK": "Federal Bank",
+    "FEDER": "Federal Bank",
+    "IDBI": "IDBI Bank",
+    "BOI": "Bank of India",
+    "INDBNK": "Indian Bank",
+    "CENTBK": "Central Bank",
+    "MAHABK": "Bank of Maharashtra",
+    "RBLBNK": "RBL Bank",
+    "AUBANK": "AU Bank",
+    "BANDHN": "Bandhan Bank",
+    "IPBMSG": "India Post Payments Bank",
+    "AIRBNK": "Airtel Payments Bank",
+    "PAYTMB": "Paytm Payments Bank"
+  },
+  "otp": [
+    "\\b\\d{4,8}\\s+is\\s+(?:\\w+\\s+){0,3}(?:otp|one[- ]time\\s+pass\\w*|verification\\s+code)\\b",
+    "\\b(?:otp|one[- ]time\\s+pass\\w*|verification\\s+code)\\b[^\\n]{0,120}?(?:\\bis\\b|:)\\s*\\d{4,8}\\b",
+    "\\b(?:otp|verification\\s+code)\\s*[-:]?\\s*\\d{4,8}\\b"
+  ],
+  "reject": [
+    "\\b(?:declined|failed|unsuccessful|could not be processed)\\b",
+    "\\b(?:returned unpaid|dishonou?red|bounced)\\b",
+    "\\b(?:has|have|is)\\s+request(?:ed|ing)\\b|\\bcollect\\s+request\\b|\\bpayment\\s+request\\b",
+    "\\b(?:activated|registered|created|cancelled|revoked|paused)\\b[^\\n]{0,80}\\b(?:mandate|standing\\s+instruction|autopay|sip)\\b",
+    "\\b(?:mandate|standing\\s+instruction|autopay|sip)\\b[^\\n]{0,80}\\b(?:activated|registered|created|cancelled|revoked|paused)\\b",
+    "\\b(?:cashback|coupon|voucher|pre[- ]?approved|lucky\\s+draw)\\b",
+    "\\b(?:flat|upto|up\\s+to|at\\s+just|starting\\s+at)\\s+(?:rs\\.?|inr|₹)",
+    "\\b(?:shop\\s+now|buy\\s+now|claim\\s+now|apply\\s+now|t&c\\s+apply)\\b",
+    "\\b(?:congratulations|you\\s+have\\s+won|you've\\s+won)\\b",
+    "\\bspent\\b[^\\n]{0,80}\\bthis\\s+(?:month|week|year)\\b"
+  ],
+  "cardBill": [
+    "\\bstatement\\b",
+    "\\b(?:total|min(?:imum)?)\\s+(?:amount\\s+|amt\\s+)?due\\b",
+    "\\bbill\\b[^\\n]{0,60}\\bgenerated\\b",
+    "\\bmin(?:imum)?\\s+amt\\b"
+  ],
+  "reversal": [
+    "\\brevers(?:ed|al)\\b"
+  ],
+  "futureDebit": [
+    "\\b(?:will|would|shall)\\s+be\\s+(?:debited|deducted|auto[- ]?debited|charged)\\b",
+    "\\b(?:will|would|shall)\\s+(?:be\\s+)?(?:auto[- ]?debit|debit|deduct)\\b"
+  ],
+  "upcoming": [
+    "\\b(?:will|would|shall)\\s+be\\s+(?:debited|deducted|auto[- ]?debited|charged)\\b",
+    "\\b(?:reminder|due\\s+on|is\\s+due|due\\s+date|due\\s+amount|scheduled\\s+for)\\b"
+  ],
+  "credit": [
+    "\\bcredited\\b",
+    "\\brefund(?:ed)?\\b",
+    "\\breceived\\b",
+    "\\bdeposited\\b",
+    "\\bhas\\s+(?:a\\s+)?credit\\s+(?:for|of|by)\\b"
+  ],
+  "debit": [
+    "\\bdebited\\b",
+    "\\bwithdrawn\\b",
+    "\\bdebit\\s+by\\s+transfer\\b",
+    "\\bhas\\s+(?:a\\s+)?debit\\s+(?:for|of|by)\\b",
+    "\\bdr\\.?\\s+from\\b",
+    "(?:rs\\.?|inr|₹)\\s?[\\d,]+(?:\\.\\d{1,2})?\\s+(?:\\w+\\s+){0,3}(?:spent|paid|sent)\\b",
+    "\\b(?:sent|paid|spent)\\s+(?:rs\\.?|inr|₹)",
+    "\\b[A-Z]{3}\\s?[\\d,]+(?:\\.\\d{1,2})?\\s+spent\\b",
+    "\\bspent\\s+card\\s+(?:no\\.?|number)?\\s*[x*\\d]",
+    "\\b(?:has\\s+been|was)\\s+used\\s+for\\s+an?\\s+(?:transaction|purchase)\\s+of\\b"
+  ],
+  "informational": [
+    "^(?:dear\\s+\\w+,?\\s*)?(?:your\\s+)?(?:a/?c\\s+)?(?:avl|avbl|available)\\.?\\s*bal(?:ance)?\\b",
+    "\\bbalance\\s+(?:in|for|of)\\s+[^\\n]{0,60}?\\bis\\b",
+    "\\bbalance\\s+is\\b",
+    "\\bcredit\\s+limit\\b",
+    "\\breward\\s+points\\b"
+  ],
+  "transfer": [
+    "\\bpayment\\s+of\\b[^\\n]{0,40}\\breceived\\b[^\\n]{0,40}\\bcredit\\s+card\\b",
+    "\\bcredited\\s+to\\s+your\\s+[\\w ]{0,20}wallet\\b",
+    "\\b(?:self\\s+transfer|own\\s+account)\\b",
+    "\\bcredit\\s+card\\s+(?:bill\\s+)?payment\\b"
+  ],
+  "balanceClause": [
+    "\\b(?:avl|avbl|available|total|updated|remaining)\\.?\\s*(?:credit\\s+|wallet\\s+)?(?:bal(?:ance)?|lmt|limit)\\b[^\\d\\n]{0,30}(?:rs\\.?|inr|₹)?\\s*[\\d,]+(?:\\.\\d{1,2})?",
+    "\\bbal(?:ance)?\\b[^\\d\\n]{0,20}(?:rs\\.?|inr|₹)\\s*[\\d,]+(?:\\.\\d{1,2})?",
+    "\\bcredit\\s+limit\\b[^\\d\\n]{0,20}(?:rs\\.?|inr|₹)?\\s*[\\d,]+(?:\\.\\d{1,2})?"
+  ],
+  "balance": [
+    "\\b(?:avl|avbl|available|updated|total)?\\.?\\s*bal(?:ance)?\\b[^\\d\\n]{0,20}?(?:rs\\.?|inr|₹)\\s*([\\d,]+(?:\\.\\d{1,2})?)"
+  ],
+  "amount": [
+    "(?:\\brs\\.?|\\binr|₹)\\s?([\\d,]*\\d(?:\\.\\d{1,2})?)",
+    "\\b(?:debited|credited)\\s+(?:by|for|with)\\s+([\\d,]*\\d(?:\\.\\d{1,2})?)"
+  ],
+  "foreignAmount": [
+    "\\b(?:usd|eur|gbp|aed|sgd|thb|jpy|aud|cad)\\s?[\\d,]+(?:\\.\\d{1,2})?"
+  ],
+  "ref": [
+    "\\b(?:ref(?:erence)?|utr|rrn)\\s*(?:no|number|id)?[\\s.:#-]*([A-Z]{0,5}\\d{9,18})\\b",
+    "\\bUPI/(?:[A-Z0-9]+/)?(\\d{12})\\b",
+    "\\bUPI\\s*:?\\s*(\\d{12})\\b",
+    "\\bIMPS\\b[^\\n]{0,60}?\\b(\\d{12})\\b"
+  ],
+  "account": [
+    "(?:\\ba/?c|\\bacct|\\baccount|\\bcard)\\b[\\s.:]*(?:(?:no|number|ending|with|in)\\b[\\s.:]*)*[x*]*(\\d{3,6})\\b",
+    "(?:^|[^A-Za-z0-9])[x*]{1,12}(\\d{3,6})\\b"
+  ],
+  "payeeDebit": [
+    "\\bUPI/P2[MA]/\\d+/([^/\\n.]+)",
+    ";\\s*([A-Za-z][^;\\n]{1,40}?)\\s+credited\\b",
+    "\\b(?:to|towards)\\s+(?:VPA\\s+)?([A-Za-z0-9][\\w.-]*@[A-Za-z][A-Za-z0-9]*)",
+    "\\bInfo\\s*[:\\-]\\s*([^/.;\\n]+)",
+    "\\bon\\s+\\d{1,2}-[A-Za-z]{3}-\\d{2,4}\\s+on\\s+([A-Za-z][^.\\n]*?)(?=\\.|\\s+avl\\b|$)",
+    "\\b(?:at|to|towards)\\s+(?!a/?c\\b|your\\b|block\\b|vpa\\b)([A-Za-z][A-Za-z0-9 .&'*_-]{1,40}?)(?=\\s+(?:on|dated|ref|refno|upi|avl|via|using)\\b|[.;,:(\\n]|$)",
+    "^\\s*from\\s+(?!a/?c\\b|your\\b|[\\w ]*\\bbank\\b)([A-Za-z][A-Za-z0-9 .&'*_-]{1,40}?)(?=\\s+on\\b|[.;,:(\\n]|$)"
+  ],
+  "payeeCredit": [
+    "\\bfrom\\s+(?:VPA\\s+)?([A-Za-z0-9][\\w.-]*@[A-Za-z][A-Za-z0-9]*)",
+    "^([A-Za-z][^\\n]{1,40}?)\\s+refund\\s+of\\b",
+    "\\blinked\\s+to\\s+mobile\\s+[\\dx]+-([^(\\n]+?)\\s*\\(",
+    "\\bIMPS\\s*-\\s*([^-\\n]+?)\\s*-",
+    "\\bNEFT\\s+Cr-[A-Z0-9]+-([^-\\n]+)-",
+    "\\b(?:from|at)\\s+(?!a/?c\\b|your\\b|vpa\\b)([A-Za-z][A-Za-z0-9 .&'*_-]{1,40}?)(?=\\s+(?:on|dated|ref|refno|upi|avl|via|using)\\b|[.;,:(\\n]|$)"
+  ],
+  "channels": {
+    "atm": "\\batm\\b|\\bwithdrawn\\b",
+    "imps": "\\bimps\\b",
+    "neft": "\\bneft\\b",
+    "rtgs": "\\brtgs\\b",
+    "card": "\\b(?:credit|debit|bank)\\s+card\\b|\\bcard\\s*(?:no\\b|number\\b|ending\\b|[x*]*\\d)",
+    "upi": "\\bupi\\b|\\bvpa\\b|@[a-z]{2,}"
+  },
+  "notification": {
+    "reject": [
+      "\\botp\\b|verification\\s+code",
+      "\\b(?:failed|declined|unsuccessful|could\\s+not|couldn.t|pending|processing|in\\s+progress|on\\s+hold|cancell?ed)\\b",
+      "\\bwill\\s+be\\b|\\bis\\s+due\\b|\\bdue\\s+(?:on|by|today|tomorrow)\\b|\\breminder\\b",
+      "\\bpay\\s+(?:now|before|by)\\b|\\bexpir|\\bstatement\\b|\\bbill\\s+generated\\b",
+      "\\brequest(?:s|ed|ing)?\\b|\\bcollect\\b",
+      "\\bcashback\\b|\\breward|\\bscratch|\\boffer|%\\s*off|\\bwin\\b|\\bwon\\b|\\bcoupon|\\bvoucher|\\bup\\s?to\\b|\\bearn\\b",
+      "\\bmandate\\b|\\bauto\\s?pay\\s+(?:set|created|registered|activated)\\b",
+      "\\border\\b|\\bshipped\\b|\\bdelivered\\b|\\barriving\\b",
+      "\\bloan\\b|\\bpre-?approved\\b|\\bapply\\b|\\bcan\\s+be\\b|\\bget\\s+(?:₹|rs\\b|inr\\b|your\\b)"
+    ],
+    "transfer": [
+      "\\badded\\s+to\\s+(?:your\\s+)?(?:[\\w.]+\\s+)?wallet\\b|\\bupi\\s+lite\\b[^\\n]{0,30}\\b(?:added|top|load)",
+      "\\bself\\s+transfer\\b|\\bown\\s+account\\b|\\bcredit\\s+card\\s+bill\\b"
+    ],
+    "credit": [
+      "\\b(?:paid|sent)\\s+you\\b",
+      "\\breceived\\b",
+      "\\bcredited\\b",
+      "\\brefund(?:ed)?\\b"
+    ],
+    "debit": [
+      "\\b(?:paid|sent|debited|transferred|spent)\\b",
+      "\\bpayment\\s+(?:of|to|successful|done|complete)"
+    ],
+    "payeeDebit": [
+      "\\b(?:to|at)\\s+(?!your\\b|a/?c\\b)(\\S.*?)(?=\\s+(?:on|via|ref|upi|using|from|with|for|is|was|has|successful|successfully|completed)\\b|\\s*[;(!|,•]|\\.(?:\\s|$)|\\n|$)"
+    ],
+    "payeeCredit": [
+      "(?:^|[.!:]\\s+)([^.!:\\n]+?)\\s+(?:has\\s+)?(?:paid|sent)\\s+you\\b",
+      "\\bfrom\\s+(?!your\\b|a/?c\\b)(\\S.*?)(?=\\s+(?:on|via|ref|upi|using|to|with|for|is|was|has|successfully)\\b|\\s*[;(!|,•]|\\.(?:\\s|$)|\\n|$)"
+    ]
+  },
+  "categories": {
+    "Food": ["foods", "shawarma", "doner", "biryani", "sweets", "tiffin", "dosa", "chai", "juice", "snacks", "canteen", "swiggy", "zomato", "dominos", "pizza", "mcdonald", "kfc", "burger", "cafe", "restaurant", "hotel", "dhaba", "bakery", "starbucks", "chaayos", "tea stall", "diner"],
+    "Groceries": ["bigbasket", "blinkit", "zepto", "instamart", "dmart", "jiomart", "grocery", "grofers", "supermarket", "kirana", "fresh mart", "more retail"],
+    "Travel": ["olacabs", "uber", "ola", "rapido", "irctc", "redbus", "makemytrip", "indigo", "goibibo", "metro", "petrol", "fuel", "hpcl", "bpcl", "indian oil", "iocl", "fastag", "rides"],
+    "Shopping": ["amazon", "flipkart", "myntra", "ajio", "meesho", "nykaa", "croma", "decathlon", "ikea", "reliance digital", "stores"],
+    "Bills": ["euronet", "airtel", "jio", "vodafone", "bsnl", "electricity", "power", "gas", "broadband", "recharge", "tata play", "insurance", "lic"],
+    "Entertainment": ["netflix", "hotstar", "spotify", "bookmyshow", "prime video", "pvr", "inox", "youtube", "music"],
+    "Health": ["tata1mg", "pharmacy", "apollo", "medplus", "1mg", "pharmeasy", "hospital", "clinic", "medical", "fitness", "cult"],
+    "Education": ["school", "college", "university", "udemy", "coursera", "byju", "unacademy", "books"]
+  }
+}
