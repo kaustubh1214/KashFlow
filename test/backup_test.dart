@@ -378,10 +378,10 @@ void main() {
 
   test('a shop only has to be sorted once', () async {
     final one = await phone();
-    await one.receive(_sms(1, to: 'rameshstores@ybl'));
+    await one.receive(_sms(1, to: 'qwexports@ybl'));
     expect(one.app.all.single.category, 'Other');
-    await one.app.sortByName({'rameshstores': 'Groceries'});
-    await one.receive(_sms(2, to: 'rameshstores@ybl', rupees: 75));
+    await one.app.sortByName({'qwexports': 'Groceries'});
+    await one.receive(_sms(2, to: 'qwexports@ybl', rupees: 75));
     expect(one.app.all, hasLength(2));
     expect(one.app.all.every((t) => t.category == 'Groceries'), isTrue);
   });

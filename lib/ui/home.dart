@@ -36,7 +36,7 @@ class HomeScreen extends StatelessWidget {
     final text = MediaQuery.textScalerOf(context);
     return MediaQuery.paddingOf(context).top +
         12 +
-        48 +
+        math.max(48, text.scale(24) * 1.2) +
         18 +
         text.scale(17) * 1.4 +
         text.scale(60) * 1.05 +
@@ -180,9 +180,9 @@ class _Hero extends StatelessWidget {
         Row(
           children: [
             Expanded(
-              child: Text(
+              child: _line(
                 monthName(month),
-                style: type(24, weight: 600, width: 112),
+                type(24, weight: 600, width: 112, height: 1.2),
               ),
             ),
             GlassButton(
@@ -203,20 +203,22 @@ class _Hero extends StatelessWidget {
         ),
         CountUp(
           value: state.spentIn(month),
-          builder: (value) => FittedBox(
-            fit: BoxFit.scaleDown,
-            alignment: Alignment.centerLeft,
-            child: Text(
-              formatRupees(value),
-              maxLines: 1,
-              style: type(60, weight: 600, width: 104, height: 1.05),
-            ),
+          builder: (value) => _line(
+            formatRupees(value),
+            type(60, weight: 600, width: 104, height: 1.05),
           ),
         ),
         if (_comparison case final text?)
-          Text(text, style: type(16, color: KashColors.slate, height: 1.5)),
+          _line(text, type(16, color: KashColors.slate, height: 1.5)),
       ],
     ),
+  );
+
+  /// Always one line, or the words would run into the curve below them.
+  static Widget _line(String text, TextStyle style) => FittedBox(
+    fit: BoxFit.scaleDown,
+    alignment: Alignment.centerLeft,
+    child: Text(text, maxLines: 1, style: style),
   );
 }
 

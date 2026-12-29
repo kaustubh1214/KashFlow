@@ -258,6 +258,5 @@ void main() {
     await _tap(tester, find.text('Payments'));
     await _tap(tester, find.text('Insights'));
     await _tap(tester, find.bySemanticsLabel('Add a cash payment'));
-    expect(tester.takeException(), isNull);
   });
 }

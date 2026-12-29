@@ -175,7 +175,8 @@ class FakeServer implements Api {
     if (path == '/ai/categories') {
       return {
         'categories': {
-          for (final name in sent['names']! as List) name: 'Groceries',
+          for (final name in (sent['names']! as List).cast<String>())
+            name: 'Groceries',
         },
       };
     }
