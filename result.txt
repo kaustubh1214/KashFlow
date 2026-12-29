@@ -1,0 +1,40 @@
+Starting: Intent { cmp=app.kashflow/.MainActivity }
+the emulator dropped off, trying again
+the emulator dropped off, trying again
+the emulator dropped off, trying again
+the emulator dropped off, trying again
+the emulator dropped off, trying again
+the emulator dropped off, trying again
+the emulator dropped off, trying again
+the emulator dropped off, trying again
+the emulator dropped off, trying again
+the emulator dropped off, trying again
+the emulator dropped off, trying again
+the emulator dropped off, trying again
+the emulator dropped off, trying again
+the emulator dropped off, trying again
+the emulator dropped off, trying again
+the emulator dropped off, trying again
+the emulator dropped off, trying again
+the emulator dropped off, trying again
+the emulator dropped off, trying again
+the emulator dropped off, trying again
+the emulator dropped off, trying again
+the emulator dropped off, trying again
+the emulator dropped off, trying again
+the emulator dropped off, trying again
+the emulator dropped off, trying again
+the emulator dropped off, trying again
+the emulator dropped off, trying again
+the emulator dropped off, trying again
+the emulator dropped off, trying again
+the emulator dropped off, trying again
+Error: the emulator is gone at adb ('exec-out', 'screencap', '-p'): error: no devices/emulators found
+
+Error: processes: 
+Error: memory: Mem:           15700        1282        7185          46        7615       14418
+Swap:           3071           0        3071
+Error: kernel: [   22.243306] Adding 3145724k swap on /dev/zram0.  Priority:-1 extents:1 across:3145724k SS
+[   26.838199] audit: type=1400 audit(1798573280.913:192): apparmor="STATUS" operation="profile_load" profile="unconfined" name="docker-default" pid=1919 comm="apparmor_parser"
+[   27.194445] Initializing XFRM netlink socket
+[   27.243842] bridge: filtering via arp/ip/ip6tables is no longer available by default. Update your scripts to load br_netfilter if you need this.
