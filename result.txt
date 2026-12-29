@@ -1,0 +1,15 @@
+sms: handed over for SIM -1
+inbox: ['0 address=VM-HDFCBK-S, body=Sent Rs.240.00\nFrom HDFC Bank A/C *1001\nTo swiggy@ybl\nOn 30/12/26\nRef 634512345001\n']
+Starting: Intent { cmp=app.kashflow/.MainActivity }
+ok: the SMS from before the app was installed is imported
+ok: notification access is noticed when coming back
+sms: handed over for SIM -1
+ok: a payment appears while the app is open
+sms: handed over for SIM -1
+sms: handed over for SIM -1
+ok: a payment made while the app was closed is there, the OTP is not
+ok: UPI notifications add a payment, and don't count one twice
+ok: account and backup work with the live server
+ok: the AI answers from the phone's own figures
+ok: the account is deleted, and the payments stay
+ok: no crash and no error in the log
