@@ -26,3 +26,4 @@ __pycache__/
 .env
 .env.*
 /screens/out/
+/phone/out/
