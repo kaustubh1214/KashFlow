@@ -194,8 +194,9 @@ So AI is the last step, not the first:
 
 | Round | Models | Rule |
 |---|---|---|
-| First | GLM (latest free), Gemma 4 31B, Intellect 4 | Only companies that don't keep or train on what they receive |
-| Then | Gemma 4 26B, OpenRouter's own free pick | Any free model |
+| First | Gemma 4 31B, Gemma 4 26B, Particle 1 | Only companies that don't keep or train on what they receive |
+| Second | GLM (latest free), Intellect 4 | The same, but these think first and are slower |
+| Last | Gemma 4 31B, Nemotron 3.5 Lightning, OpenRouter's own free pick | Any free model |
 
 Only free models may be listed. A test checks it, because falling back to a paid model would cost money.
 

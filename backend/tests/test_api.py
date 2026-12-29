@@ -309,7 +309,7 @@ def model(monkeypatch):
     """Stands in for OpenRouter and keeps what it was sent."""
     seen = []
 
-    def send(body, key):
+    def send(body, key, seconds):
         seen.append(body)
         text = '{"1": "Groceries"}' if "number" in str(body) else "₹1,284.50 on food."
         return {"choices": [{"message": {"content": text}}]}

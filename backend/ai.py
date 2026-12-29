@@ -10,22 +10,48 @@ import urllib.request
 from collections.abc import Callable
 
 URL = "https://openrouter.ai/api/v1/chat/completions"
-SECONDS = 25  # for one round, so an answer never takes more than two of these
 
-# Tried in order. In each round OpenRouter moves on to the next model when one
-# is busy or gone. Only free ones may be listed: a paid fallback costs money.
+# Companies that don't keep or learn from what they receive.
+_PRIVATE = {"provider": {"data_collection": "deny"}}
+# These answer at once when told not to think first. Others can't be told that.
+_AT_ONCE = {"reasoning": {"enabled": False}}
+_THINKS = {"reasoning": {"effort": "low", "exclude": True}}
+
+# Tried in order, each with the seconds it gets: 55 in all, and the app waits
+# 70. Within a round OpenRouter moves on when a model is busy or gone. Only free
+# ones may be listed: a paid fallback costs money.
 ROUNDS = (
-    {
-        "models": [
-            "~z-ai/glm-latest:free",
-            "google/gemma-4-31b-it:free",
-            "prime-intellect/intellect-4:free",
-        ],
-        # Companies that don't keep or learn from what they receive.
-        "provider": {"data_collection": "deny"},
-    },
-    # OpenRouter's own pick, which goes on working when the ones above retire.
-    {"models": ["google/gemma-4-26b-a4b-it:free", "openrouter/free"]},
+    (
+        15,
+        _PRIVATE
+        | _AT_ONCE
+        | {
+            "models": [
+                "google/gemma-4-31b-it:free",
+                "google/gemma-4-26b-a4b-it:free",
+                "particle-ai/particle-1:free",
+            ]
+        },
+    ),
+    (
+        18,
+        _PRIVATE
+        | _THINKS
+        | {"models": ["~z-ai/glm-latest:free", "prime-intellect/intellect-4:free"]},
+    ),
+    # Ends with OpenRouter's own pick, which goes on working when the models
+    # above retire.
+    (
+        22,
+        _AT_ONCE
+        | {
+            "models": [
+                "google/gemma-4-31b-it:free",
+                "nvidia/nemotron-3.5-lightning:free",
+                "openrouter/free",
+            ]
+        },
+    ),
 )
 
 CATEGORIES = (
@@ -70,7 +96,7 @@ def _key() -> str | None:
     return key and key.strip()
 
 
-def send(body: dict, key: str) -> dict:
+def send(body: dict, key: str, seconds: float) -> dict:
     request = urllib.request.Request(
         URL,
         json.dumps(body).encode(),
@@ -78,9 +104,9 @@ def send(body: dict, key: str) -> dict:
     )
     # OpenRouter sends blanks while a model is thinking, so a normal timeout
     # would never end the wait.
-    until = time.monotonic() + SECONDS
+    until = time.monotonic() + seconds
     parts = []
-    with urllib.request.urlopen(request, timeout=SECONDS) as response:
+    with urllib.request.urlopen(request, timeout=seconds) as response:
         while part := response.read1(65536):
             parts.append(part)
             if time.monotonic() > until:
@@ -93,18 +119,21 @@ def _complete[T](messages: list[dict], read: Callable[[str], T]) -> T:
     key = _key()
     if not key:
         raise Unavailable("AI answers are not switched on yet.")
-    for choice in ROUNDS:
+    for seconds, choice in ROUNDS:
+        started = time.monotonic()
         body = {
             **choice,
             "messages": messages,
             "max_tokens": 3000,
             "temperature": 0.2,
-            "reasoning": {"effort": "low", "exclude": True},
         }
         # Only what went wrong is logged, never a question or an answer.
         try:
-            reply = send(body, key)
-            return read(reply["choices"][0]["message"]["content"] or "")
+            reply = send(body, key, seconds)
+            result = read(reply["choices"][0]["message"]["content"] or "")
+            took = time.monotonic() - started
+            logging.warning("AI: %s answered in %.1f s", reply.get("model"), took)
+            return result
         except urllib.error.HTTPError as e:
             logging.warning("AI: %s %s", e.code, e.read(300).decode(errors="replace"))
         except (OSError, ValueError, KeyError, IndexError, TypeError) as e:

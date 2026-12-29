@@ -46,7 +46,9 @@ def router(monkeypatch):
 
 
 def test_only_free_models_can_be_used():
-    for choice in ai.ROUNDS:
+    # The app stops waiting after 70 seconds.
+    assert sum(seconds for seconds, _ in ai.ROUNDS) <= 60
+    for _, choice in ai.ROUNDS:
         assert len(choice["models"]) <= 3
         for model in choice["models"]:
             assert model.endswith(":free") or model == "openrouter/free"
@@ -67,14 +69,14 @@ def test_answer(router):
 
 @pytest.mark.parametrize("bad", [(429, "busy"), (404, "gone"), (200, ""), (200, None)])
 def test_moves_on_when_a_round_fails(router, monkeypatch, bad):
-    monkeypatch.setattr(ai, "SECONDS", 0.5)
+    monkeypatch.setattr(ai, "ROUNDS", [(0.5, choice) for _, choice in ai.ROUNDS])
     router.replies = [bad, (200, "Fine")]
     assert ai.answer("?", {}, []) == "Fine"
     assert len(router.seen) == 2
 
 
 def test_says_so_when_nothing_answers(router):
-    router.replies = [(500, ""), (429, "")]
+    router.replies = [(500, ""), (429, ""), (404, "")]
     with pytest.raises(ai.Unavailable, match="busy"):
         ai.answer("?", {}, [])
 
