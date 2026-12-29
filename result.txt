@@ -1,0 +1,40 @@
+Starting: Intent { cmp=app.kashflow/.MainActivity }
+the emulator dropped off, trying again
+the emulator dropped off, trying again
+the emulator dropped off, trying again
+the emulator dropped off, trying again
+the emulator dropped off, trying again
+the emulator dropped off, trying again
+the emulator dropped off, trying again
+the emulator dropped off, trying again
+the emulator dropped off, trying again
+the emulator dropped off, trying again
+the emulator dropped off, trying again
+the emulator dropped off, trying again
+the emulator dropped off, trying again
+the emulator dropped off, trying again
+the emulator dropped off, trying again
+the emulator dropped off, trying again
+the emulator dropped off, trying again
+the emulator dropped off, trying again
+the emulator dropped off, trying again
+the emulator dropped off, trying again
+the emulator dropped off, trying again
+the emulator dropped off, trying again
+the emulator dropped off, trying again
+the emulator dropped off, trying again
+the emulator dropped off, trying again
+the emulator dropped off, trying again
+the emulator dropped off, trying again
+the emulator dropped off, trying again
+the emulator dropped off, trying again
+the emulator dropped off, trying again
+Error: the emulator is gone at adb ('exec-out', 'screencap', '-p'): error: no devices/emulators found
+
+Error: processes: 
+Error: memory: Mem:           15983        1330        6787          47        8257       14652
+Swap:           3071           0        3071
+Error: kernel: [   13.984071] systemd-fstab-generator[2073]: 'ephemeral0' is not a device path, ignoring x-systemd.device-timeout= option.
+[   14.292009] Adding 3145724k swap on /swapfile.  Priority:-1 extents:17 across:154894336k 
+[   49.082594] hv_balloon: Max. dynamic memory size: 16384 MB
+[   65.192343] kvm: kvm [2563]: vcpu0, guest rIP: 0xffffffff9e209cbd Unhandled WRMSR(0xc0010007) = 0xffff
