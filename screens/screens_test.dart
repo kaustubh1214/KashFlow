@@ -60,6 +60,8 @@ List<Tx> _payments() {
     tx(35, 10, 'Landlord', 14000, 'Rent'),
     tx(40, 10, 'Croma', 18990, 'Shopping'),
     tx(2, 15, 'Unknown', 150, 'Other', review: 'unsure'),
+    tx(5, 16, 'Ramesh Stores', 380, 'Other'),
+    tx(9, 16, 'Sri Krishna Bhavan', 210, 'Other'),
   ];
 }
 
@@ -73,6 +75,7 @@ Future<void> _font(String family, String file) =>
 
 void main() {
   late Backup backup;
+  late FakeServer server;
 
   setUpAll(() async {
     await _font('Anek Latin', 'AnekLatin.ttf');
@@ -96,7 +99,7 @@ void main() {
       await store.saveSetting('budget', '3200000');
     }
     final app = appWith(store);
-    backup = Backup(app: app, api: FakeServer());
+    backup = Backup(app: app, api: server = FakeServer());
     addTearDown(backup.dispose);
     await tester.pumpWidget(KashFlowApp(state: app, backup: backup));
   }
@@ -173,6 +176,36 @@ void main() {
     await shot(tester, '13-settings');
     await tap(tester, find.text('Delete all payments'));
     await shot(tester, '14-confirm');
+  });
+
+  screen('ask', (tester) async {
+    await open(tester);
+    await tester.pumpAndSettle();
+    await tap(tester, find.text('Insights'));
+    await tap(tester, find.text('Ask about your spending'));
+    await shot(tester, '16-ask-agree');
+    await tap(tester, find.text('Create account and turn on'));
+    await tester.enterText(find.byType(TextField).first, 'asha@example.com');
+    await tester.enterText(find.byType(TextField).last, 'correct horse');
+    await tap(tester, find.widgetWithText(FilledButton, 'Create account'));
+    await tap(tester, find.text('I saved it'));
+    await shot(tester, '17-ask');
+    await tap(tester, find.text('Suggest categories'));
+    await shot(tester, '18-sort');
+    await tap(tester, find.text('Cancel'));
+    server
+      ..aiAnswer =
+          'Rent took the most, ₹14,000 of the ₹27,919.50 you spent. '
+          'Groceries came next with ₹4,404.50, mostly one ₹3,120 visit to '
+          'DMart.'
+      ..meanwhile = () => Future.delayed(const Duration(seconds: 1));
+    await tester.tap(find.textContaining('Where did most'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 500));
+    await shot(tester, '19-thinking');
+    await tester.pump(const Duration(seconds: 1));
+    await tester.pumpAndSettle();
+    await shot(tester, '20-answer');
   });
 
   screen('empty', (tester) async {

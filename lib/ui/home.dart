@@ -3,7 +3,7 @@ import 'dart:math' as math;
 import 'package:material_ui/material_ui.dart';
 
 import '../app_state.dart';
-import '../cloud/backup.dart';
+import '../cloud/assistant.dart';
 import '../data/tx.dart';
 import 'budget_sheet.dart';
 import 'flow.dart';
@@ -19,12 +19,12 @@ class HomeScreen extends StatelessWidget {
   const HomeScreen({
     super.key,
     required this.state,
-    required this.backup,
+    required this.assistant,
     required this.onSeeAll,
   });
 
   final AppState state;
-  final Backup backup;
+  final Assistant assistant;
   final VoidCallback onSeeAll;
 
   static const _curve = 150.0;
@@ -97,7 +97,7 @@ class HomeScreen extends StatelessWidget {
       edgeOffset: top + 60,
       onRefresh: () async {
         await state.refresh();
-        await backup.run();
+        await assistant.backup.run();
       },
       child: ListView(
         key: const PageStorageKey('home'),
@@ -106,7 +106,7 @@ class HomeScreen extends StatelessWidget {
         children: [
           SizedBox(
             height: _curveTop(context) - top - 12 + _curve + 14,
-            child: _Hero(state: state, backup: backup, month: now),
+            child: _Hero(state: state, assistant: assistant, month: now),
           ),
           _MonthPanel(state: state, month: now),
           if (!state.status.sms || !state.status.notifications) ...[
@@ -145,10 +145,14 @@ class HomeScreen extends StatelessWidget {
 }
 
 class _Hero extends StatelessWidget {
-  const _Hero({required this.state, required this.backup, required this.month});
+  const _Hero({
+    required this.state,
+    required this.assistant,
+    required this.month,
+  });
 
   final AppState state;
-  final Backup backup;
+  final Assistant assistant;
   final DateTime month;
 
   /// Compared with the same days of last month, when there is something to
@@ -186,7 +190,7 @@ class _Hero extends StatelessWidget {
               label: 'Settings',
               onTap: () => Navigator.of(context).push(
                 MaterialPageRoute<void>(
-                  builder: (_) => SettingsScreen(state: state, backup: backup),
+                  builder: (_) => SettingsScreen(assistant: assistant),
                 ),
               ),
             ),

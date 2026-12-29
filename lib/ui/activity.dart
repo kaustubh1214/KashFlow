@@ -161,27 +161,30 @@ class ActivityScreen extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 12),
-        Wrap(
-          spacing: 8,
-          runSpacing: 8,
-          children: [
-            if (filter.category case final category?)
-              KashChip(
-                label: month == null
-                    ? category
-                    : '$category in ${monthName(month)}',
-                icon: KashIcons.close,
-                selected: true,
-                onTap: filter.reset,
-              )
-            else
-              for (final kind in kinds)
+        SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          clipBehavior: Clip.none,
+          child: Row(
+            spacing: 8,
+            children: [
+              if (filter.category case final category?)
                 KashChip(
-                  label: kind.label,
-                  selected: filter.kind == kind,
-                  onTap: () => filter.kind = kind,
-                ),
-          ],
+                  label: month == null
+                      ? category
+                      : '$category in ${monthName(month)}',
+                  icon: KashIcons.close,
+                  selected: true,
+                  onTap: filter.reset,
+                )
+              else
+                for (final kind in kinds)
+                  KashChip(
+                    label: kind.label,
+                    selected: filter.kind == kind,
+                    onTap: () => filter.kind = kind,
+                  ),
+            ],
+          ),
         ),
       ],
     );

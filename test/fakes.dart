@@ -117,6 +117,12 @@ class FakeServer implements Api {
   /// Runs while a request is on its way.
   Future<void> Function()? meanwhile;
 
+  /// What the AI says, or null while it is busy.
+  String? aiAnswer = 'Travel took the most, ₹900.';
+
+  /// The last question, for checking what leaves the phone.
+  Map<String, Object?> lastQuestion = const {};
+
   void logEveryoneOut() => _tokens.clear();
 
   Map<String, Object?> _logIn(String email) {
@@ -130,6 +136,7 @@ class FakeServer implements Api {
     String path,
     Map<String, Object?> body, {
     String? token,
+    Duration wait = Duration.zero,
   }) async {
     requests++;
     if (offline) throw const ApiError(0, 'Check your internet and try again.');
@@ -158,6 +165,20 @@ class FakeServer implements Api {
     }
     final user = _tokens[token];
     if (user == null) throw const ApiError(401, 'Please log in again.');
+    if (path == '/ai/ask') {
+      lastQuestion = sent;
+      if (aiAnswer == null) {
+        throw const ApiError(503, 'The free AI models are busy right now.');
+      }
+      return {'answer': aiAnswer};
+    }
+    if (path == '/ai/categories') {
+      return {
+        'categories': {
+          for (final name in sent['names']! as List) name: 'Groceries',
+        },
+      };
+    }
     if (path == '/account/delete') {
       if (_passwords[user] != sent['password']) {
         throw const ApiError(403, 'Wrong password.');

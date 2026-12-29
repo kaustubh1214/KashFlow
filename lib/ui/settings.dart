@@ -3,7 +3,9 @@ import 'package:material_ui/material_ui.dart';
 
 import '../app_state.dart';
 import '../cloud/api.dart';
+import '../cloud/assistant.dart';
 import '../cloud/backup.dart';
+import 'ask.dart';
 import 'auth.dart';
 import 'budget_sheet.dart';
 import 'flow.dart';
@@ -13,10 +15,9 @@ import 'icons.dart';
 import 'theme.dart';
 
 class SettingsScreen extends StatefulWidget {
-  const SettingsScreen({super.key, required this.state, required this.backup});
+  const SettingsScreen({super.key, required this.assistant});
 
-  final AppState state;
-  final Backup backup;
+  final Assistant assistant;
 
   @override
   State<SettingsScreen> createState() => _SettingsScreenState();
@@ -25,8 +26,8 @@ class SettingsScreen extends StatefulWidget {
 class _SettingsScreenState extends State<SettingsScreen> {
   bool _importing = false;
 
-  AppState get _state => widget.state;
-  Backup get _backup => widget.backup;
+  AppState get _state => widget.assistant.app;
+  Backup get _backup => widget.assistant.backup;
 
   Future<void> _import() async {
     final messenger = ScaffoldMessenger.of(context);
@@ -141,6 +142,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       : formatRupees(_state.budgetPaise!),
                   onTap: () => showBudgetSheet(context, _state),
                 ),
+                _Item(
+                  icon: KashIcons.chat,
+                  title: 'AI answers',
+                  value: _state.useAi ? 'On' : 'Off',
+                  onTap: () => _state.useAi
+                      ? _state.setUseAi(false)
+                      : openAsk(context, widget.assistant),
+                ),
               ],
             ),
             const SizedBox(height: 14),
@@ -148,8 +157,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
               title: 'Privacy',
               text: 'Your messages are read on this phone, and their text never '
                   'leaves it. It is erased after 30 days. OTPs and personal '
-                  'messages are not saved at all. KashFlow can\'t move money, '
-                  'and never asks for a UPI PIN or bank password.',
+                  'messages are not saved at all. AI answers get your totals '
+                  'and the names you paid, only while they are on. KashFlow '
+                  'can\'t move money, and never asks for a UPI PIN or bank '
+                  'password.',
               children: [
                 _Item(
                   icon: KashIcons.document,

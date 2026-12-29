@@ -15,9 +15,11 @@ class InsightsScreen extends StatefulWidget {
     super.key,
     required this.state,
     required this.onCategory,
+    required this.onAsk,
   });
 
   final AppState state;
+  final VoidCallback onAsk;
   final void Function(String category, DateTime month) onCategory;
 
   @override
@@ -80,7 +82,37 @@ class _InsightsScreenState extends State<InsightsScreen> {
             ],
           ),
         ),
-        const SizedBox(height: 10),
+        if (widget.state.all.isNotEmpty)
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 14, 16, 0),
+            child: Pressable(
+              onTap: widget.onAsk,
+              child: Glass(
+                radius: 27,
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 18,
+                  vertical: 14,
+                ),
+                child: Row(
+                  children: [
+                    const Icon(
+                      KashIcons.chat,
+                      size: 24,
+                      color: KashColors.peacock,
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Text(
+                        'Ask about your spending',
+                        style: type(17, weight: 550),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        const SizedBox(height: 18),
         if (spent.isEmpty)
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16),

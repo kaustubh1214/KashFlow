@@ -1,9 +1,11 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kashflow/app_state.dart';
 import 'package:kashflow/capture/capture_source.dart';
 import 'package:kashflow/cloud/api.dart';
+import 'package:kashflow/cloud/assistant.dart';
 import 'package:kashflow/cloud/backup.dart';
 import 'package:kashflow/data/tx.dart';
 import 'package:kashflow/data/tx_store.dart';
@@ -372,5 +374,31 @@ void main() {
     expect(app.all.single.amountPaise, 24000);
     expect(app.showOnboarding, isFalse);
     expect(await app.store.unsent(10), hasLength(1));
+  });
+
+  test('a shop only has to be sorted once', () async {
+    final one = await phone();
+    await one.receive(_sms(1, to: 'rameshstores@ybl'));
+    expect(one.app.all.single.category, 'Other');
+    await one.app.sortByName({'rameshstores': 'Groceries'});
+    await one.receive(_sms(2, to: 'rameshstores@ybl', rupees: 75));
+    expect(one.app.all, hasLength(2));
+    expect(one.app.all.every((t) => t.category == 'Groceries'), isTrue);
+  });
+
+  test('the AI gets totals, not messages, accounts or phone numbers', () async {
+    final one = await phone();
+    await one.receive(_sms(1));
+    await one.receive(_sms(2, to: '9876543210@ybl', rupees: 60));
+    await one.app.setBudget(3200000);
+    final sent = jsonEncode(figures(one.app, DateTime.now()));
+    expect(sent, contains('swiggy'));
+    expect(sent, contains('"monthly_budget":32000.0'));
+    for (final secret in ['9876543210', '1001', 'HDFC', 'Ref', '63451']) {
+      expect(sent, isNot(contains(secret)));
+    }
+    final month = (figures(one.app, _paid)['months']! as List).first as Map;
+    expect(month['spent'], 300.0);
+    expect(month['categories'], {'Food': 240.0, 'Other': 60.0});
   });
 }

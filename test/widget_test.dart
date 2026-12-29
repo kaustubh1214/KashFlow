@@ -12,6 +12,7 @@ Future<(MemoryTxStore, FakeSource)> _open(
   bool firstRun = false,
   List<Tx> payments = const [],
   List<CapturedMessage> waiting = const [],
+  FakeServer? server,
 }) async {
   // A phone, not the wide window tests use by default.
   tester.view
@@ -22,11 +23,19 @@ Future<(MemoryTxStore, FakeSource)> _open(
   if (!firstRun) await store.saveSetting('onboarded', 'yes');
   final source = FakeSource(waiting);
   final app = appWith(store, source);
-  final backup = Backup(app: app, api: FakeServer());
+  final backup = Backup(app: app, api: server ?? FakeServer());
   addTearDown(backup.dispose);
   await tester.pumpWidget(KashFlowApp(state: app, backup: backup));
   await tester.pumpAndSettle();
   return (store, source);
+}
+
+Future<void> _signUp(WidgetTester tester) async {
+  await tester.enterText(find.byType(TextField).first, 'me@example.com');
+  await tester.enterText(find.byType(TextField).last, 'correct horse');
+  await _tap(tester, find.widgetWithText(FilledButton, 'Create account'));
+  expect(find.text('Save your recovery code'), findsOneWidget);
+  await _tap(tester, find.text('I saved it'));
 }
 
 Future<void> _tap(WidgetTester tester, Finder finder) async {
@@ -70,11 +79,7 @@ void main() {
     await _tap(tester, find.widgetWithText(FilledButton, 'Create account'));
     expect(find.textContaining('Enter your email'), findsOneWidget);
 
-    await tester.enterText(find.byType(TextField).first, 'me@example.com');
-    await tester.enterText(find.byType(TextField).last, 'correct horse');
-    await _tap(tester, find.widgetWithText(FilledButton, 'Create account'));
-    expect(find.text('Save your recovery code'), findsOneWidget);
-    await _tap(tester, find.text('I saved it'));
+    await _signUp(tester);
     expect(find.text('No payments yet'), findsOneWidget);
     expect(await store.setting('recovery_code'), isNull);
     expect(await store.setting('token'), isNotNull);
@@ -165,6 +170,76 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('IRCTC'), findsNothing);
     expect(find.text('Swiggy'), findsOneWidget);
+  });
+
+  testWidgets('AI is asked only after a clear yes', (tester) async {
+    final server = FakeServer();
+    final (store, _) = await _open(
+      tester,
+      server: server,
+      payments: [
+        _tx('a', 'Swiggy', 300, 'Food'),
+        _tx('b', 'IRCTC', 900, 'Travel'),
+      ],
+    );
+    await _tap(tester, find.text('Insights'));
+    await _tap(tester, find.text('Ask about your spending'));
+    expect(find.textContaining('Never sent'), findsOneWidget);
+    expect(find.byType(TextField), findsNothing);
+    expect(server.requests, 0);
+
+    await _tap(tester, find.text('Create account and turn on'));
+    await _signUp(tester);
+    expect(await store.setting('ai'), isNotNull);
+    await _tap(tester, find.textContaining('Where did most'));
+    expect(find.text('Travel took the most, ₹900.'), findsOneWidget);
+
+    // Busy models: the question stays and can be asked again.
+    server.aiAnswer = null;
+    await tester.enterText(find.byType(TextField), 'And food?');
+    await _tap(tester, find.bySemanticsLabel('Ask').last);
+    expect(find.textContaining('busy'), findsOneWidget);
+    server.aiAnswer = 'Food took ₹300.';
+    await _tap(tester, find.text('Ask again'));
+    expect(find.text('Food took ₹300.'), findsOneWidget);
+    expect(find.text('And food?'), findsOneWidget);
+    expect(server.lastQuestion['earlier'], hasLength(1));
+  });
+
+  testWidgets('AI suggestions change nothing until they are saved', (
+    tester,
+  ) async {
+    final (store, _) = await _open(
+      tester,
+      payments: [
+        _tx('a', 'Ramesh Stores', 300, 'Other'),
+        _tx('b', 'Ramesh Stores', 200, 'Other', days: 1),
+        _tx('c', 'Asha', 100, 'Other', days: 2),
+        // Somebody's phone number is not sent.
+        _tx('d', '9876543210@ybl', 50, 'Other', days: 3),
+      ],
+    );
+    await _tap(tester, find.text('Insights'));
+    await _tap(tester, find.text('Ask about your spending'));
+    await _tap(tester, find.text('Create account and turn on'));
+    await _signUp(tester);
+    expect(find.textContaining('2 names'), findsOneWidget);
+    await _tap(tester, find.text('Suggest categories'));
+    expect(find.text('Groceries'), findsNWidgets(2));
+    expect((await store.load()).every((t) => t.category == 'Other'), isTrue);
+
+    await _tap(tester, find.text('Groceries').last);
+    await _tap(tester, find.text('Save one category'));
+    final saved = {for (final t in await store.load()) t.id: t.category};
+    expect(saved, {
+      'a': 'Groceries',
+      'b': 'Groceries',
+      'c': 'Other',
+      'd': 'Other',
+    });
+    // Lets the note at the bottom and the next backup finish.
+    await tester.pump(const Duration(seconds: 5));
+    await tester.pumpAndSettle();
   });
 
   testWidgets('a budget shows what is left', (tester) async {
