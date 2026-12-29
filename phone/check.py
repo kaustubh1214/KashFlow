@@ -112,31 +112,71 @@ def write(field, value):
 
 
 def packed(text):
-    """The 7-bit packing SMS use."""
+    """The 7-bit packing SMS use. Its alphabet has @ in the first place."""
+    text = text.replace("@", "\0")
     bits = sum(ord(c) << (7 * i) for i, c in enumerate(text))
     return bits.to_bytes((len(text) * 7 + 7) // 8, "little")
 
 
+def inbox():
+    """The SMS the phone itself has saved."""
+    rows = shell("content query --uri content://sms/inbox --projection address:body")
+    return rows.split("Row: ")[1:]
+
+
+# With and without the number of the SMS centre in front. Which one arrives
+# depends on the modem the emulator imitates.
+centres = ["00", "07911326040000F0"]
+
+
 def receive_sms(sender, text):
-    """A sender such as VM-HDFCBK-S needs a raw SMS: numbers only otherwise."""
+    """Like a bank's SMS. Returns whether it arrived on the phone.
+
+    A sender such as VM-HDFCBK-S needs a raw SMS: numbers only otherwise.
+    """
     name = packed(sender)
     now = datetime.now(timezone.utc)
     stamp = "".join(v[::-1] for v in now.strftime("%y %m %d %H %M %S").split())
-    pdu = (
-        f"0004{(len(sender) * 7 + 3) // 4:02X}D0{name.hex()}0000{stamp}00"
-        f"{len(text):02X}{packed(text).hex()}"
+    before = len(inbox())
+    for centre in list(centres):
+        pdu = (
+            f"{centre}04{(len(sender) * 7 + 3) // 4:02X}D0{name.hex()}0000{stamp}00"
+            f"{len(text):02X}{packed(text).hex()}"
+        ).upper()
+        print(f"sms {centre}:", adb("emu", "sms", "pdu", pdu).strip(), flush=True)
+        for _ in range(10):
+            time.sleep(1)
+            if len(inbox()) > before:
+                centres[:] = [centre]
+                return True
+    return False
+
+
+def add_old_sms(sender, text):
+    """Puts an SMS in the phone's inbox, as if it came earlier."""
+    adb("root")
+    time.sleep(3)
+    adb("wait-for-device")
+    at = int(time.time() * 1000)
+    print(
+        shell(
+            f"content insert --uri content://sms/inbox --bind address:s:{sender} "
+            f"--bind date:l:{at} --bind date_sent:l:{at} --bind read:i:1 "
+            f"--bind body:s:'{text}'"
+        ).strip()
     )
-    reply = adb("emu", "sms", "pdu", pdu)
-    if "OK" not in reply:
-        raise SystemExit(f"Error: the phone refused the SMS: {reply}")
+
+
+def bank_text(to, rupees, ref):
+    return (
+        f"Sent Rs.{rupees}\nFrom HDFC Bank A/C *1001\nTo {to}@ybl\n"
+        f"On 30/12/26\nRef {ref}"
+    )
 
 
 def paid(to, rupees, ref):
-    receive_sms(
-        "VM-HDFCBK-S",
-        f"Sent Rs.{rupees}\nFrom HDFC Bank A/C *1001\nTo {to}@ybl\n"
-        f"On 30/12/26\nRef {ref}",
-    )
+    if not receive_sms("VM-HDFCBK-S", bank_text(to, rupees, ref)):
+        raise SystemExit(f"Error: the SMS for {to} never arrived on the phone")
 
 
 def open_app():
@@ -152,8 +192,14 @@ time.sleep(40)
 shell("settings put secure show_ime_with_hard_keyboard 0")
 shell("settings put global heads_up_notifications_enabled 0")
 adb("install", "-r", sys.argv[1])
-paid("swiggy", "240.00", "634512345001")
-time.sleep(4)
+live = receive_sms("VM-HDFCBK-S", bank_text("swiggy", "240.00", "634512345001"))
+if not live:
+    adb("emu", "sms", "send", "5551234", "hello")
+    time.sleep(8)
+    print("a plain SMS arrives:", inbox(), flush=True)
+    add_old_sms("VM-HDFCBK-S", bank_text("swiggy", "240.00", "634512345001"))
+    add_old_sms("VM-HDFCBK-S", bank_text("irctc", "945.00", "634512345003"))
+print("inbox:", inbox(), flush=True)
 
 # The animated start.
 subprocess.Popen(["adb", "shell", f"am start -n {APP}/.MainActivity"])
@@ -165,10 +211,11 @@ find("Stop typing your expenses", seconds=60)
 picture("welcome")
 tap("Set up tracking")
 tap("Allow bank SMS")
+time.sleep(2)
 picture("android-asks")
 tap("Allow")
 find("Connect your UPI apps")
-find("Added 1 payment")
+find("Added 1 payment" if live else "Added 2 payments")
 picture("imported")
 step("the SMS from before the app was installed is imported")
 
@@ -185,25 +232,26 @@ tap("Use without an account")
 find("swiggy")
 picture("home")
 
-paid("bigbasket", "1284.50", "634512345002")
-find("1,284.50")
-step("a payment appears while the app is open")
+if live:
+    paid("bigbasket", "1284.50", "634512345002")
+    find("1,284.50")
+    step("a payment appears while the app is open")
 
-receive_sms("VM-HDFCBK-S", "482913 is SECRET OTP for txn of INR 5,000.00 at AMAZON.")
-shell("input keyevent KEYCODE_HOME")
-time.sleep(2)
-shell(f"am kill {APP}")
-time.sleep(1)
-if shell(f"pidof {APP}").strip():
-    raise SystemExit("Error: the app is still running, so this proves nothing")
-paid("irctc", "945.00", "634512345003")
-time.sleep(6)
-open_app()
-find("945")
-if any("5,000" in label for label, _ in nodes()):
-    raise SystemExit("Error: an OTP was saved as a payment")
-picture("after-being-closed")
-step("a payment made while the app was closed is there, the OTP is not")
+    receive_sms("VM-HDFCBK-S", "482913 is SECRET OTP for txn of INR 5,000.00 at AMAZON.")
+    shell("input keyevent KEYCODE_HOME")
+    time.sleep(2)
+    shell(f"am kill {APP}")
+    time.sleep(1)
+    if shell(f"pidof {APP}").strip():
+        raise SystemExit("Error: the app is still running, so this proves nothing")
+    paid("irctc", "945.00", "634512345003")
+    time.sleep(6)
+    open_app()
+    find("945")
+    if any("5,000" in label for label, _ in nodes()):
+        raise SystemExit("Error: an OTP was saved as a payment")
+    picture("after-being-closed")
+    step("a payment made while the app was closed is there, the OTP is not")
 
 email, password = f"phonetest-{secrets.token_hex(6)}@example.com", secrets.token_hex(8)
 tap("Settings")
@@ -252,3 +300,5 @@ errors = [x for x in adb("logcat", "-d", "flutter:E", "*:S").splitlines() if " E
 if APP in crash or errors:
     raise SystemExit(f"Error: {crash[-1500:]}\nError: {errors[:20]}")
 step("no crash and no error in the log")
+if not live:
+    raise SystemExit("Error: SMS arriving while in use were not tested")
