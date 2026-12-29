@@ -283,3 +283,89 @@ def test_delete_account_erases_everything(api):
 def test_database_down_says_try_again(api, monkeypatch):
     monkeypatch.setenv("DATABASE_URL", "postgresql://x:x@127.0.0.1:1/x")
     assert api.get("/health").status_code == 503
+
+
+FIGURES = {
+    "today": "29 December 2026",
+    "monthly_budget": 32000,
+    "months": [
+        {
+            "month": "December 2026",
+            "in_progress": True,
+            "spent": 1284.5,
+            "received": 0,
+            "categories": {"Food": 1284.5},
+            "paid_most_to": [{"name": "swiggy", "total": 1284.5, "times": 2}],
+            "largest_payments": [
+                {"name": "swiggy", "amount": 900, "day": 3, "category": "Food"}
+            ],
+        }
+    ],
+}
+
+
+@pytest.fixture
+def model(monkeypatch):
+    """Stands in for OpenRouter and keeps what it was sent."""
+    seen = []
+
+    def send(body, key):
+        seen.append(body)
+        text = '{"1": "Groceries"}' if "number" in str(body) else "₹1,284.50 on food."
+        return {"choices": [{"message": {"content": text}}]}
+
+    monkeypatch.setattr(main.ai, "send", send)
+    monkeypatch.setenv("OPENROUTER_API_KEY", "test")
+    return seen
+
+
+def test_ai_answers_a_question(api, model):
+    email, user = signup(api)
+    body = {"question": "How much on food?", "figures": FIGURES}
+    reply = api.post("/ai/ask", json=body, headers=bearer(user["token"]))
+    assert reply.json() == {"answer": "₹1,284.50 on food."}
+    assert "swiggy" in str(model[0]) and email not in str(model[0])
+
+    reply = api.post(
+        "/ai/categories",
+        json={"names": ["Ramesh Stores"]},
+        headers=bearer(user["token"]),
+    )
+    assert reply.json() == {"categories": {"Ramesh Stores": "Groceries"}}
+
+
+def test_ai_needs_a_login_and_refuses_message_text(api, model):
+    body = {"question": "Hi", "figures": FIGURES}
+    assert api.post("/ai/ask", json=body).status_code == 401
+    token = signup(api)[1]["token"]
+    for wrong in (
+        body | {"sms": "Sent Rs.240"},
+        body | {"question": " "},
+        body | {"question": "a" * 301},
+        body | {"figures": FIGURES | {"account": "1234"}},
+    ):
+        reply = api.post("/ai/ask", json=wrong, headers=bearer(token))
+        assert reply.status_code == 422
+    assert model == []
+
+
+def test_ai_has_a_daily_limit(api, model):
+    token = signup(api)[1]["token"]
+    body = {"question": "Hi", "figures": FIGURES}
+    codes = [
+        api.post("/ai/ask", json=body, headers=bearer(token)).status_code
+        for _ in range(main.AI_A_DAY + 1)
+    ]
+    assert codes == [200] * main.AI_A_DAY + [429]
+    # The backup is not affected.
+    sync(api, token, payment())
+
+
+def test_ai_says_when_it_is_off(api, monkeypatch):
+    monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
+    monkeypatch.delenv("open_router_api_key", raising=False)
+    token = signup(api)[1]["token"]
+    body = {"question": "Hi", "figures": FIGURES}
+    reply = api.post("/ai/ask", json=body, headers=bearer(token))
+    assert reply.status_code == 503
+    assert "not switched on" in reply.json()["detail"]

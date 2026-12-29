@@ -24,6 +24,7 @@ class AppState extends ChangeNotifier {
   CaptureStatus _status = (sms: false, notifications: false);
   bool _showOnboarding = true;
   int? _budget;
+  bool _useAi = false;
   Future<void>? _syncing;
   bool _syncAgain = false;
   Future<void> _lastWrite = Future.value();
@@ -38,6 +39,9 @@ class AppState extends ChangeNotifier {
 
   /// What the user wants to spend in a month at most, or null.
   int? get budgetPaise => _budget;
+
+  /// Whether the user agreed to send figures to AI models.
+  bool get useAi => _useAi;
 
   Iterable<Tx> get toReview => _all.where((t) => t.needsReview);
 
@@ -63,6 +67,7 @@ class AppState extends ChangeNotifier {
     );
     _all = await store.load();
     _budget = int.tryParse(await store.setting('budget') ?? '');
+    _useAi = await store.setting('ai') != null;
     _showOnboarding = await store.setting(_onboarded) == null;
     source.onQueued = sync;
     await refresh();
@@ -137,7 +142,9 @@ class AppState extends ChangeNotifier {
       ref: result.ref,
       balancePaise: result.balancePaise,
       channel: result.channel,
-      category: result.category,
+      category: result.category == 'Other'
+          ? _usualCategory(result.payee) ?? 'Other'
+          : result.category,
       transfer: result.transfer,
       reviewReason: result.status == ParseStatus.review ? result.reason : null,
       raw: message.isSms
@@ -157,6 +164,15 @@ class AppState extends ChangeNotifier {
     }
     await _put(tx);
   });
+
+  /// What the last payment to the same name was put under, so a shop only has
+  /// to be sorted once.
+  String? _usualCategory(String? payee) => payee == null
+      ? null
+      : _all
+            .where((t) => t.payee == payee && t.category != 'Other')
+            .firstOrNull
+            ?.category;
 
   Future<void> _put(Tx tx, {bool byUser = false}) async {
     await store.save(tx, byUser: byUser);
@@ -189,6 +205,37 @@ class AppState extends ChangeNotifier {
     await store.saveSetting('budget', paise?.toString());
     _budget = paise;
     notifyListeners();
+  }
+
+  Future<void> setUseAi(bool on) async {
+    await store.saveSetting('ai', on ? 'yes' : null);
+    _useAi = on;
+    notifyListeners();
+  }
+
+  /// Payments that count as spending but have no real category yet.
+  Iterable<Tx> get unsorted =>
+      _all.where((t) => t.counts && t.isDebit && t.category == 'Other');
+
+  /// Moves unsorted payments to a category by the name on them.
+  Future<void> sortByName(Map<String, String> categoryOf) async {
+    await _write(() async {
+      for (final t in unsorted.toList()) {
+        final category = categoryOf[t.title];
+        if (category == null) continue;
+        await _put(
+          t.confirmed(
+            amountPaise: t.amountPaise,
+            isDebit: t.isDebit,
+            payee: t.payee,
+            category: category,
+            transfer: false,
+          ),
+          byUser: true,
+        );
+      }
+    });
+    _changed();
   }
 
   /// Saves a payment the user edited or typed in.

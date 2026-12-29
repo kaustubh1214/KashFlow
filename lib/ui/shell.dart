@@ -1,8 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../app_state.dart';
+import '../cloud/assistant.dart';
 import '../cloud/backup.dart';
 import 'activity.dart';
+import 'ask.dart';
 import 'flow.dart';
 import 'glass.dart';
 import 'home.dart';
@@ -25,6 +27,10 @@ class Shell extends StatefulWidget {
 class _ShellState extends State<Shell> {
   final _filter = ActivityFilter();
   final _pages = PageStorageBucket();
+  late final _assistant = Assistant(
+    app: widget.state,
+    backup: widget.backup,
+  );
   int _tab = 0;
   late final FlowController _flow = FlowBackground.of(context);
 
@@ -45,6 +51,7 @@ class _ShellState extends State<Shell> {
     widget.state.removeListener(_showFlow);
     _flow.hide(this);
     _filter.dispose();
+    _assistant.dispose();
     super.dispose();
   }
 
@@ -89,7 +96,7 @@ class _ShellState extends State<Shell> {
                     builder: (context, _) => switch (_tab) {
                       0 => HomeScreen(
                         state: widget.state,
-                        backup: widget.backup,
+                        assistant: _assistant,
                         onSeeAll: () {
                           _filter.reset();
                           _open(1);
@@ -98,6 +105,7 @@ class _ShellState extends State<Shell> {
                       1 => ActivityScreen(state: widget.state, filter: _filter),
                       _ => InsightsScreen(
                         state: widget.state,
+                        onAsk: () => openAsk(context, _assistant),
                         onCategory: (category, month) {
                           _filter.reset(category: category, month: month);
                           _open(1);

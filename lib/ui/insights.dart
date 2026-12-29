@@ -163,7 +163,7 @@ class _InsightsScreenState extends State<InsightsScreen> {
           ),
         ),
         const SizedBox(width: 12),
-        Text(
+        RowAmount(
           formatRupees(AppState.total(items)),
           style: type(17, weight: 600),
         ),
@@ -249,9 +249,11 @@ class _FlowSplit extends StatelessWidget {
                               ],
                             ),
                           ),
-                          Text(
+                          const SizedBox(width: 8),
+                          RowAmount(
                             formatRupees(amounts[i]),
                             style: type(18, weight: 600),
+                            share: 0.28,
                           ),
                         ],
                       ),

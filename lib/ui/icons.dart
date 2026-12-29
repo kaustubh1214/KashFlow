@@ -28,6 +28,10 @@ abstract final class KashIcons {
   static const target = IconData(0xe47c, fontFamily: _family);
   static const trash = IconData(0xe4a6, fontFamily: _family);
   static const signOut = IconData(0xe42a, fontFamily: _family);
+  static const chat = IconData(0xe16e, fontFamily: _family);
+  static const send = IconData(0xe08e, fontFamily: _family);
+  static const sort = IconData(0xeadc, fontFamily: _family);
+  static const never = IconData(0xe3de, fontFamily: _family);
   static const document = IconData(0xe23a, fontFamily: _family);
 
   static IconData category(String name) => switch (name) {

@@ -130,7 +130,7 @@ class TxRow extends StatelessWidget {
               ),
             ),
             const SizedBox(width: 12),
-            Text(
+            RowAmount(
               tx.amountPaise == 0
                   ? 'Add amount'
                   : '${tx.isDebit ? '' : '+'}${formatRupees(tx.amountPaise)}',

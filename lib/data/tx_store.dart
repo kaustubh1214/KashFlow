@@ -289,7 +289,12 @@ class SqfliteTxStore implements TxStore {
           'transfer': c['transfer'] == true ? 1 : 0,
           'review_reason': null,
           'updated': updated,
-          'removed': deleted ? _removed : _live,
+          'removed': !deleted
+              ? _live
+              // The server repeats what this phone just told it.
+              : old?['removed'] == _cleared
+              ? _cleared
+              : _removed,
           'sent': 1,
         };
         if (old != null && old['removed'] == _live && !deleted) {

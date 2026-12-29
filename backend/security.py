@@ -56,7 +56,13 @@ def new_session(db: psycopg.Connection, user_id: int) -> str:
     return token
 
 
-def limit(db: psycopg.Connection, key: str, most: int, minutes: int) -> None:
+def limit(
+    db: psycopg.Connection,
+    key: str,
+    most: int,
+    minutes: int,
+    message: str = "Too many attempts. Try again later.",
+) -> None:
     """Counts one attempt and refuses once there are more than [most]."""
     row = db.execute(
         """
@@ -70,5 +76,5 @@ def limit(db: psycopg.Connection, key: str, most: int, minutes: int) -> None:
         {"key": digest(key), "wait": timedelta(minutes=minutes)},
     ).fetchone()
     if row["count"] > most:
-        raise HTTPException(429, "Too many attempts. Try again later.")
+        raise HTTPException(429, message)
 

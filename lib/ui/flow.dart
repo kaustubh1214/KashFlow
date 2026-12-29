@@ -238,7 +238,7 @@ class _FlowPainter extends CustomPainter {
     final s = scene();
     if (s == null) return;
 
-    // How far a sheet still has to rise. The deeper ones arrive first.
+    // How far a sheet still has to rise. The deeper ones follow the first.
     double below(double from) =>
         (size.height - s.top + 40) *
         (1 -
@@ -250,7 +250,7 @@ class _FlowPainter extends CustomPainter {
 
     // Three sheets of water, each a little deeper than the one above it.
     for (var sheet = 0; sheet < 3; sheet++) {
-      final low = below(0.3 - sheet * 0.15);
+      final low = below(sheet * 0.15);
       final edge = _edge(s, size.width, drop: sheet * s.height * 0.2 + low);
       final area = Path.from(edge)
         ..lineTo(size.width, size.height)
@@ -279,7 +279,7 @@ class _FlowPainter extends CustomPainter {
     }
 
     // The surface: full colour up to today, faint after it.
-    final surface = _edge(s, size.width, drop: below(0.3));
+    final surface = _edge(s, size.width, drop: below(0));
     final line = Paint()
       ..style = PaintingStyle.stroke
       ..strokeWidth = 3

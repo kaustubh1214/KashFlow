@@ -1,4 +1,4 @@
-"""KashFlow backend: login, and a backup of payments that syncs between phones.
+"""KashFlow backend: login, a backup that syncs between phones, and AI answers.
 
 The phone keeps the main copy and works without this. The text of a bank SMS or
 notification is never accepted here.
@@ -15,6 +15,7 @@ from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from psycopg.types.json import Jsonb
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 
+import ai
 from db import database
 from security import (
     digest,
@@ -28,6 +29,7 @@ from security import (
 
 PAGE = 500
 MOST_PAYMENTS = 50_000
+AI_A_DAY = 15
 
 app = FastAPI(title="KashFlow")
 
@@ -91,6 +93,62 @@ class Sync(Strict):
     changes: Annotated[list[Payment], Field(max_length=PAGE)] = []
 
 
+Rupees = Annotated[float, Field(ge=0, le=1e12)]
+Name = _text(60)
+
+
+class Paid(Strict):
+    name: Name
+    total: Rupees
+    times: Annotated[int, Field(ge=1)]
+
+
+class Largest(Strict):
+    name: Name
+    amount: Rupees
+    day: Annotated[int, Field(ge=1, le=31)]
+    category: Name
+
+
+class Month(Strict):
+    month: _text(20)
+    in_progress: bool = False
+    spent: Rupees
+    spent_by_same_day: Rupees | None = None
+    received: Rupees
+    categories: Annotated[dict[Name, Rupees], Field(max_length=30)]
+    paid_most_to: Annotated[list[Paid], Field(max_length=15)]
+    largest_payments: Annotated[list[Largest], Field(max_length=8)]
+
+
+class Figures(Strict):
+    today: _text(20)
+    monthly_budget: Rupees | None = None
+    months: Annotated[list[Month], Field(max_length=6)]
+
+
+class Turn(Strict):
+    question: _text(300)
+    answer: _text(2000)
+
+
+class Question(Strict):
+    question: Annotated[
+        str, StringConstraints(strip_whitespace=True, min_length=1, max_length=300)
+    ]
+    figures: Figures
+    earlier: Annotated[list[Turn], Field(max_length=3)] = []
+
+
+class Names(Strict):
+    names: Annotated[list[Name], Field(min_length=1, max_length=40)]
+
+
+@app.exception_handler(ai.Unavailable)
+def no_answer(_: Request, error: ai.Unavailable) -> JSONResponse:
+    return JSONResponse({"detail": str(error)}, 503)
+
+
 @app.exception_handler(psycopg.OperationalError)
 def database_down(_: Request, __: psycopg.OperationalError) -> JSONResponse:
     return JSONResponse({"detail": "The database is busy. Try again."}, 503)
@@ -122,9 +180,12 @@ def current_user(
 User = Annotated[int, Depends(current_user)]
 
 
+def _address(request: Request) -> str:
+    return request.headers.get("x-real-ip") or request.client.host
+
+
 def _limit_logins(db: psycopg.Connection, request: Request, email: str) -> None:
-    address = request.headers.get("x-real-ip") or request.client.host
-    limit(db, f"ip:{address}", 60, 15)
+    limit(db, f"ip:{_address(request)}", 60, 15)
     limit(db, f"email:{email}", 10, 15)
 
 
@@ -215,6 +276,31 @@ def delete_account(body: Confirm, user_id: User, db: Db) -> None:
     if not password_matches(body.password, user and user["password_hash"]):
         raise HTTPException(403, "Wrong password.")
     db.execute("DELETE FROM users WHERE id = %s", (user_id,))
+
+
+def _limit_ai(db: psycopg.Connection, request: Request, user_id: int) -> None:
+    """Everybody shares one small free allowance, so nobody may use it up."""
+    message = "You have used today's AI answers. Try again tomorrow."
+    limit(db, f"ai-ip:{_address(request)}", 3 * AI_A_DAY, 24 * 60, message)
+    limit(db, f"ai:{user_id}", AI_A_DAY, 24 * 60, message)
+    # An answer can take a minute. The database is not needed for it.
+    db.close()
+
+
+@app.post("/ai/ask")
+def ask(body: Question, user_id: User, request: Request, db: Db) -> dict:
+    """Answers a question about the figures the phone sends. Nothing is saved."""
+    _limit_ai(db, request, user_id)
+    figures = body.figures.model_dump(exclude_none=True)
+    earlier = [turn.model_dump() for turn in body.earlier]
+    return {"answer": ai.answer(body.question, figures, earlier)}
+
+
+@app.post("/ai/categories")
+def categories(body: Names, user_id: User, request: Request, db: Db) -> dict:
+    """Suggests a category for shops the app does not know."""
+    _limit_ai(db, request, user_id)
+    return {"categories": ai.sort(body.names)}
 
 
 @app.post("/sync")

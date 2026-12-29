@@ -95,6 +95,27 @@ class Backup extends ChangeNotifier {
     unawaited(run());
   }
 
+  /// Sends something for the logged-in user, such as a question to the AI.
+  Future<Map<String, Object?>> request(
+    String path,
+    Map<String, Object?> body, {
+    required Duration wait,
+  }) async {
+    final token = _token;
+    try {
+      return await api.post(path, body, token: token, wait: wait);
+    } on ApiError catch (e) {
+      if (e.status == 401 && _token == token) await _loggedOut();
+      rethrow;
+    }
+  }
+
+  /// The login was ended elsewhere, for example by a password reset.
+  Future<void> _loggedOut() async {
+    await app.store.saveSetting('token', _token = null);
+    _tell();
+  }
+
   Future<void> savedRecoveryCode() async {
     await app.store.saveSetting('recovery_code', _recoveryCode = null);
     _tell();
@@ -188,10 +209,7 @@ class Backup extends ChangeNotifier {
     } on ApiError catch (e) {
       if (_token != token) return;
       _problem = e.message;
-      if (e.status == 401) {
-        // Logged out from elsewhere, for example by a password reset.
-        await store.saveSetting('token', _token = null);
-      }
+      if (e.status == 401) await _loggedOut();
     } finally {
       if (received) await app.reload();
     }

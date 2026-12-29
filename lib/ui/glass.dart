@@ -200,6 +200,26 @@ class GlassButton extends StatelessWidget {
   );
 }
 
+/// An amount at the end of a row. With very large text it shrinks instead of
+/// pushing the name away.
+class RowAmount extends StatelessWidget {
+  const RowAmount(this.text, {super.key, required this.style, this.share = 0.4});
+
+  final String text;
+  final TextStyle style;
+
+  /// The most it may take of the screen's width.
+  final double share;
+
+  @override
+  Widget build(BuildContext context) => ConstrainedBox(
+    constraints: BoxConstraints(
+      maxWidth: MediaQuery.sizeOf(context).width * share,
+    ),
+    child: FittedBox(fit: BoxFit.scaleDown, child: Text(text, style: style)),
+  );
+}
+
 /// Opens [child] on a glass sheet that floats just above the bottom edge.
 Future<T?> showGlassSheet<T>(BuildContext context, Widget child) =>
     showModalBottomSheet<T>(

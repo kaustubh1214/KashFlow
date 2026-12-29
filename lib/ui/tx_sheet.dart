@@ -157,16 +157,15 @@ class _TxSheetState extends State<_TxSheet> {
           ),
         ),
         const SizedBox(height: 16),
-        Row(
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
           children: [
             for (final (value, label) in [(true, 'Paid'), (false, 'Received')])
-              Padding(
-                padding: const EdgeInsets.only(right: 8),
-                child: KashChip(
-                  label: label,
-                  selected: _isDebit == value,
-                  onTap: () => setState(() => _isDebit = value),
-                ),
+              KashChip(
+                label: label,
+                selected: _isDebit == value,
+                onTap: () => setState(() => _isDebit = value),
               ),
           ],
         ),

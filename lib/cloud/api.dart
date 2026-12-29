@@ -21,6 +21,7 @@ abstract interface class Api {
     String path,
     Map<String, Object?> body, {
     String? token,
+    Duration wait,
   });
 }
 
@@ -35,6 +36,7 @@ class HttpApi implements Api {
     String path,
     Map<String, Object?> body, {
     String? token,
+    Duration wait = const Duration(seconds: 30),
   }) async {
     final int status;
     final String text;
@@ -45,9 +47,7 @@ class HttpApi implements Api {
         request.headers.set(HttpHeaders.authorizationHeader, 'Bearer $token');
       }
       request.write(jsonEncode(body));
-      final response = await request.close().timeout(
-        const Duration(seconds: 30),
-      );
+      final response = await request.close().timeout(wait);
       status = response.statusCode;
       text = await utf8.decodeStream(response).timeout(
         const Duration(seconds: 30),
@@ -74,10 +74,10 @@ class HttpApi implements Api {
           ? detail
           : status == 422
           ? 'Check what you typed and try again.'
-          : 'The backup service is not answering. Try again in a minute.',
+          : 'KashFlow is not answering. Try again in a minute.',
     );
   }
 
   static const _offline =
-      'Can\'t reach the backup. Check your internet and try again.';
+      'Can\'t reach KashFlow. Check your internet and try again.';
 }
