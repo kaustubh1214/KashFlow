@@ -50,9 +50,7 @@ jobs:
       matrix:
         include:
           - { name: android-36, android: 36, gpu: swiftshader, apk: older-engine }
-          # Without the newer modem, an SMS from a named sender can arrive.
-          - { name: android-36-sms, android: 36, gpu: swiftshader, apk: older-engine, options: -feature -ModemSimulator }
-          - { name: android-34, android: 34, gpu: swiftshader, apk: older-engine, options: -feature -ModemSimulator }
+          - { name: android-34, android: 34, gpu: swiftshader, apk: older-engine }
           - { name: android-28, android: 28, gpu: swiftshader, apk: real }
           - { name: android-36-mesa, android: 36, gpu: host, apk: real }
     steps:
@@ -60,7 +58,7 @@ jobs:
       - uses: actions/download-artifact@v7
         with:
           name: ${{ matrix.apk }}
-      - run: bash tools/report.sh bash phone/run.sh ${{ matrix.android }} ${{ matrix.gpu }} "$PWD/${{ matrix.apk }}.apk" ${{ matrix.options }}
+      - run: bash tools/report.sh bash phone/run.sh ${{ matrix.android }} ${{ matrix.gpu }} "$PWD/${{ matrix.apk }}.apk"
       - if: always()
         run: |
           mkdir -p phone/out && cd phone/out

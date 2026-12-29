@@ -40,6 +40,12 @@ for _ in $(seq 100); do
   sleep 3
 done
 
+# A small tool that hands the phone an SMS, see phone/Sms.java.
+jar=$(ls -d "$ANDROID_HOME"/platforms/android-3[0-9]/android.jar | tail -1)
+d8=$(ls "$ANDROID_HOME"/build-tools/3*/d8 | tail -1)
+javac -nowarn -source 11 -target 11 -cp "$jar" -d /tmp/sms "$(dirname "$0")/Sms.java" 2>> "$out/install.txt"
+"$d8" --lib "$jar" --output "$out" /tmp/sms/Sms.class
+
 set +e
 adb logcat -v time '*:W' flutter:V Flutter:V > "$out/logcat.txt" 2>&1 &
 python3 -u "$(dirname "$0")/check.py" "$3" 2>&1 | tee "$out/result.txt"

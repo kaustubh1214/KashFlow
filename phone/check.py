@@ -64,8 +64,8 @@ def picture(name):
     (OUT / f"{pictures:02}-{name}.png").write_bytes(data)
 
 
-def nodes():
-    """Everything on screen with a text, and where it is."""
+def dump():
+    """Everything on screen, with where it is."""
     shell("uiautomator dump /sdcard/ui.xml")
     text = shell("cat /sdcard/ui.xml")
     found = []
@@ -74,11 +74,19 @@ def nodes():
     except (ET.ParseError, ValueError):
         return found
     for node in tree.iter("node"):
-        label = node.get("text") or node.get("content-desc") or node.get("hint") or ""
         box = [int(n) for n in re.findall(r"\d+", node.get("bounds", ""))]
-        if label and len(box) == 4 and box[2] > box[0] and box[3] > box[1]:
-            found.append((label, box))
+        if len(box) == 4 and box[2] > box[0] and box[3] > box[1]:
+            found.append((node, box))
     return found
+
+
+def nodes():
+    """The texts on screen."""
+    named = [
+        (n.get("text") or n.get("content-desc") or n.get("hint") or "", box)
+        for n, box in dump()
+    ]
+    return [(label, box) for label, box in named if label]
 
 
 def find(text, seconds=25, scroll=False):
@@ -101,26 +109,39 @@ def find(text, seconds=25, scroll=False):
 
 
 def tap(text, **options):
-    _, (left, top, right, bottom) = find(text, **options)
-    shell(f"input tap {(left + right) // 2} {(top + bottom) // 2}")
+    press(find(text, **options)[1])
     time.sleep(1)
 
 
-def write(field, value):
-    """Types, then looks whether all of it arrived: a slow emulator loses keys."""
-    for _ in range(4):
-        tap(field)
+def press(box):
+    left, top, right, bottom = box
+    shell(f"input tap {(left + right) // 2} {(top + bottom) // 2}")
+
+
+def write(number, value):
+    """Types in the first, second... field, then looks whether all of it arrived.
+
+    By number, because older Android versions don't tell what a field is called.
+    """
+    seen = []
+    for _ in range(6):
+        fields = [box for n, box in dump() if n.get("class", "").endswith("EditText")]
+        if len(fields) < number:
+            time.sleep(1)
+            continue
+        press(fields[number - 1])
         time.sleep(1.5)
         for i in range(0, len(value), 8):
             shell(f"input text {value[i : i + 8]}")
             time.sleep(0.3)
         time.sleep(1)
-        shown = [label.strip() for label, _ in nodes()]
-        if value in shown or "•" * len(value) in shown:
+        seen = [label.strip() for label, _ in nodes()]
+        if value in seen or "•" * len(value) in seen:
             return
-        print(f"typing in {field} went wrong, trying again", flush=True)
+        print(f"typing in field {number} went wrong, trying again", flush=True)
         shell("input keyevent KEYCODE_MOVE_END " + "KEYCODE_DEL " * 60)
-    raise SystemExit(f"Error: could not type in {field}. On screen: {shown}")
+    picture("missing")
+    raise SystemExit(f"Error: could not type in field {number}. On screen: {seen}")
 
 
 def packed(text):
@@ -136,39 +157,31 @@ def inbox():
     return rows.split("Row: ")[1:]
 
 
-# With and without the number of the SMS centre in front. Which one arrives
-# depends on the modem the emulator imitates.
-centres = ["00", "07911326040000F0"]
-
-
-def receive_sms(sender, text):
+def receive_sms(sender, text, wait=75):
     """Like a bank's SMS. Returns whether it arrived on the phone.
 
-    A sender such as VM-HDFCBK-S needs a raw SMS: numbers only otherwise.
+    The message is of class 1, the only one Android lets a program hand over.
     """
     name = packed(sender)
     now = datetime.now(timezone.utc)
     stamp = "".join(v[::-1] for v in now.strftime("%y %m %d %H %M %S").split())
+    pdu = (
+        f"0004{(len(sender) * 7 + 3) // 4:02X}D0{name.hex()}0011{stamp}00"
+        f"{len(text):02X}{packed(text).hex()}"
+    )
     before = len(inbox())
-    for centre in list(centres):
-        pdu = (
-            f"{centre}04{(len(sender) * 7 + 3) // 4:02X}D0{name.hex()}0000{stamp}00"
-            f"{len(text):02X}{packed(text).hex()}"
-        ).upper()
-        print(f"sms {centre}:", adb("emu", "sms", "pdu", pdu).strip(), flush=True)
-        for _ in range(25):
-            time.sleep(1)
-            if len(inbox()) > before:
-                centres[:] = [centre]
-                return True
+    said = shell(f"CLASSPATH=/data/local/tmp/sms.dex app_process / Sms {pdu} 2>&1")
+    print("sms:", said.strip()[-600:], flush=True)
+    until = time.time() + wait
+    while time.time() < until:
+        if len(inbox()) > before:
+            return True
+        time.sleep(1)
     return False
 
 
 def add_old_sms(sender, text):
     """Puts an SMS in the phone's inbox, as if it came earlier."""
-    adb("root")
-    time.sleep(3)
-    adb("wait-for-device")
     shell("appops set com.android.shell WRITE_SMS allow")
     shell("appops set --uid 0 WRITE_SMS allow")
     before = len(inbox())
@@ -211,11 +224,12 @@ time.sleep(40)
 shell("settings put secure show_ime_with_hard_keyboard 0")
 shell("settings put global heads_up_notifications_enabled 0")
 adb("install", "-r", sys.argv[1])
+adb("root")
+time.sleep(4)
+adb("wait-for-device")
+adb("push", str(Path(__file__).parent / "out" / "classes.dex"), "/data/local/tmp/sms.dex")
 live = receive_sms("VM-HDFCBK-S", bank_text("swiggy", "240.00", "634512345001"))
 if not live:
-    adb("emu", "sms", "send", "5551234", "hello")
-    time.sleep(8)
-    print("a plain SMS arrives:", inbox(), flush=True)
     add_old_sms("VM-HDFCBK-S", bank_text("swiggy", "240.00", "634512345001"))
     add_old_sms("VM-HDFCBK-S", bank_text("irctc", "945.00", "634512345003"))
 print("inbox:", inbox(), flush=True)
@@ -257,7 +271,9 @@ if live:
     find("1,284.50")
     step("a payment appears while the app is open")
 
-    receive_sms("VM-HDFCBK-S", "482913 is SECRET OTP for txn of INR 5,000.00 at AMAZON.")
+    otp = "482913 is SECRET OTP for txn of INR 5,000.00 at AMAZON."
+    if not receive_sms("VM-HDFCBK-S", otp):
+        raise SystemExit("Error: the OTP never arrived on the phone")
     shell("input keyevent KEYCODE_HOME")
     time.sleep(2)
     shell(f"am kill {APP}")
@@ -276,8 +292,8 @@ if live:
 email, password = f"phonetest-{secrets.token_hex(6)}@example.com", secrets.token_hex(8)
 tap("Settings")
 tap("Create account")
-write("Email", email)
-write("Password", password)
+write(1, email)
+write(2, password)
 picture("sign-up")
 tap("Create account")
 find("Save your recovery code", seconds=40)
@@ -306,7 +322,7 @@ finally:
     tap("Home")
     tap("Settings")
     tap("Delete my account", scroll=True)
-    write("Password", password)
+    write(1, password)
     tap("Delete my account")
     find("Keep a backup", seconds=40)
     step("the account is deleted, and the payments stay")
