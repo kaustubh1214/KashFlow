@@ -213,7 +213,7 @@ def paid(to, rupees, ref):
 
 def upi_app_says(text):
     """A notification from the stand-in UPI app, see phone/payer."""
-    shell(f"am start -W -n com.phonepe.app/payer.Payer --es text '{text}'", check=True)
+    shell(f"am start -n com.phonepe.app/payer.Payer --es text '{text}'", check=True)
     time.sleep(3)
 
 

@@ -6,7 +6,7 @@ An Android expense tracker for India that fills itself in. When you pay by UPI, 
 
 **Stack:** Flutter (app), FastAPI on Vercel with a Neon Postgres database (login and backup), Codemagic and GitHub Actions (builds), OpenRouter free models (AI).
 
-**Status:** the app has automatic capture, budgets, search, insights, login, backup and AI answers. All of it passes automated tests in the cloud. It has not been tried on a real phone yet.
+**Status:** the app has automatic capture, budgets, search, insights, login, backup and AI answers. All of it passes automated tests in the cloud, where the APK is also used on emulated phones with Android 9, 14 and 16. It has not been tried on a real phone yet.
 
 Limits and policies below were checked on 29 December 2026. Items marked **[test]** are assumptions to prove on a real phone.
 

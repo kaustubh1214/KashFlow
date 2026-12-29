@@ -12,6 +12,8 @@ and saves the pictures on the `screens` branch.
 
 1. Push this folder to a GitHub repo.
 2. Every push runs the tests under **Actions > Check**.
+   Pushing `redesign` also uses the APK on emulated phones (**Actions > Phone**):
+   bank SMS, UPI notifications, account, backup and AI answers. See `phone/`.
 3. For an APK, either:
    - **Codemagic:** add the repo, choose `codemagic.yaml`, press **Start new
      build**, and download `app-release.apk`.
