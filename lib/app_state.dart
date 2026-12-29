@@ -23,28 +23,38 @@ class AppState extends ChangeNotifier {
   List<Tx> _all = [];
   CaptureStatus _status = (sms: false, notifications: false);
   bool _showOnboarding = true;
+  int? _budget;
   Future<void>? _syncing;
   bool _syncAgain = false;
+  Future<void> _lastWrite = Future.value();
+
+  /// Called after payments change on this phone, so they can be backed up.
+  void Function()? onChanged;
 
   /// Newest first.
   List<Tx> get all => _all;
   CaptureStatus get status => _status;
   bool get showOnboarding => _showOnboarding;
 
+  /// What the user wants to spend in a month at most, or null.
+  int? get budgetPaise => _budget;
+
   Iterable<Tx> get toReview => _all.where((t) => t.needsReview);
 
-  int spentIn(DateTime month) => _sum(month, debit: true);
-  int receivedIn(DateTime month) => _sum(month, debit: false);
+  /// Payments that count as money spent, or received, in one month.
+  Iterable<Tx> inMonth(DateTime month, {bool spent = true}) => _all.where(
+    (t) =>
+        t.counts &&
+        t.isDebit == spent &&
+        t.at.year == month.year &&
+        t.at.month == month.month,
+  );
 
-  int _sum(DateTime month, {required bool debit}) => _all
-      .where(
-        (t) =>
-            t.counts &&
-            t.isDebit == debit &&
-            t.at.year == month.year &&
-            t.at.month == month.month,
-      )
-      .fold(0, (sum, t) => sum + t.amountPaise);
+  int spentIn(DateTime month) => total(inMonth(month));
+  int receivedIn(DateTime month) => total(inMonth(month, spent: false));
+
+  static int total(Iterable<Tx> items) =>
+      items.fold(0, (sum, t) => sum + t.amountPaise);
 
   Future<void> start() async {
     _parser = await loadParser();
@@ -52,7 +62,8 @@ class AppState extends ChangeNotifier {
       DateTime.now().subtract(const Duration(days: 30)),
     );
     _all = await store.load();
-    _showOnboarding = !await store.flag(_onboarded);
+    _budget = int.tryParse(await store.setting('budget') ?? '');
+    _showOnboarding = await store.setting(_onboarded) == null;
     source.onQueued = sync;
     await refresh();
   }
@@ -83,13 +94,26 @@ class AppState extends ChangeNotifier {
         // Erased from the queue only after saving, so nothing is lost if the
         // app is stopped halfway.
         await source.ack([for (final m in batch) m.id]);
-        notifyListeners();
+        _changed();
       }
     }
   }
 
-  Future<void> _keep(CapturedMessage message) async {
+  void _changed() {
+    notifyListeners();
+    onChanged?.call();
+  }
+
+  /// Runs one change at a time, so two can't overwrite each other's list.
+  Future<void> _write(Future<void> Function() change) {
+    final result = _lastWrite.then((_) => change());
+    _lastWrite = result.catchError((_) {});
+    return result;
+  }
+
+  Future<void> _keep(CapturedMessage message) => _write(() async {
     if (_all.any((t) => t.id == message.uid)) return;
+    if (await store.wasRemoved(message.uid)) return;
     final ParseResult result;
     try {
       result = message.isSms
@@ -132,10 +156,10 @@ class AppState extends ChangeNotifier {
       tx = tx.asTransfer();
     }
     await _put(tx);
-  }
+  });
 
-  Future<void> _put(Tx tx) async {
-    await store.save(tx);
+  Future<void> _put(Tx tx, {bool byUser = false}) async {
+    await store.save(tx, byUser: byUser);
     _all = [..._all.where((t) => t.id != tx.id), tx]
       ..sort((a, b) => b.at.compareTo(a.at));
   }
@@ -156,26 +180,43 @@ class AppState extends ChangeNotifier {
   }
 
   Future<void> finishOnboarding() async {
-    await store.setFlag(_onboarded);
+    await store.saveSetting(_onboarded, 'yes');
     _showOnboarding = false;
     notifyListeners();
   }
 
-  Future<void> update(Tx tx) async {
-    await _put(tx);
+  Future<void> setBudget(int? paise) async {
+    await store.saveSetting('budget', paise?.toString());
+    _budget = paise;
     notifyListeners();
+  }
+
+  /// Saves a payment the user edited or typed in.
+  Future<void> update(Tx tx) async {
+    await _write(() => _put(tx, byUser: true));
+    _changed();
   }
 
   Future<void> remove(Tx tx) async {
-    await store.delete(tx.id);
-    _all = _all.where((t) => t.id != tx.id).toList();
-    notifyListeners();
+    await _write(() async {
+      await store.remove(tx.id);
+      _all = _all.where((t) => t.id != tx.id).toList();
+    });
+    _changed();
   }
 
-  Future<void> deleteEverything() async {
-    await store.clear();
-    await source.clear();
-    _all = [];
+  Future<void> deleteEverything({required bool alsoFromBackup}) async {
+    await _write(() async {
+      await store.clear(alsoFromBackup: alsoFromBackup);
+      await source.clear();
+      _all = [];
+    });
+    _changed();
+  }
+
+  /// Shows what the backup just saved.
+  Future<void> reload() async {
+    await _write(() async => _all = await store.load());
     notifyListeners();
   }
 }

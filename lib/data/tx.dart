@@ -54,7 +54,8 @@ class Tx {
   final bool isDebit;
   final DateTime at;
 
-  /// 'sms', 'notification', or 'both' once the two have been joined.
+  /// 'sms', 'notification', 'both' once those two have been joined, 'manual',
+  /// or 'backup' when it was restored.
   final String source;
   final String? payee;
   final String? account;
@@ -81,6 +82,7 @@ class Tx {
     final name = payee;
     if (name != null) return name.contains('@') ? name.split('@').first : name;
     if (channel == 'atm') return 'Cash withdrawal';
+    if (channel == 'cash') return isDebit ? 'Cash payment' : 'Cash received';
     return isDebit ? 'Payment' : 'Money received';
   }
 
@@ -125,6 +127,7 @@ class Tx {
   Tx confirmed({
     required int amountPaise,
     required bool isDebit,
+    required String? payee,
     required String category,
     required bool transfer,
   }) => Tx(

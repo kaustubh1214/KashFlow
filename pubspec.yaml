@@ -1,7 +1,7 @@
 name: kashflow
 description: Expense tracker for India that fills itself in from bank SMS and UPI notifications.
 publish_to: 'none'
-version: 0.1.0+1
+version: 0.2.0+2
 
 environment:
   sdk: ^3.14.0
@@ -16,8 +16,18 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^6.0.0
+  sqflite_common_ffi: ^2.4.8
 
 flutter:
   uses-material-design: true
   assets:
     - assets/rules/rules.json
+    - assets/fonts/AnekLatin-OFL.txt
+    - assets/fonts/Phosphor-LICENSE.txt
+  fonts:
+    - family: Anek Latin
+      fonts:
+        - asset: assets/fonts/AnekLatin.ttf
+    - family: Phosphor
+      fonts:
+        - asset: assets/fonts/Phosphor.ttf

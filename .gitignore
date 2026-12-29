@@ -25,3 +25,4 @@ __pycache__/
 # Secrets
 .env
 .env.*
+/screens/out/

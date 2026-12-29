@@ -2,124 +2,7 @@ import 'dart:ui' show ImageFilter;
 
 import 'package:material_ui/material_ui.dart';
 
-/// Soft colour behind the glass. Plain gradients, so it costs almost nothing.
-class GlassBackground extends StatelessWidget {
-  const GlassBackground({super.key, required this.child});
-
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) => DecoratedBox(
-    decoration: const BoxDecoration(
-      gradient: LinearGradient(
-        begin: Alignment.topLeft,
-        end: Alignment.bottomRight,
-        colors: [Color(0xFFEAF4FF), Color(0xFFF4FBF8), Color(0xFFFFF6EF)],
-      ),
-    ),
-    child: Stack(
-      fit: StackFit.expand,
-      children: [
-        const Positioned(
-          top: -120,
-          right: -90,
-          child: _Glow(size: 360, color: Color(0xFF7CC4FF)),
-        ),
-        const Positioned(
-          top: 180,
-          left: -140,
-          child: _Glow(size: 340, color: Color(0xFF7FE3C0)),
-        ),
-        const Positioned(
-          bottom: -120,
-          right: -80,
-          child: _Glow(size: 340, color: Color(0xFFFFC9A3)),
-        ),
-        child,
-      ],
-    ),
-  );
-}
-
-class _Glow extends StatelessWidget {
-  const _Glow({required this.size, required this.color});
-
-  final double size;
-  final Color color;
-
-  @override
-  Widget build(BuildContext context) => IgnorePointer(
-    child: Container(
-      width: size,
-      height: size,
-      decoration: BoxDecoration(
-        shape: BoxShape.circle,
-        gradient: RadialGradient(
-          colors: [color.withValues(alpha: 0.55), color.withValues(alpha: 0)],
-        ),
-      ),
-    ),
-  );
-}
-
-/// A frosted panel. Real blur is slow on budget phones, so [blur] is only on
-/// for a few fixed panels. Panels in a long list keep the look without it.
-class Glass extends StatelessWidget {
-  const Glass({
-    super.key,
-    required this.child,
-    this.padding = const EdgeInsets.all(20),
-    this.radius = 28,
-    this.blur = false,
-  });
-
-  final Widget child;
-  final EdgeInsets padding;
-  final double radius;
-  final bool blur;
-
-  @override
-  Widget build(BuildContext context) {
-    final shape = BorderRadius.circular(radius);
-    final panel = Container(
-      padding: padding,
-      decoration: BoxDecoration(
-        borderRadius: shape,
-        border: Border.all(color: Colors.white.withValues(alpha: 0.9)),
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [
-            Colors.white.withValues(alpha: blur ? 0.72 : 0.82),
-            Colors.white.withValues(alpha: blur ? 0.48 : 0.62),
-          ],
-        ),
-      ),
-      child: child,
-    );
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        borderRadius: shape,
-        boxShadow: const [
-          BoxShadow(
-            color: Color(0x141B4B8A),
-            blurRadius: 28,
-            offset: Offset(0, 12),
-          ),
-        ],
-      ),
-      child: ClipRRect(
-        borderRadius: shape,
-        child: blur
-            ? BackdropFilter(
-                filter: ImageFilter.blur(sigmaX: 18, sigmaY: 18),
-                child: panel,
-              )
-            : panel,
-      ),
-    );
-  }
-}
+import 'theme.dart';
 
 /// [ms] milliseconds, or none when the phone is set to reduce animations.
 Duration motion(BuildContext context, int ms) =>
@@ -127,31 +10,267 @@ Duration motion(BuildContext context, int ms) =>
     ? Duration.zero
     : Duration(milliseconds: ms);
 
-/// Fades and lifts its child into place once. Later items start a little
-/// later. Shows at once when the phone is set to reduce animations.
-class Reveal extends StatelessWidget {
-  const Reveal({super.key, required this.child, this.order = 0});
+/// Blurs what is behind and makes its colours richer, like thick glass.
+final _frost = ImageFilter.compose(
+  outer: const ColorFilter.matrix([
+    1.42, -0.36, -0.06, 0, 0, //
+    -0.14, 1.21, -0.07, 0, 0, //
+    -0.14, -0.36, 1.50, 0, 0, //
+    0, 0, 0, 1, 0, //
+  ]),
+  inner: ImageFilter.blur(sigmaX: 22, sigmaY: 22, tileMode: TileMode.mirror),
+);
+
+/// A glass panel with a bright rim.
+///
+/// Panels under one [BackdropGroup] share a single blur, which keeps long
+/// lists smooth. A [floating] panel blurs by itself, so it also shows the
+/// panels that pass behind it.
+class Glass extends StatelessWidget {
+  const Glass({
+    super.key,
+    required this.child,
+    this.padding = const EdgeInsets.all(20),
+    this.radius = 26,
+    this.floating = false,
+    this.clear = 0.62,
+  });
 
   final Widget child;
-  final int order;
+  final EdgeInsets padding;
+  final double radius;
+  final bool floating;
+
+  /// How white the glass is, from 0 to 1.
+  final double clear;
 
   @override
   Widget build(BuildContext context) {
-    if (MediaQuery.disableAnimationsOf(context)) return child;
-    final delay = 60 * order.clamp(0, 8);
-    final total = 420 + delay;
-    return TweenAnimationBuilder<double>(
-      tween: Tween(begin: 0, end: 1),
-      duration: Duration(milliseconds: total),
-      curve: Interval(delay / total, 1, curve: Curves.easeOutCubic),
-      builder: (context, t, child) => Opacity(
-        opacity: t,
-        child: Transform.translate(
-          offset: Offset(0, 18 * (1 - t)),
-          child: child,
+    final shape = BorderRadius.circular(radius);
+    final panel = DecoratedBox(
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [
+            Colors.white.withValues(alpha: (clear + 0.14).clamp(0, 1)),
+            Colors.white.withValues(alpha: clear),
+          ],
         ),
       ),
-      child: child,
+      child: Padding(padding: padding, child: child),
+    );
+    return CustomPaint(
+      foregroundPainter: _Rim(radius),
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          borderRadius: shape,
+          boxShadow: [
+            BoxShadow(
+              color: KashColors.ink.withValues(alpha: floating ? 0.16 : 0.07),
+              blurRadius: floating ? 30 : 22,
+              // Only outside, or the shadow would show through the glass.
+              blurStyle: BlurStyle.outer,
+            ),
+          ],
+        ),
+        child: ClipRRect(
+          borderRadius: shape,
+          child: floating
+              ? BackdropFilter(filter: _frost, child: panel)
+              : BackdropFilter.grouped(filter: _frost, child: panel),
+        ),
+      ),
     );
   }
 }
+
+/// Light catching the edge: bright at the top left, faint on the sides, and a
+/// little again at the bottom right.
+class _Rim extends CustomPainter {
+  const _Rim(this.radius);
+
+  final double radius;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final bounds = Offset.zero & size;
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(
+        bounds.deflate(0.6),
+        Radius.circular(radius - 0.6),
+      ),
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.2
+        ..shader = const LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [
+            Color(0xFFFFFFFF),
+            Color(0x66FFFFFF),
+            Color(0x40FFFFFF),
+            Color(0xCCFFFFFF),
+          ],
+          stops: [0, 0.35, 0.7, 1],
+        ).createShader(bounds),
+    );
+  }
+
+  @override
+  bool shouldRepaint(_Rim old) => old.radius != radius;
+}
+
+/// Shrinks a little while a finger is on it.
+class Pressable extends StatefulWidget {
+  const Pressable({
+    super.key,
+    required this.onTap,
+    required this.child,
+    this.label,
+    this.selected,
+  });
+
+  final VoidCallback? onTap;
+  final Widget child;
+
+  /// Read out by screen readers, for buttons that only show an icon.
+  final String? label;
+  final bool? selected;
+
+  @override
+  State<Pressable> createState() => _PressableState();
+}
+
+class _PressableState extends State<Pressable> {
+  bool _down = false;
+
+  void _set(bool down) {
+    if (_down != down) setState(() => _down = down);
+  }
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    button: true,
+    enabled: widget.onTap != null,
+    label: widget.label,
+    selected: widget.selected,
+    child: GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: widget.onTap,
+      onTapDown: widget.onTap == null ? null : (_) => _set(true),
+      onTapUp: (_) => _set(false),
+      onTapCancel: () => _set(false),
+      child: AnimatedScale(
+        scale: _down ? 0.96 : 1,
+        duration: motion(context, 140),
+        curve: Curves.easeOut,
+        child: widget.child,
+      ),
+    ),
+  );
+}
+
+/// A round glass button with one icon.
+class GlassButton extends StatelessWidget {
+  const GlassButton({
+    super.key,
+    required this.icon,
+    required this.label,
+    required this.onTap,
+  });
+
+  final IconData icon;
+  final String label;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) => Pressable(
+    onTap: onTap,
+    label: label,
+    child: Glass(
+      radius: 24,
+      padding: EdgeInsets.zero,
+      child: SizedBox.square(
+        dimension: 48,
+        child: Icon(icon, size: 23, color: KashColors.ink),
+      ),
+    ),
+  );
+}
+
+/// Opens [child] on a glass sheet that floats just above the bottom edge.
+Future<T?> showGlassSheet<T>(BuildContext context, Widget child) =>
+    showModalBottomSheet<T>(
+      context: context,
+      isScrollControlled: true,
+      useSafeArea: true,
+      elevation: 0,
+      backgroundColor: Colors.transparent,
+      barrierColor: KashColors.ink.withValues(alpha: 0.32),
+      sheetAnimationStyle: AnimationStyle(
+        duration: motion(context, 420),
+        reverseDuration: motion(context, 260),
+        curve: Curves.easeOutCubic,
+      ),
+      builder: (context) => Padding(
+        padding: EdgeInsets.fromLTRB(
+          10,
+          10,
+          10,
+          10 +
+              MediaQuery.viewInsetsOf(context).bottom +
+              MediaQuery.viewPaddingOf(context).bottom,
+        ),
+        child: Glass(
+          floating: true,
+          radius: 34,
+          clear: 0.84,
+          padding: EdgeInsets.zero,
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.fromLTRB(22, 26, 22, 16),
+            child: child,
+          ),
+        ),
+      ),
+    );
+
+/// Asks before something that can't be undone. True only for a clear yes.
+Future<bool> confirm(
+  BuildContext context, {
+  required String title,
+  required String text,
+  required String yes,
+  required String no,
+}) async =>
+    await showGlassSheet<bool>(
+      context,
+      Builder(
+        builder: (context) => Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(title, style: type(24, weight: 600, width: 108)),
+            const SizedBox(height: 10),
+            Text(text, style: type(16, weight: 450, height: 1.4)),
+            const SizedBox(height: 24),
+            FilledButton(
+              style: FilledButton.styleFrom(
+                backgroundColor: KashColors.brick,
+              ),
+              onPressed: () => Navigator.pop(context, true),
+              child: Text(yes),
+            ),
+            const SizedBox(height: 4),
+            TextButton(
+              onPressed: () => Navigator.pop(context, false),
+              child: Text(no),
+            ),
+          ],
+        ),
+      ),
+    ) ??
+    false;
+
+void toast(ScaffoldMessengerState messenger, String text) => messenger
+  ..hideCurrentSnackBar()
+  ..showSnackBar(SnackBar(content: Text(text)));

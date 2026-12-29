@@ -1,12 +1,12 @@
-import 'dart:math' as math;
+import 'dart:ui' show PathMetric, lerpDouble;
 
 import 'package:material_ui/material_ui.dart';
 
-import 'glass.dart';
+import 'flow.dart';
 import 'theme.dart';
 
-/// The opening animation: a coin draws itself, a flow line runs through it,
-/// then the name appears. Calls [onDone] once it has finished.
+/// The opening: the flow pours in, the K draws itself, and the name opens out
+/// from narrow to wide. The flow then turns into the first screen's curve.
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key, required this.onDone});
 
@@ -20,7 +20,7 @@ class _SplashScreenState extends State<SplashScreen>
     with SingleTickerProviderStateMixin {
   late final AnimationController _controller = AnimationController(
     vsync: this,
-    duration: const Duration(milliseconds: 1500),
+    duration: const Duration(milliseconds: 1700),
   );
   bool _started = false;
 
@@ -47,114 +47,85 @@ class _SplashScreenState extends State<SplashScreen>
     super.dispose();
   }
 
-  double _part(double from, double to) =>
-      Interval(from, to, curve: Curves.easeOutCubic).transform(
-        _controller.value,
-      );
+  double _part(double from, double to) => Interval(
+    from,
+    to,
+    curve: Curves.easeInOutCubic,
+  ).transform(_controller.value);
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-    body: GlassBackground(
-      child: Center(
-        child: AnimatedBuilder(
-          animation: _controller,
-          builder: (context, _) {
-            final name = _part(0.5, 0.85);
-            return Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Transform.scale(
-                  scale: 0.86 + 0.14 * _part(0, 0.5),
-                  child: Glass(
-                    blur: true,
-                    radius: 36,
-                    padding: const EdgeInsets.all(22),
-                    child: CustomPaint(
-                      size: const Size.square(76),
-                      painter: _CoinPainter(
-                        ring: _part(0, 0.5),
-                        flow: _part(0.25, 0.7),
-                      ),
-                    ),
+  Widget build(BuildContext context) => CalmPage(
+    shift: 0,
+    child: Align(
+      alignment: const Alignment(0, -0.38),
+      child: AnimatedBuilder(
+        animation: _controller,
+        builder: (context, _) {
+          final name = _part(0.35, 0.8);
+          return Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              CustomPaint(
+                size: const Size.square(84),
+                painter: KMark(drawn: _part(0, 0.6)),
+              ),
+              const SizedBox(height: 18),
+              Opacity(
+                opacity: name,
+                child: Text(
+                  'KashFlow',
+                  style: type(
+                    44,
+                    weight: 650,
+                    width: lerpDouble(75, 116, name)!,
+                    color: KashColors.ink,
                   ),
                 ),
-                const SizedBox(height: 24),
-                Opacity(
-                  opacity: name,
-                  child: Transform.translate(
-                    offset: Offset(0, 14 * (1 - name)),
-                    child: const Column(
-                      children: [
-                        Text(
-                          'KashFlow',
-                          style: TextStyle(
-                            fontSize: 34,
-                            fontWeight: FontWeight.w800,
-                            letterSpacing: -0.8,
-                          ),
-                        ),
-                        SizedBox(height: 4),
-                        Text(
-                          'Your spending, written for you',
-                          style: TextStyle(color: KashColors.muted),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              ],
-            );
-          },
-        ),
+              ),
+            ],
+          );
+        },
       ),
     ),
   );
 }
 
-class _CoinPainter extends CustomPainter {
-  const _CoinPainter({required this.ring, required this.flow});
+/// The logo: a K whose arms are money coming in and flowing on.
+class KMark extends CustomPainter {
+  const KMark({this.drawn = 1, this.color = KashColors.peacock});
 
-  final double ring;
-  final double flow;
+  final double drawn;
+  final Color color;
 
   @override
   void paint(Canvas canvas, Size size) {
-    final bounds = Offset.zero & size;
-    final paint = Paint()
+    canvas.scale(size.width / 48);
+    final pen = Paint()
       ..style = PaintingStyle.stroke
-      ..strokeCap = StrokeCap.round
-      ..strokeWidth = size.width * 0.1
-      ..shader = const LinearGradient(
-        colors: [KashColors.greenBright, KashColors.blue],
-      ).createShader(bounds);
+      ..strokeWidth = 7
+      ..strokeCap = StrokeCap.round;
+    final stem = Path()
+      ..moveTo(10, 6)
+      ..lineTo(10, 42);
+    final into = Path()
+      ..moveTo(39, 6)
+      ..cubicTo(39, 18, 28, 24, 13, 24);
+    final onward = Path()
+      ..moveTo(13, 24)
+      ..cubicTo(28, 24, 39, 30, 39, 42);
+    _draw(canvas, onward, pen..color = color, 0.55, 1);
+    _draw(canvas, into, pen..color = KashColors.marigold, 0.25, 0.7);
+    _draw(canvas, stem, pen..color = color, 0, 0.4);
+  }
 
-    canvas.drawArc(
-      bounds.deflate(paint.strokeWidth / 2),
-      -math.pi / 2,
-      2 * math.pi * ring,
-      false,
-      paint,
-    );
-
-    // One smooth wave from left to right, inside the coin.
-    if (flow <= 0) return;
-    final left = size.width * 0.27;
-    final width = size.width * 0.46;
-    final path = Path();
-    const steps = 40;
-    for (var i = 0; i <= steps * flow; i++) {
-      final x = i / steps;
-      final point = Offset(
-        left + width * x,
-        size.height / 2 - math.sin(x * 2 * math.pi) * size.height * 0.13,
-      );
-      i == 0
-          ? path.moveTo(point.dx, point.dy)
-          : path.lineTo(point.dx, point.dy);
+  void _draw(Canvas canvas, Path path, Paint pen, double from, double to) {
+    final part = ((drawn - from) / (to - from)).clamp(0.0, 1.0);
+    if (part == 0) return;
+    for (final PathMetric metric in path.computeMetrics()) {
+      canvas.drawPath(metric.extractPath(0, metric.length * part), pen);
     }
-    canvas.drawPath(path, paint);
   }
 
   @override
-  bool shouldRepaint(_CoinPainter old) => old.ring != ring || old.flow != flow;
+  bool shouldRepaint(KMark old) => old.drawn != drawn || old.color != color;
 }

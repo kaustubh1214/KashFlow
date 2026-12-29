@@ -1,421 +1,375 @@
+import 'dart:math' as math;
+
 import 'package:material_ui/material_ui.dart';
 
 import '../app_state.dart';
+import '../cloud/backup.dart';
 import '../data/tx.dart';
+import 'budget_sheet.dart';
+import 'flow.dart';
 import 'format.dart';
 import 'glass.dart';
+import 'icons.dart';
+import 'settings.dart';
+import 'shell.dart';
 import 'theme.dart';
-import 'tx_sheet.dart';
+import 'tx_list.dart';
 
 class HomeScreen extends StatelessWidget {
-  const HomeScreen({super.key, required this.state});
+  const HomeScreen({
+    super.key,
+    required this.state,
+    required this.backup,
+    required this.onSeeAll,
+  });
 
   final AppState state;
+  final Backup backup;
+  final VoidCallback onSeeAll;
+
+  static const _curve = 150.0;
+  static const _shownRows = 12;
+
+  /// Where the words end and the curve starts. The words and the curve are
+  /// drawn by different widgets, so both use this.
+  static double _curveTop(BuildContext context) {
+    final text = MediaQuery.textScalerOf(context);
+    return MediaQuery.paddingOf(context).top +
+        12 +
+        48 +
+        18 +
+        text.scale(17) * 1.4 +
+        text.scale(60) * 1.05 +
+        text.scale(16) * 1.5;
+  }
+
+  /// This month's spending so far, as the shape of the flow.
+  static FlowScene flow(BuildContext context, AppState state) {
+    final now = DateTime.now();
+    final days = DateTime(now.year, now.month + 1, 0).day;
+    final spent = List.filled(days + 1, 0);
+    for (final t in state.inMonth(now)) {
+      spent[t.at.day] += t.amountPaise;
+    }
+    for (var d = 1; d <= days; d++) {
+      spent[d] += spent[d - 1];
+    }
+    final total = spent[days];
+    final top = _curveTop(context);
+    if (total == 0) {
+      return FlowScene.calm(top: top + 20, height: 80, strength: 0.7);
+    }
+    final budget = state.budgetPaise;
+    final highest = math.max(total, budget ?? 0);
+    return FlowScene(
+      points: [
+        for (var i = 0; i < FlowScene.samples; i++)
+          () {
+            final day = i / (FlowScene.samples - 1) * days;
+            final from = spent[day.floor()];
+            final to = spent[math.min(day.floor() + 1, days)];
+            return (from + (to - from) * (day - day.floor())) / highest;
+          }(),
+      ],
+      top: top,
+      height: _curve,
+      now: now.day / days,
+      dot: 1,
+      limit: budget == null ? 1 : budget / highest,
+      limitOpacity: budget == null ? 0 : 1,
+    );
+  }
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-    body: GlassBackground(
-      child: ListenableBuilder(
-        listenable: state,
-        builder: (context, _) {
-          final today = DateTime.now();
-          final review = state.toReview.toList();
-          final days = _byDay(state.all.where((t) => !t.needsReview));
-          final cards = <Widget>[
-            _Summary(state: state, month: today),
-            if (!state.status.sms || !state.status.notifications)
-              _TrackingCard(state: state),
-            if (review.isNotEmpty)
-              _TxGroup(
-                title: 'Please check',
-                note: 'KashFlow was not sure about these. They are not counted '
-                    'until you save them.',
-                items: review,
-                state: state,
-              ),
-            for (final day in days)
-              _TxGroup(
-                title: dayLabel(day.first.at, today),
-                items: day,
-                state: state,
-              ),
-            if (state.all.isEmpty) const _Empty(),
-          ];
-          final safe = MediaQuery.paddingOf(context);
-          final listTop = safe.top + 8 + _TopBar.height + 14;
-          return Stack(
-            children: [
-              RefreshIndicator(
-                edgeOffset: listTop,
-                onRefresh: state.refresh,
-                child: ListView.separated(
-                  physics: const AlwaysScrollableScrollPhysics(),
-                  padding: EdgeInsets.fromLTRB(
-                    16,
-                    listTop,
-                    16,
-                    safe.bottom + 24,
-                  ),
-                  itemCount: cards.length,
-                  separatorBuilder: (_, _) => const SizedBox(height: 14),
-                  // Only the first cards move in. Fading rows in while the
-                  // user scrolls would feel slow.
-                  itemBuilder: (context, i) =>
-                      i < 5 ? Reveal(order: i, child: cards[i]) : cards[i],
-                ),
-              ),
-              // Stays on top, so payments blur as they scroll behind it.
-              Positioned(
-                top: safe.top + 8,
-                left: 16,
-                right: 16,
-                height: _TopBar.height,
-                child: _TopBar(state: state),
-              ),
-            ],
-          );
-        },
-      ),
-    ),
-  );
-
-  static List<List<Tx>> _byDay(Iterable<Tx> items) {
-    final days = <DateTime, List<Tx>>{};
-    for (final t in items) {
-      days.putIfAbsent(DateTime(t.at.year, t.at.month, t.at.day), () => [])
-          .add(t);
+  Widget build(BuildContext context) {
+    final now = DateTime.now();
+    final review = state.toReview.toList();
+    final recent = <List<Tx>>[];
+    var rows = 0;
+    for (final day in byDay(state.all.where((t) => !t.needsReview))) {
+      if (rows >= _shownRows) break;
+      recent.add(day);
+      rows += day.length;
     }
-    return days.values.toList();
-  }
-}
-
-class _TopBar extends StatelessWidget {
-  const _TopBar({required this.state});
-
-  static const height = 60.0;
-
-  final AppState state;
-
-  Future<void> _deleteAll(BuildContext context) async {
-    final sure = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: const Text('Delete all payments?'),
-        content: const Text(
-          'This erases everything KashFlow saved on this phone. It can\'t be '
-          'undone. Your SMS and UPI apps are not touched.',
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context, false),
-            child: const Text('Keep them'),
+    final top = MediaQuery.paddingOf(context).top;
+    return RefreshIndicator(
+      edgeOffset: top + 60,
+      onRefresh: () async {
+        await state.refresh();
+        await backup.run();
+      },
+      child: ListView(
+        key: const PageStorageKey('home'),
+        physics: const AlwaysScrollableScrollPhysics(),
+        padding: EdgeInsets.fromLTRB(16, top + 12, 16, dockSpace(context)),
+        children: [
+          SizedBox(
+            height: _curveTop(context) - top - 12 + _curve + 14,
+            child: _Hero(state: state, backup: backup, month: now),
           ),
-          TextButton(
-            style: TextButton.styleFrom(foregroundColor: KashColors.coral),
-            onPressed: () => Navigator.pop(context, true),
-            child: const Text('Delete all'),
-          ),
+          _MonthPanel(state: state, month: now),
+          if (!state.status.sms || !state.status.notifications) ...[
+            const SizedBox(height: 14),
+            _TrackingPanel(state: state),
+          ],
+          if (review.isNotEmpty) ...[
+            const SizedBox(height: 14),
+            TxGroup(
+              title: 'Please check',
+              note: 'KashFlow was not sure about these. They count once you '
+                  'save them.',
+              items: review,
+              state: state,
+            ),
+          ],
+          for (final day in recent) ...[
+            const SizedBox(height: 14),
+            TxGroup.day(day, state),
+          ],
+          if (state.all.isEmpty) ...[
+            const SizedBox(height: 14),
+            const _Empty(),
+          ] else if (rows < state.all.length - review.length)
+            Padding(
+              padding: const EdgeInsets.only(top: 10),
+              child: TextButton(
+                onPressed: onSeeAll,
+                child: const Text('See all payments'),
+              ),
+            ),
         ],
       ),
     );
-    if (sure ?? false) await state.deleteEverything();
   }
+}
 
-  Future<void> _import(BuildContext context) async {
-    final messenger = ScaffoldMessenger.of(context);
-    final String text;
-    if (!state.status.sms && !await state.requestSms()) {
-      text = 'Allow SMS in App settings to import older payments.';
-    } else {
-      final found = await state.importSms();
-      text = found <= 0
-          ? 'No new payments found.'
-          : 'Added $found ${found == 1 ? 'payment' : 'payments'}.';
-    }
-    messenger.showSnackBar(SnackBar(content: Text(text)));
+class _Hero extends StatelessWidget {
+  const _Hero({required this.state, required this.backup, required this.month});
+
+  final AppState state;
+  final Backup backup;
+  final DateTime month;
+
+  /// Compared with the same days of last month, when there is something to
+  /// compare with.
+  String? get _comparison {
+    final last = DateTime(month.year, month.month - 1);
+    final before = AppState.total(
+      state.inMonth(last).where((t) => t.at.day <= month.day),
+    );
+    if (before == 0) return null;
+    final gap = state.spentIn(month) - before;
+    final rupees = formatRupees((gap.abs() / 100).round() * 100);
+    return gap == 0
+        ? 'Same as this time in ${monthName(last)}'
+        : '$rupees ${gap < 0 ? 'less' : 'more'} than this time in '
+              '${monthName(last)}';
   }
 
   @override
-  Widget build(BuildContext context) => Glass(
-    blur: true,
-    radius: 22,
-    padding: const EdgeInsets.only(left: 20, right: 6),
-    child: Row(
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.symmetric(horizontal: 4),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Expanded(
-          child: Text(
-            'KashFlow',
-            style: TextStyle(
-              fontSize: 21,
-              fontWeight: FontWeight.w800,
-              letterSpacing: -0.5,
+        Row(
+          children: [
+            Expanded(
+              child: Text(
+                monthName(month),
+                style: type(24, weight: 600, width: 112),
+              ),
             ),
-          ),
-        ),
-        PopupMenuButton<VoidCallback>(
-          tooltip: 'More',
-          onSelected: (action) => action(),
-          itemBuilder: (_) => [
-            PopupMenuItem(
-              value: () => _import(context),
-              child: const Text('Import last 3 months'),
-            ),
-            PopupMenuItem(
-              value: () => _deleteAll(context),
-              child: const Text('Delete all payments'),
+            GlassButton(
+              icon: KashIcons.gear,
+              label: 'Settings',
+              onTap: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => SettingsScreen(state: state, backup: backup),
+                ),
+              ),
             ),
           ],
         ),
+        const SizedBox(height: 18),
+        Text(
+          'Spent so far',
+          style: type(17, color: KashColors.slate, height: 1.4),
+        ),
+        CountUp(
+          value: state.spentIn(month),
+          builder: (value) => FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: Alignment.centerLeft,
+            child: Text(
+              formatRupees(value),
+              maxLines: 1,
+              style: type(60, weight: 600, width: 104, height: 1.05),
+            ),
+          ),
+        ),
+        if (_comparison case final text?)
+          Text(text, style: type(16, color: KashColors.slate, height: 1.5)),
       ],
     ),
   );
 }
 
-class _Summary extends StatelessWidget {
-  const _Summary({required this.state, required this.month});
+/// Money in, and what is left of the budget.
+class _MonthPanel extends StatelessWidget {
+  const _MonthPanel({required this.state, required this.month});
 
   final AppState state;
   final DateTime month;
 
   @override
   Widget build(BuildContext context) {
+    final budget = state.budgetPaise;
     final spent = state.spentIn(month);
+    final left = budget == null ? 0 : budget - spent;
     return Glass(
-      padding: const EdgeInsets.all(24),
+      padding: const EdgeInsets.fromLTRB(20, 16, 20, 18),
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(
-            'Spent in ${monthName(month)}',
-            style: const TextStyle(fontSize: 15, color: KashColors.muted),
-          ),
-          const SizedBox(height: 4),
-          TweenAnimationBuilder<double>(
-            tween: Tween(begin: 0, end: spent.toDouble()),
-            duration: motion(context, 700),
-            curve: Curves.easeOutCubic,
-            builder: (context, value, _) => FittedBox(
-              fit: BoxFit.scaleDown,
-              child: Text(
-                formatRupees(value.round()),
-                style: const TextStyle(
-                  fontSize: 46,
-                  height: 1.1,
-                  fontWeight: FontWeight.w800,
-                  letterSpacing: -1.4,
-                  fontFeatures: [FontFeature.tabularFigures()],
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(
+                child: _figure(
+                  'Received',
+                  formatRupees(state.receivedIn(month)),
                 ),
               ),
-            ),
-          ),
-          const SizedBox(height: 14),
-          Row(
-            children: [
-              const Icon(
-                Icons.south_west_rounded,
-                size: 18,
-                color: KashColors.green,
-              ),
-              const SizedBox(width: 6),
+              const SizedBox(width: 16),
               Expanded(
-                child: Text(
-                  '${formatRupees(state.receivedIn(month))} received',
-                  style: const TextStyle(
-                    color: KashColors.green,
-                    fontWeight: FontWeight.w600,
-                  ),
+                child: Pressable(
+                  onTap: () => showBudgetSheet(context, state),
+                  child: budget == null
+                      ? _figure('Budget', 'Set one', KashColors.peacock)
+                      : _figure(
+                          left < 0 ? 'Over budget by' : 'Left to spend',
+                          formatRupees(left.abs()),
+                          left < 0 ? KashColors.brick : null,
+                        ),
                 ),
               ),
             ],
           ),
+          if (budget != null) ...[
+            const SizedBox(height: 14),
+            ClipRRect(
+              borderRadius: BorderRadius.circular(4),
+              child: TweenAnimationBuilder<double>(
+                tween: Tween(
+                  begin: 0,
+                  end: (spent / budget).clamp(0, 1).toDouble(),
+                ),
+                duration: motion(context, 900),
+                curve: Curves.easeOutCubic,
+                builder: (context, value, _) => LinearProgressIndicator(
+                  value: value,
+                  minHeight: 7,
+                  semanticsLabel: 'Budget used',
+                  color: left < 0 ? KashColors.brick : KashColors.peacock,
+                ),
+              ),
+            ),
+            const SizedBox(height: 8),
+            Text(
+              '${formatRupees(spent)} of ${formatRupees(budget)}',
+              style: type(14, color: KashColors.slate),
+            ),
+          ],
         ],
       ),
     );
   }
-}
 
-class _TrackingCard extends StatelessWidget {
-  const _TrackingCard({required this.state});
-
-  final AppState state;
-
-  @override
-  Widget build(BuildContext context) => Glass(
-    padding: const EdgeInsets.fromLTRB(20, 18, 20, 8),
-    child: Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        const Text(
-          'Automatic tracking is not fully on',
-          style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
+  static Widget _figure(String label, String value, [Color? color]) => Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      Text(label, style: type(15, color: KashColors.slate)),
+      const SizedBox(height: 2),
+      FittedBox(
+        fit: BoxFit.scaleDown,
+        child: Text(
+          value,
+          style: type(25, weight: 600, height: 1.15, color: color),
         ),
-        if (!state.status.sms)
-          TextButton.icon(
-            onPressed: () async {
-              if (!await state.requestSms()) {
-                await state.source.openAppSettings();
-              }
-            },
-            icon: const Icon(Icons.sms_rounded),
-            label: const Text('Allow bank SMS'),
-          ),
-        if (!state.status.notifications)
-          TextButton.icon(
-            onPressed: state.source.openNotificationAccess,
-            icon: const Icon(Icons.notifications_rounded),
-            label: const Text('Connect UPI apps'),
-          ),
-      ],
-    ),
+      ),
+    ],
   );
 }
 
-class _TxGroup extends StatelessWidget {
-  const _TxGroup({
-    required this.title,
-    required this.items,
-    required this.state,
-    this.note,
-  });
+class _TrackingPanel extends StatelessWidget {
+  const _TrackingPanel({required this.state});
 
-  final String title;
-  final String? note;
-  final List<Tx> items;
   final AppState state;
 
   @override
   Widget build(BuildContext context) => Glass(
-    padding: const EdgeInsets.fromLTRB(8, 16, 8, 8),
+    padding: const EdgeInsets.fromLTRB(20, 18, 20, 10),
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 12),
-          child: Text(
-            title,
-            style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
-          ),
-        ),
-        if (note != null)
-          Padding(
-            padding: const EdgeInsets.fromLTRB(12, 4, 12, 0),
-            child: Text(note!, style: const TextStyle(color: KashColors.muted)),
-          ),
+        Text('Tracking is not fully on', style: type(18, weight: 600)),
         const SizedBox(height: 4),
-        for (final t in items)
-          _TxRow(tx: t, onTap: () => showTxSheet(context, state, t)),
+        Text(
+          'Payments can be missed until you allow this.',
+          style: type(15, color: KashColors.slate, height: 1.35),
+        ),
+        const SizedBox(height: 6),
+        if (!state.status.sms)
+          _allow(KashIcons.message, 'Allow bank SMS', () async {
+            if (!await state.requestSms()) await state.source.openAppSettings();
+          }),
+        if (!state.status.notifications)
+          _allow(
+            KashIcons.bell,
+            'Connect UPI apps',
+            state.source.openNotificationAccess,
+          ),
       ],
     ),
   );
-}
 
-class _TxRow extends StatelessWidget {
-  const _TxRow({required this.tx, required this.onTap});
-
-  final Tx tx;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final color = tx.transfer ? KashColors.blue : categoryColor(tx.category);
-    final account = [
-      ?tx.bank,
-      if (tx.account != null) '••${tx.account}',
-    ].join(' ');
-    final amount = tx.amountPaise == 0
-        ? 'Add amount'
-        : '${tx.isDebit ? '−' : '+'}${formatRupees(tx.amountPaise)}';
-    return Material(
-      type: MaterialType.transparency,
-      child: InkWell(
-        borderRadius: BorderRadius.circular(18),
+  static Widget _allow(IconData icon, String label, VoidCallback onTap) =>
+      Pressable(
         onTap: onTap,
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+          padding: const EdgeInsets.symmetric(vertical: 12),
           child: Row(
             children: [
-              Container(
-                width: 42,
-                height: 42,
-                decoration: BoxDecoration(
-                  color: color.withValues(alpha: 0.13),
-                  borderRadius: BorderRadius.circular(14),
-                ),
-                child: Icon(
-                  tx.transfer
-                      ? Icons.swap_horiz_rounded
-                      : categoryIcon(tx.category),
-                  size: 21,
-                  color: color,
-                ),
-              ),
-              const SizedBox(width: 12),
+              Icon(icon, size: 23, color: KashColors.peacock),
+              const SizedBox(width: 14),
               Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      tx.title,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                        fontSize: 15.5,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                    const SizedBox(height: 2),
-                    Text(
-                      [
-                        tx.transfer ? 'Transfer' : tx.category,
-                        timeLabel(tx.at),
-                        if (account.isNotEmpty) account,
-                      ].join(', '),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                        fontSize: 13,
-                        color: KashColors.muted,
-                      ),
-                    ),
-                  ],
+                child: Text(
+                  label,
+                  style: type(17, weight: 600, color: KashColors.peacock),
                 ),
               ),
-              const SizedBox(width: 10),
-              Text(
-                amount,
-                style: TextStyle(
-                  fontSize: 15.5,
-                  fontWeight: FontWeight.w700,
-                  fontFeatures: const [FontFeature.tabularFigures()],
-                  color: tx.isDebit ? KashColors.ink : KashColors.green,
-                ),
-              ),
+              const Icon(KashIcons.forward, size: 18, color: KashColors.slate),
             ],
           ),
         ),
-      ),
-    );
-  }
+      );
 }
 
 class _Empty extends StatelessWidget {
   const _Empty();
 
   @override
-  Widget build(BuildContext context) => const Glass(
+  Widget build(BuildContext context) => Glass(
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          'No payments yet',
-          style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
-        ),
-        SizedBox(height: 6),
+        Text('No payments yet', style: type(20, weight: 600)),
+        const SizedBox(height: 6),
         Text(
           'Your next UPI, card or bank payment will show up here. To add '
-          'older ones, open the menu at the top and choose Import last '
-          '3 months.',
-          style: TextStyle(height: 1.45, color: KashColors.muted),
+          'older ones, open Settings and choose Import last 3 months.',
+          style: type(16, color: KashColors.slate, height: 1.4),
         ),
       ],
     ),

@@ -1,0 +1,29 @@
+# Draws every screen with made-up payments and saves the pictures on the
+# "screens" branch, so a design change can be looked at without a phone.
+name: Screens
+on:
+  push:
+    branches: [redesign]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.50.4
+          cache: true
+      - run: flutter pub get
+      - run: bash tools/report.sh flutter test --update-goldens screens
+      - if: always()
+        run: |
+          cd screens/out
+          git init -q -b screens
+          git add .
+          git -c user.name=screens -c user.email=screens@users.noreply.github.com commit -qm "Screens of $GITHUB_SHA"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" screens

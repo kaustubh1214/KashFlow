@@ -17,6 +17,8 @@ bool _accountsClash(Tx a, Tx b) {
 Tx? findDuplicate(Iterable<Tx> saved, Tx next) {
   Tx? best;
   for (final t in saved) {
+    // Cash the user typed in has no message, so it can't be a second copy.
+    if (t.source == 'manual') continue;
     if (t.amountPaise != next.amountPaise || t.isDebit != next.isDebit) {
       continue;
     }

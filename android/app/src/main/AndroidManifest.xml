@@ -2,7 +2,8 @@
     <!-- Bank SMS: new ones as they arrive, and the import of older ones. -->
     <uses-permission android:name="android.permission.RECEIVE_SMS" />
     <uses-permission android:name="android.permission.READ_SMS" />
-    <!-- There is no INTERNET permission: this version cannot send data anywhere. -->
+    <!-- Only for the optional backup. The text of messages is never sent. -->
+    <uses-permission android:name="android.permission.INTERNET" />
 
     <uses-feature
         android:name="android.hardware.telephony"
