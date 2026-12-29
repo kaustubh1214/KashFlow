@@ -10,8 +10,8 @@ app notifications. The full plan is in [PLAN.md](PLAN.md).
 3. For an APK, either:
    - **Codemagic:** add the repo, choose `codemagic.yaml`, press **Start new
      build**, and download `app-release.apk`.
-   - **GitHub:** open **Actions > Check > Run workflow**, then download
-     `kashflow-apk` from the finished run.
+   - **GitHub:** every push to `main` builds one. Open the finished run under
+     **Actions > Check** and download `kashflow-apk`.
 
 Test builds are signed with a temporary key, so uninstall the old one before
 installing a new one. Payments can be imported again from your SMS.

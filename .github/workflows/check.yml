@@ -1,5 +1,5 @@
-# Fast free checks on every push. The three jobs run at the same time.
-# To build an APK here instead of on Codemagic: Actions > Check > Run workflow.
+# Free checks on every push, all at the same time. Pushes to main also build an
+# APK, which is at the bottom of the finished run's page.
 name: Check
 on:
   push:
@@ -39,7 +39,7 @@ jobs:
       - run: flutter test
 
   apk:
-    if: github.event_name == 'workflow_dispatch'
+    if: github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7

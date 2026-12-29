@@ -6,7 +6,7 @@ An Android expense tracker for India that fills itself in. When you pay by UPI, 
 
 **Stack:** Flutter (app), AWS Amplify Gen 2 (login and backup), Codemagic and GitHub Actions (builds), OpenRouter free models (AI).
 
-**Status:** the code for Phases 0 and 1 is written. The message rules are tested. The app itself has not been compiled or run yet; the first cloud build does that.
+**Status:** the code for Phases 0 and 1 is written. It passes its automated tests in the cloud. It has not been tried on a real phone yet.
 
 Limits and policies below were checked on 29 December 2026. Items marked **[test]** are assumptions to prove on a real phone.
 
