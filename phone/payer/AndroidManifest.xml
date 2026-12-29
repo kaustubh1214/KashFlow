@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A stand-in for a UPI app on an emulated phone. It only shows a
+     notification. The name is a real one because KashFlow ignores all others. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.phonepe.app"
+    android:versionCode="1"
+    android:versionName="1">
+    <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="34" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <application android:label="Test payer">
+        <activity
+            android:name="payer.Payer"
+            android:exported="true"
+            android:theme="@android:style/Theme.NoDisplay" />
+    </application>
+</manifest>

@@ -211,6 +211,12 @@ def paid(to, rupees, ref):
         raise SystemExit(f"Error: the SMS for {to} never arrived on the phone")
 
 
+def upi_app_says(text):
+    """A notification from the stand-in UPI app, see phone/payer."""
+    shell(f"am start -W -n com.phonepe.app/payer.Payer --es text '{text}'", check=True)
+    time.sleep(3)
+
+
 def open_app():
     shell(f"am start -W -n {APP}/.MainActivity", check=True)
 
@@ -227,7 +233,7 @@ adb("install", "-r", sys.argv[1])
 adb("root")
 time.sleep(4)
 adb("wait-for-device")
-adb("push", str(Path(__file__).parent / "out" / "classes.dex"), "/data/local/tmp/sms.dex")
+adb("push", "/tmp/sms/classes.dex", "/data/local/tmp/sms.dex")
 live = receive_sms("VM-HDFCBK-S", bank_text("swiggy", "240.00", "634512345001"))
 if not live:
     add_old_sms("VM-HDFCBK-S", bank_text("swiggy", "240.00", "634512345001"))
@@ -292,6 +298,16 @@ if live:
     picture("after-being-closed")
     step("a payment made while the app was closed is there, the OTP is not")
 
+adb("install", "-r", "-g", "/tmp/payer/payer.apk")
+upi_app_says("You paid ₹945.00 to IRCTC Rail")
+upi_app_says("You paid ₹99.00 to Chai Point")
+open_app()
+find("Chai Point")
+find("IRCTC Rail")
+find("2,568.50" if live else "1,284")
+picture("upi-notifications")
+step("UPI notifications add a payment, and don't count one twice")
+
 email, password = f"phonetest-{secrets.token_hex(6)}@example.com", secrets.token_hex(8)
 tap("Settings")
 tap("Create account")
@@ -312,7 +328,7 @@ try:
     tap("Ask about your spending")
     tap("Turn on AI answers")
     tap("Where did most")
-    find("945", seconds=70)
+    find("1,284" if live else "945", seconds=70)
     picture("ai-answer")
     step("the AI answers from the phone's own figures")
 finally:
@@ -332,7 +348,7 @@ finally:
 
 shell("input keyevent KEYCODE_BACK")
 tap("Payments")
-find("irctc")
+find("chai point")
 picture("payments")
 crash = adb("logcat", "-d", "-b", "crash")
 errors = [x for x in adb("logcat", "-d", "flutter:E", "*:S").splitlines() if " E " in x]

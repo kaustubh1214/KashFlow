@@ -47,7 +47,20 @@ done
 jar=$(ls -d "$ANDROID_HOME"/platforms/android-3[0-9]/android.jar | tail -1)
 d8=$(ls "$ANDROID_HOME"/build-tools/3*/d8 | tail -1)
 javac -nowarn -source 11 -target 11 -cp "$jar" -d /tmp/sms "$(dirname "$0")/Sms.java" 2>> "$out/install.txt"
-"$d8" --lib "$jar" --output "$out" /tmp/sms/Sms.class
+"$d8" --lib "$jar" --output /tmp/sms /tmp/sms/Sms.class
+
+# The stand-in for a UPI app, see phone/payer.
+payer="$(cd "$(dirname "$0")/payer" && pwd)"
+tools="$(dirname "$d8")"
+mkdir -p /tmp/payer
+"$tools/aapt2" link -o /tmp/payer/raw.apk -I "$jar" --manifest "$payer/AndroidManifest.xml"
+javac -nowarn -source 11 -target 11 -cp "$jar" -d /tmp/payer "$payer/Payer.java" 2>> "$out/install.txt"
+"$d8" --lib "$jar" --min-api 26 --output /tmp/payer /tmp/payer/payer/Payer.class
+(cd /tmp/payer && zip -q raw.apk classes.dex)
+"$tools/zipalign" -f 4 /tmp/payer/raw.apk /tmp/payer/payer.apk
+keytool -genkeypair -keystore /tmp/payer/key.jks -storepass android -alias test \
+  -keyalg RSA -validity 30 -dname CN=test 2>> "$out/install.txt"
+"$tools/apksigner" sign --ks /tmp/payer/key.jks --ks-pass pass:android /tmp/payer/payer.apk
 
 set +e
 adb logcat -v time '*:W' flutter:V Flutter:V > "$out/logcat.txt" 2>&1 &
