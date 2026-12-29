@@ -276,9 +276,12 @@ if live:
         raise SystemExit("Error: the OTP never arrived on the phone")
     shell("input keyevent KEYCODE_HOME")
     time.sleep(2)
-    shell(f"am kill {APP}")
+    # As Android does when memory runs low. "am kill" spares the app, because
+    # notification access keeps it alive.
+    old = shell(f"pidof {APP}").strip()
+    shell(f"kill -9 {old}")
     time.sleep(1)
-    if shell(f"pidof {APP}").strip():
+    if not old or old in shell(f"pidof {APP}").split():
         raise SystemExit("Error: the app is still running, so this proves nothing")
     paid("irctc", "945.00", "634512345003")
     time.sleep(6)

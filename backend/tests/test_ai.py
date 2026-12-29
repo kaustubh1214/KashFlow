@@ -54,6 +54,14 @@ def test_only_free_models_can_be_used():
             assert model.endswith(":free") or model == "openrouter/free"
 
 
+def test_whole_rupees_have_no_decimals():
+    figures = {"months": [{"spent": 945.0, "categories": {"Food": 12.5}}], "x": None}
+    assert ai._plain(figures) == figures
+    assert json.dumps(ai._plain(figures)) == (
+        '{"months": [{"spent": 945, "categories": {"Food": 12.5}}], "x": null}'
+    )
+
+
 def test_answer(router):
     router.replies = [(200, "**Rent** took the most, ₹14,000. \U0001f3e0\n* Food: ₹900")]
     earlier = [{"question": "Hi", "answer": "Hello"}]

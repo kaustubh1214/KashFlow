@@ -13,7 +13,10 @@ mkdir -p "$out"
 # Lets the emulator use the processor directly.
 sudo chmod 666 /dev/kvm
 
-(yes || true) | sdkmanager --install emulator platform-tools "$image" > "$out/install.txt" 2>&1
+for _ in 1 2 3; do # Downloads fail now and then.
+  (yes || true) | sdkmanager --install emulator platform-tools "$image" > "$out/install.txt" 2>&1 && break
+  sleep 10
+done
 echo no | avdmanager create avd -n phone -k "$image" -d pixel_6 --force >> "$out/install.txt" 2>&1
 emulator -version 2> /dev/null | head -1 || true
 
