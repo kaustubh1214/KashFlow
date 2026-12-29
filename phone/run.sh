@@ -3,6 +3,9 @@
 # Usage: phone/run.sh <android version> <graphics> <apk>
 set -e
 export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
+# Both tools must look for the phone in the same place.
+export ANDROID_AVD_HOME="$HOME/.android/avd"
+mkdir -p "$ANDROID_AVD_HOME"
 image="system-images;android-$1;google_apis;x86_64"
 out="$(dirname "$0")/out"
 mkdir -p "$out"
