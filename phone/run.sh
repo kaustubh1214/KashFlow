@@ -1,0 +1,38 @@
+#!/bin/bash
+# Starts an emulated phone and runs phone/check.py on it.
+# Usage: phone/run.sh <android version> <graphics> <apk>
+set -e
+export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
+image="system-images;android-$1;google_apis;x86_64"
+out="$(dirname "$0")/out"
+mkdir -p "$out"
+
+# Lets the emulator use the processor directly.
+sudo chmod 666 /dev/kvm
+
+(yes || true) | sdkmanager --install emulator platform-tools "$image" > "$out/install.txt" 2>&1
+echo no | avdmanager create avd -n phone -k "$image" -d pixel_6 --force >> "$out/install.txt" 2>&1
+emulator -version 2> /dev/null | head -1 || true
+
+ulimit -c 0
+(
+  code=0
+  emulator @phone -no-window -gpu "$2" -cores 4 -memory 4096 -no-snapshot \
+    -noaudio -no-boot-anim -camera-back none -verbose || code=$?
+  echo "the emulator ended with exit code $code"
+) > "$out/emulator.txt" 2>&1 &
+phone=$!
+
+for _ in $(seq 100); do
+  [ "$(timeout 10 adb shell getprop sys.boot_completed 2> /dev/null | tr -d '\r')" = 1 ] && break
+  kill -0 $phone || { echo "Error: the emulator did not start"; tail -5 "$out/emulator.txt"; exit 1; }
+  sleep 3
+done
+
+set +e
+python3 -u "$(dirname "$0")/check.py" "$3" 2>&1 | tee "$out/result.txt"
+code=${PIPESTATUS[0]}
+timeout 20 adb logcat -d -t 1500 > "$out/logcat.txt" 2>&1 || true
+[ "$code" = 0 ] || grep -aiE "fatal|crash|signal|abort|segfault|terminat|exit code" "$out/emulator.txt" | tail -8 | sed 's/^/Error: emulator: /'
+adb emu kill > /dev/null 2>&1
+exit "$code"
